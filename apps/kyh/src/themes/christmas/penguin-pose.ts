@@ -6,6 +6,7 @@ import { SIZE } from "./penguin-go";
 import { round } from "../art";
 import { chainAbout } from "../follower/chain";
 import { footIn } from "../follower/feet";
+import { landedOf, tiltOf } from "../follower/hatted";
 import {
   add,
   apply,
@@ -17,6 +18,7 @@ import {
   ellipsePath,
   facing,
   hullPath,
+  hullSolidPaths,
   linePath,
   mix,
   normalize,
@@ -42,7 +44,8 @@ const PIVOT: Vec3 = [0, 3, 0];
 const LIE = 1.42;
 const SINK = 6.5;
 const HEAD_UP = 1.15;
-const SCARF: Vec3 = [1.4, 28.6, 0];
+const NECK: Vec3 = [1.4, 28.6, 0];
+const DOZE_SINK = 3;
 const SCARF_RADII = [9.6, 9.2] as const;
 const SCARF_SAMPLES = 48;
 const KNOT = 0.8;
@@ -106,20 +109,14 @@ type Frame = ReturnType<typeof frameOf>;
 
 const headOf = (penguin: Penguin, { place, slide, turn }: Frame) => {
   const { rig } = penguin;
-  const bowed = Math.max(0, -rig.nod.x);
-
-  const center: Vec3 = [
-    HEAD[0] + 2.4 * bowed - 3.5 * slide,
-    HEAD[1] - 2.6 * bowed - 3 * rig.doze.x,
-    3.5 * Math.sin(rig.look.x) * bowed,
-  ];
-
   const own: Mat3 = compose(yawOf(rig.look.x), pitchOf(rig.nod.x + HEAD_UP * slide));
   const direction = (local: Vec3) => turn(apply(own, local));
-  const at = place(center);
+  const neck = place(add(NECK, [0, -DOZE_SINK * rig.doze.x, 0]));
+  const onNeck = (local: Vec3) => add(neck, direction(local));
+  const at = onNeck(sub(HEAD, NECK));
   const point = (local: Vec3) => add(at, direction(local));
 
-  return { at, direction, point };
+  return { at, direction, onNeck, point };
 };
 
 type Head = ReturnType<typeof headOf>;
@@ -210,20 +207,14 @@ const footOf = (penguin: Penguin, frame: Frame, index: number) => {
   };
 };
 
-const ringAt = (frame: Frame, t: number) => ({
-  at: frame.place([
-    SCARF[0] + Math.cos(t) * SCARF_RADII[0],
-    SCARF[1],
-    Math.sin(t) * SCARF_RADII[1],
-  ]),
-  near: frame
-    .turn([Math.cos(t), 0, Math.sin(t)])
-    .reduce((sum, value, axis) => sum + value * (TOWARD_CAMERA[axis] ?? 0), -0.02),
+const ringAt = (head: Head, t: number) => ({
+  at: head.onNeck([Math.cos(t) * SCARF_RADII[0], 0, Math.sin(t) * SCARF_RADII[1]]),
+  near: dot(head.direction([Math.cos(t), 0, Math.sin(t)]), TOWARD_CAMERA) - 0.02,
 });
 
-const arcOf = (frame: Frame, way: 1 | -1) => {
+const arcOf = (head: Head, way: 1 | -1) => {
   const ring = Array.from({ length: SCARF_SAMPLES }, (_, index) => {
-    const point = ringAt(frame, (index / SCARF_SAMPLES) * Math.PI * 2);
+    const point = ringAt(head, (index / SCARF_SAMPLES) * Math.PI * 2);
 
     return { at: point.at, near: point.near * way };
   });
@@ -270,12 +261,12 @@ const arcOf = (frame: Frame, way: 1 | -1) => {
 
 const knotAngleOf = (slide: number) => KNOT + (Math.PI * 0.55 - KNOT) * slide;
 
-const knotOf = (slide: number) =>
-  [
-    SCARF[0] + Math.cos(knotAngleOf(slide)) * SCARF_RADII[0],
-    SCARF[1] - 1,
+const knotOf = (head: Head, slide: number) =>
+  head.onNeck([
+    Math.cos(knotAngleOf(slide)) * SCARF_RADII[0],
+    -1,
     Math.sin(knotAngleOf(slide)) * SCARF_RADII[1],
-  ] satisfies Vec3;
+  ]);
 
 /**
  * Where one of its scarf's ends (0 the long, 1 the short) would hang at rest
@@ -286,10 +277,11 @@ const knotOf = (slide: number) =>
  */
 export const scarfHangOf = (penguin: Penguin, which = 0) => {
   const frame = frameOf(penguin, true);
+  const head = headOf(penguin, frame);
   const end = SCARF_ENDS[which] ?? SCARF_ENDS[0];
-  const knot = frame.place(knotOf(frame.slide));
+  const knot = knotOf(head, frame.slide);
   const angle = knotAngleOf(frame.slide) + end.splay;
-  const out = frame.turn([Math.cos(angle), 0, Math.sin(angle)]);
+  const out = head.direction([Math.cos(angle), 0, Math.sin(angle)]);
   const hang = normalize([out[0] * 0.35, -1, out[2] * 0.35]);
 
   const rest: Point[] = Array.from({ length: end.links + 1 }, (_, index) =>
@@ -304,7 +296,7 @@ const fixed = (n: number) => round(n);
 const pathOf = (points: readonly Point[], closed = false) =>
   `${points.map((p, index) => `${index === 0 ? "M" : "L"}${fixed(p.x)} ${fixed(p.y)}`).join("")}${closed ? "Z" : ""}`;
 
-const scarfEndOf = (penguin: Penguin, frame: Frame, which: number) => {
+const scarfEndOf = (penguin: Penguin, frame: Frame, head: Head, which: number) => {
   const chain = which === 0 ? penguin.scarfEnd : penguin.scarfShort;
   const points = chainAbout(chain, penguin.walker, SIZE);
   const [root] = points;
@@ -313,7 +305,7 @@ const scarfEndOf = (penguin: Penguin, frame: Frame, which: number) => {
     return { fringe: "", line: "", strip: "" };
   }
 
-  const knot = toScreen(frame.place(knotOf(frame.slide)));
+  const knot = toScreen(knotOf(head, frame.slide));
   const last = points.length - 1;
 
   const drawn = points.map((p, index) => {
@@ -368,6 +360,45 @@ const solid = (name: string, outline: Ellipse) => {
     [name, { d: whole }],
     [`${name}-lit`, { d: lit }],
   ] satisfies [string, Part][];
+};
+
+const HAT = {
+  back: 0.3,
+  band: 7.4,
+  cone: 6.2,
+  pom: 2.4,
+  seat: [-0.6, 4.4, 0],
+  thick: 2.8,
+  tip: [-4.5, 14, 0],
+} as const satisfies Record<string, number | Vec3>;
+
+const RING = 24;
+
+const hatOf = (penguin: Penguin, head: Head) => {
+  const tipped = pitchOf(HAT.back);
+  const turned = (local: Vec3) => head.direction(apply(tipped, local));
+  const seat = head.point(HAT.seat);
+  const local = (v: Vec3) => add(seat, turned(v));
+
+  const ring = (radius: number, y: number) =>
+    Array.from({ length: RING }, (_, index) => {
+      const angle = (index / RING) * Math.PI * 2;
+
+      return local([radius * Math.cos(angle), y, radius * Math.sin(angle)]);
+    });
+
+  const tip = local(HAT.tip);
+  const at = toScreen(seat);
+
+  return {
+    angle: tiltOf(turned([0, 1, 0])),
+    at,
+    band: hullSolidPaths([...ring(HAT.band, -0.4), ...ring(HAT.band, HAT.thick)], HAT.band),
+    cone: hullSolidPaths([...ring(HAT.cone, HAT.thick), tip], HAT.cone),
+    landed: landedOf(penguin.hat, at),
+    pom: solidPaths(ellipseOf(tip, axesOf([HAT.pom, HAT.pom, HAT.pom]))),
+    top: toScreen(tip),
+  };
 };
 
 const tailOf = (slide: number) => mix([-8, 3.5, 0], [-1.5, -0.5, 0], slide);
@@ -431,7 +462,7 @@ export const layerSidesOf = (penguin: Penguin) => {
     "flipper-1": across(frame, [0.35, 0, -1]) / 0.25,
     "foot-0": footSideOf(penguin, 1),
     "foot-1": footSideOf(penguin, -1),
-    "scarf-end": (across(frame, [Math.cos(knot), 0, Math.sin(knot)]) + 0.35) / 0.2,
+    "scarf-end": (head.direction([Math.cos(knot), 0, Math.sin(knot)])[2] + 0.35) / 0.2,
     tail: across(frame, [-1, -0.3, 0]) / 0.2,
   } satisfies Record<string, number>;
 };
@@ -449,7 +480,7 @@ export const orderOf = (penguin: Penguin) => {
   const layers: [string, number][] = [
     ["beak", depthOf(head.point([HEAD_R, 0, 0]))],
     ["tail", depthOf(frame.place(tailOf(frame.slide)))],
-    ["scarf-end", depthOf(frame.place(knotOf(frame.slide)))],
+    ["scarf-end", depthOf(knotOf(head, frame.slide))],
     ...([1, -1] as const).map(
       (side, index) =>
         [`flipper-${index}`, depthOf(flipperOf(penguin, frame, side, index).center)] satisfies [
@@ -476,6 +507,7 @@ export const orderOf = (penguin: Penguin) => {
     ),
     "torso",
     ...settle(layers.filter(isFront), penguin.stack),
+    "hat",
   ];
 };
 
@@ -489,7 +521,8 @@ export const penguinPose = (penguin: Penguin) => {
   const feet = [0, 1].map((index) => footOf(penguin, frame, index));
   const tail = frame.place(tailOf(frame.slide));
   const tailAxes = [apply(pitchOf(-0.7), [4.5, 0, 0]), [0, 1.2, 0], [0, 0, 2.6]] satisfies Vec3[];
-  const ends = [0, 1].map((which) => scarfEndOf(penguin, frame, which));
+  const ends = [0, 1].map((which) => scarfEndOf(penguin, frame, head, which));
+  const hat = hatOf(penguin, head);
 
   const parts = Object.fromEntries<Part>([
     ...solid("body", bodyOutline),
@@ -516,8 +549,15 @@ export const penguinPose = (penguin: Penguin) => {
     ["head-over", { opacity: round(headOverOf(penguin, frame).over) }],
     ["scarf-ends", { opacity: round(1 - headOverOf(penguin, frame).lying) }],
     ["tail", { d: ellipsePath(ellipseOf(tail, tailAxes.map(frame.turn))) }],
-    ["scarf", { d: arcOf(frame, 1) }],
-    ["scarf-back", { d: arcOf(frame, -1) }],
+    ["scarf", { d: arcOf(head, 1) }],
+    ["scarf-back", { d: arcOf(head, -1) }],
+    ["hat", { opacity: penguin.hat.worn ? 1 : 0, transform: hat.landed }],
+    ["hat-cone", { d: hat.cone.whole }],
+    ["hat-cone-lit", { d: hat.cone.lit }],
+    ["hat-band", { d: hat.band.whole }],
+    ["hat-band-lit", { d: hat.band.lit }],
+    ["hat-pom", { d: hat.pom.whole }],
+    ["hat-pom-lit", { d: hat.pom.lit }],
     ...ends.flatMap(({ fringe, line, strip }, which) => {
       const name = which === 0 ? "scarf-end" : "scarf-short";
 
@@ -530,10 +570,12 @@ export const penguinPose = (penguin: Penguin) => {
   ]) satisfies Record<string, Part>;
 
   const top = toScreen(head.at);
+  const hatTop = penguin.hat.worn ? hat.top.y - HAT.pom - 10 : top.y - HEAD_R - 12;
 
   return {
     at: { x: penguin.walker.x, y: penguin.walker.y },
-    bubble: { x: top.x, y: top.y - HEAD_R - 12 },
+    bubble: { x: top.x, y: Math.min(top.y - HEAD_R - 12, hatTop) },
+    crown: { angle: hat.angle, width: HAT.band * 2, x: hat.at.x, y: hat.at.y },
     order: penguin.stack.length > 0 ? penguin.stack : orderOf(penguin),
     parts,
     say: penguin.emotes.line,

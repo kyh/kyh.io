@@ -21,6 +21,7 @@ const BEAK_SHADE = tone("bronzeShade", "bronze");
 const inked = (width: number) => width / SIZE;
 
 const OUTLINE = inked(2.8);
+const HAT_REACH = 16;
 
 const STRIPES = {
   ...stroked(4.8, "white"),
@@ -138,6 +139,19 @@ export const Follower = () => {
         <g data-part="scarf-ends">
           <ScarfEnd name="scarf-short" />
           <ScarfEnd name="scarf-end" />
+        </g>
+      </g>
+      <g data-layer="hat" data-hat style={{ cursor: "grab" }}>
+        <g
+          data-part="hat"
+          className="[&_path]:[vector-effect:non-scaling-stroke]"
+          style={{ opacity: 0 }}
+        >
+          <Solid name="hat-band" id={id} fill="white" shade="whiteShade" ink={1} />
+          <Solid name="hat-cone" id={id} fill="festiveRed" shade="festiveRedShade" ink={1} />
+          <Solid name="hat-pom" id={id} fill="white" shade="whiteShade" ink={1} />
+          <path data-part="hat-cone" style={{ ...stroked(HAT_REACH), stroke: "transparent" }} />
+          <path data-part="hat-band" style={{ ...stroked(HAT_REACH), stroke: "transparent" }} />
         </g>
       </g>
     </Stage>
