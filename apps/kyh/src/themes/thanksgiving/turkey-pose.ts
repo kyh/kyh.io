@@ -3,9 +3,9 @@ import type { Part, Pose } from "../follower/creature";
 import type { Ellipse, Mat3, Vec3 } from "../follower/solid";
 import type { Turkey } from "./turkey";
 import { round } from "../art";
-import { LANDING_MS, landingAt } from "../perch";
 import { chainAbout, chainPath } from "../follower/chain";
 import { footIn, groundSpeedOf, legTo } from "../follower/feet";
+import { landedOf, tiltOf } from "../follower/hatted";
 import {
   add,
   apply,
@@ -429,21 +429,6 @@ const unturn = (m: Mat3, v: Vec3) =>
 
 const crownRadius = (y: number) => HAT.base + ((HAT.top - HAT.base) * y) / HAT.tall;
 
-const landedOf = (turkey: Turkey, seat: Point) => {
-  const { drop, wornFor } = turkey.hat;
-  const t = wornFor / (LANDING_MS / 1000);
-
-  if (!drop || t >= 1) {
-    return "";
-  }
-
-  const { left, scale: grown, turn } = landingAt(t, drop.scale - 1, drop.turn);
-  const x = round(seat.x + drop.x * left);
-  const y = round(seat.y + drop.y * left);
-
-  return `translate(${x} ${y}) rotate(${round(turn)}) scale(${round(grown)}) translate(${-seat.x} ${-seat.y})`;
-};
-
 const hatOf = (turkey: Turkey, head: { at: Vec3; turned: Mat3 }) => {
   const seat = add(head.at, apply(head.turned, [-0.6, HAT.seat, 0]));
   const turned = compose(head.turned, pitchOf(HAT.back + turkey.rig.tip.x));
@@ -481,19 +466,18 @@ const hatOf = (turkey: Turkey, head: { at: Vec3; turned: Mat3 }) => {
     local(out, middle + half, -half),
   ];
 
-  const up = toScreen(apply(turned, [0, 1, 0]));
   const shownFront = smooth((facing(apply(turned, [1, 0, 0])) - 0.05) / 0.2);
   const at = toScreen(seat);
 
   return {
-    angle: round((Math.atan2(up.x, -up.y) * 180) / Math.PI),
+    angle: tiltOf(apply(turned, [0, 1, 0])),
     at,
     band: `${linePath([...arc(low), ...arc(high).toReversed()])}Z`,
     brim: solidPaths(disc(HAT.brim, 0.3)),
     buckle: { d: hullPath(square(HAT.buckle)), opacity: round(shownFront) },
     clasp: { d: hullPath(square(HAT.buckle * 0.5)), opacity: round(shownFront) },
     crown: hullSolidPaths([...ring(HAT.base, 0), ...ring(HAT.top, HAT.tall)], HAT.base),
-    landed: landedOf(turkey, at),
+    landed: landedOf(turkey.hat, at),
     lid: ellipsePath(disc(HAT.top, HAT.tall)),
     top: toScreen(local(0, HAT.tall)),
   };

@@ -1,15 +1,17 @@
 import type { Random } from "@/lib/random";
 import { createRandom } from "@/lib/random";
 import type { Chain, Stuff } from "../follower/chain";
-import type { Creature } from "../follower/creature";
+import type { Creature, Landing } from "../follower/creature";
 import type { Emotes } from "../follower/emote";
 import type { Feet, Steps } from "../follower/feet";
+import type { Hat } from "../follower/hatted";
 import type { Spring } from "../follower/solid";
 import type { Gait, Point, Walker } from "../follower/walk";
 import type { Go } from "./penguin-go";
 import { createChain, hangOf, stepChain } from "../follower/chain";
 import { createEmotes, PETTED_S, reached, say, sayWithHeart, stepEmotes } from "../follower/emote";
 import { createFeet, groundSpeedOf, stepFeet } from "../follower/feet";
+import { createHat, isEyeing, stepHat, wearHat } from "../follower/hatted";
 import { faceGoal, smooth, springAt, stepSpring } from "../follower/solid";
 import { createWalker, isOnWalker } from "../follower/walk";
 import { createGo, isDown, SIZE, stepGo, WALK, WALK_TOP, wayOf } from "./penguin-go";
@@ -49,6 +51,8 @@ interface Rig {
   /** 0 to 1: beak shut to open, eyes open to shut. */
   beak: Spring;
   doze: Spring;
+  /** 0 to 1: looking up at the homepage hat carried near. */
+  crane: Spring;
 }
 
 export interface Penguin {
@@ -88,6 +92,7 @@ export interface Penguin {
   /** Its scarf's ends, the long and the short: cloth, streaming out behind as it's carried and swinging back (`chain.ts`). */
   scarfEnd: Chain;
   scarfShort: Chain;
+  hat: Hat;
 }
 
 const BRAY = ["Hraa-aa-aa!", "Squawk!", "Merry Christmas!"];
@@ -96,6 +101,10 @@ const CHATTER = ["brrr…", "❄", "Merry Christmas!", "Let it snow!"];
 const PET = ["♥", "*happy flap*"];
 const SLIDE_LINES = ["Wheee!", "Belly slide!"];
 const SLEEP = ["z z z"];
+const NOTICED = ["ooh, a hat?", "for me?"];
+const DAPPER = ["Ho ho ho!", "Santa Penguin!", "How do I look?"];
+const HATTED = ["Ho ho ho!", "Cozy!", "Merry Christmas!"];
+const UNHATTED = ["hey!", "my hat!"];
 
 const DOZE_S = 30;
 const PET_FLAP_S = 3.5;
@@ -105,6 +114,7 @@ const RESTING = 120;
 const STOOD_S = 0.8;
 const SHORT_TURN = 2.6;
 const TOWARD = Math.PI / 2;
+const EYE_REACH = 110;
 const IDLE: readonly Act[] = ["preen", "look", "look", "stretch", "jump"];
 
 const SCARF: Stuff = {
@@ -143,6 +153,7 @@ const createPenguin = (at: Point) => {
     front: {},
     gait: WALK,
     go: createGo(),
+    hat: createHat(),
     next: 1.5,
     petted: 0,
     preenSide: 1,
@@ -150,6 +161,7 @@ const createPenguin = (at: Point) => {
     random: createRandom(seed + 1),
     rig: {
       beak: springAt(0),
+      crane: springAt(0),
       doze: springAt(0),
       flippers: [springAt(0.15), springAt(0.15)],
       heading: springAt(heading),
@@ -212,7 +224,11 @@ const bray = (penguin: Penguin) => {
   begin(penguin, "display");
 };
 
-const isOn = (penguin: Penguin, at: Point) => isOnWalker(penguin.walker, at, 16 * SIZE, 46 * SIZE);
+const isOn = (penguin: Penguin, at: Point) =>
+  isOnWalker(penguin.walker, at, 16 * SIZE, (penguin.hat.worn ? 62 : 46) * SIZE);
+
+const eyeing = ({ hat, walker }: Penguin) =>
+  isEyeing(hat, { x: walker.x, y: walker.y - 40 * SIZE }, EYE_REACH);
 
 const stepActs = (
   penguin: Penguin,
@@ -261,14 +277,16 @@ const answerPetting = (penguin: Penguin) => {
 };
 
 const stepTalk = (penguin: Penguin, dozing: boolean, idle: number, seconds: number) => {
-  const { emotes, random } = penguin;
+  const { emotes, hat, random } = penguin;
   stepEmotes(emotes, seconds);
 
   if (!penguin.sliding && emotes.line !== null && SLIDE_LINES.includes(emotes.line)) {
     emotes.left = 0;
   }
 
-  if (dozing) {
+  if (eyeing(penguin) && !hat.noticed) {
+    hat.noticed = say(emotes, NOTICED, true);
+  } else if (dozing) {
     say(emotes, SLEEP);
   } else if (penguin.petted > PETTED_S) {
     if (reached(penguin.petted, seconds, PETTED_S)) {
@@ -277,7 +295,7 @@ const stepTalk = (penguin: Penguin, dozing: boolean, idle: number, seconds: numb
   } else if (penguin.rig.slide.x > 0.8 && random.chance(seconds * 0.8)) {
     say(emotes, SLIDE_LINES);
   } else if (idle > 2 && random.chance(seconds * 0.12)) {
-    say(emotes, CHATTER);
+    say(emotes, hat.worn && random.chance(0.5) ? HATTED : CHATTER);
   }
 };
 
@@ -394,7 +412,7 @@ const stepLimbs = (penguin: Penguin, seconds: number) => {
   const nibble = preen * Math.sin(penguin.time * 13);
   stepSpring(rig.look, about + preen * preenSide * (1.4 + 0.15 * nibble), 12, seconds);
   const bow = preen * (0.75 + 0.12 * nibble) + 0.6 * rig.doze.x;
-  stepSpring(rig.nod, 0.75 * display + 0.3 * stretch - bow, 12, seconds);
+  stepSpring(rig.nod, 0.75 * display + 0.3 * stretch + 0.4 * rig.crane.x - bow, 12, seconds);
   stepSpring(rig.beak, display * (0.5 + 0.5 * Math.abs(beat)), 18, seconds);
 
   const raise = Math.min(
@@ -478,7 +496,7 @@ const stepPenguin = (penguin: Penguin, pointer: Point, moved: Point, seconds: nu
   const resting =
     Math.hypot(moved.x, moved.y) < RESTING * Math.max(seconds, 1 / 240) && isOn(penguin, pointer);
 
-  const held = resting || penguin.act === "display" || penguin.act === "jump";
+  const held = resting || penguin.act === "display" || penguin.act === "jump" || eyeing(penguin);
   const lying = rig.slide.x;
   stepGo(go, walker, { heading: rig.heading.x, held, lying, moved, pointer }, seconds);
   penguin.sliding = isDown(go);
@@ -494,6 +512,8 @@ const stepPenguin = (penguin: Penguin, pointer: Point, moved: Point, seconds: nu
 
   const dozing = stepActs(penguin, { idle, moving, turned }, seconds);
   stepTalk(penguin, dozing, idle, seconds);
+  stepHat(penguin.hat, seconds);
+  stepSpring(rig.crane, eyeing(penguin) && !dozing ? 1 : 0, 8, seconds);
   const going = Math.min(1, groundSpeedOf(walker) / (35 * SIZE));
   const stepping = penguin.feet.cadence > 0 && go.going === "walk";
   stepSpring(rig.waddle, stepping ? Math.max(going, 0.5) : 0, 8, seconds);
@@ -522,9 +542,25 @@ const pokePenguin = (penguin: Penguin, at: Point) => {
   say(penguin.emotes, STARTLED, penguin.random.chance(0.35));
 };
 
+const eyeHat = (penguin: Penguin, at: Point | null) => {
+  penguin.hat.carried = at;
+};
+
+const dress = (penguin: Penguin, drop: Landing | null) => {
+  penguin.walker.still = Math.min(penguin.walker.still, 3);
+  wearHat(penguin.hat, drop);
+  say(penguin.emotes, drop ? DAPPER : UNHATTED, true);
+
+  if (drop) {
+    bray(penguin);
+  }
+};
+
 export const penguin: Creature<Penguin> = {
   create: createPenguin,
+  eye: eyeHat,
   poke: pokePenguin,
   pose: penguinPose,
   step: stepPenguin,
+  wear: dress,
 };

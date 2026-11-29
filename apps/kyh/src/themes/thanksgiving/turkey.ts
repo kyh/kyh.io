@@ -1,6 +1,7 @@
 import type { Random } from "@/lib/random";
 import { createRandom } from "@/lib/random";
 import type { Creature, Landing } from "../follower/creature";
+import type { Hat } from "../follower/hatted";
 import type { Emotes } from "../follower/emote";
 import type { Feet, Steps } from "../follower/feet";
 import type { Spring } from "../follower/solid";
@@ -10,6 +11,7 @@ import { createEmotes, PETTED_S, reached, say, sayWithHeart, stepEmotes } from "
 import { createFeet, groundSpeedOf, keepPace, stepFeet } from "../follower/feet";
 import { faceGoal, smooth, springAt, stepAngle, stepSpring } from "../follower/solid";
 import { createChain, flickChain, hangOf, stepChain } from "../follower/chain";
+import { createHat, isEyeing, stepHat, wearHat } from "../follower/hatted";
 import { createWalker, isOnWalker, stepWalker } from "../follower/walk";
 import { FLESH, holdFlesh } from "./flesh";
 import { fleshOf, SIZE, turkeyPose, wingOverOf } from "./turkey-pose";
@@ -69,21 +71,6 @@ interface Rig {
   tip: Spring;
 }
 
-/** The homepage hat, and it: carried near, or worn. */
-interface Hat {
-  /** Where it's carried on the screen; null, it isn't. */
-  carried: Point | null;
-  /** Whether it's seen it carried near, this time. */
-  noticed: boolean;
-  worn: boolean;
-  /** Seconds since it was put on. */
-  wornFor: number;
-  /** Where it was let go, about where it's worn, to land from. */
-  drop: Landing | null;
-  /** Its head, forward from its feet (its own pixels), the last step: what its hat lags behind. */
-  headWas: number;
-}
-
 /** A gobble's shake of its head, on top of its glide: forward and up (its own pixels), and turned. */
 interface Shake {
   x: number;
@@ -141,6 +128,8 @@ export interface Turkey {
   /** Seconds it's been about, for its strut's slow pivot and a gobble's shake. */
   time: number;
   hat: Hat;
+  /** Its head, forward from its feet (its own pixels), the last step: what its hat lags behind. */
+  headWas: number;
 }
 
 const GOBBLE = ["Gobble gobble!", "GOBBLE GOBBLE GOBBLE!", "gobble-obble-obble!"];
@@ -189,7 +178,8 @@ const createTurkey = (at: Point) => {
     faceAway: false,
     feet: createFeet(STEPS, walker, heading),
     gait: GAIT,
-    hat: { carried: null, drop: null, headWas: HEAD.x, noticed: false, worn: false, wornFor: 0 },
+    hat: createHat(),
+    headWas: HEAD.x,
     heard: null,
     nextGobble: 2,
     nextPeck: 1.5,
@@ -369,9 +359,7 @@ const stepActs = (turkey: Turkey, moving: boolean, idle: number, seconds: number
 };
 
 const eyeing = ({ hat, walker }: Turkey) =>
-  hat.carried !== null &&
-  !hat.worn &&
-  Math.hypot(hat.carried.x - walker.x, hat.carried.y - (walker.y - 50 * SIZE)) < EYE_REACH;
+  isEyeing(hat, { x: walker.x, y: walker.y - 50 * SIZE }, EYE_REACH);
 
 const stepTalk = (turkey: Turkey, sleeping: boolean, idle: number, seconds: number) => {
   const { emotes, hat, random, walker } = turkey;
@@ -460,16 +448,12 @@ const stepHead = (
   stepSpring(rig.crane, eyeing(turkey) && !state.sleeping ? 1 : 0, 8, seconds);
 };
 
-const stepHat = (turkey: Turkey, seconds: number) => {
+const stepTip = (turkey: Turkey, seconds: number) => {
   const { hat, rig } = turkey;
   const head = rig.headX.x + turkey.bob + turkey.shake.x;
-  const thrust = seconds > 0 ? (head - hat.headWas) / seconds : 0;
-  hat.headWas = head;
-  hat.wornFor += seconds;
-
-  if (hat.carried === null) {
-    hat.noticed = false;
-  }
+  const thrust = seconds > 0 ? (head - turkey.headWas) / seconds : 0;
+  turkey.headWas = head;
+  stepHat(hat, seconds);
 
   const lag = Math.max(-MOST_TIP, Math.min(MOST_TIP, thrust * TIP_LAG));
   const held = turkey.act === "gobble" ? 0.3 : 1;
@@ -525,7 +509,7 @@ const stepTurkey = (turkey: Turkey, pointer: Point, moved: Point, seconds: numbe
   stepHead(turkey, pointer, { moving, sleeping }, seconds);
   stepFeet(turkey.feet, STEPS, walker, turkey.rig.heading.x, seconds);
   turkey.bob = bobOf(turkey);
-  stepHat(turkey, seconds);
+  stepTip(turkey, seconds);
   turkey.tailNear = tailNearOf(turkey);
   const [left, right] = turkey.wingOver;
   turkey.wingOver = [
@@ -560,12 +544,11 @@ const eyeHat = (turkey: Turkey, at: Point | null) => {
   turkey.hat.carried = at;
 };
 
-const wearHat = (turkey: Turkey, drop: Landing | null) => {
-  const { hat } = turkey;
+const dress = (turkey: Turkey, drop: Landing | null) => {
   turkey.walker.still = Math.min(turkey.walker.still, STRUT_S - 1);
+  wearHat(turkey.hat, drop);
 
   if (drop) {
-    Object.assign(hat, { drop, worn: true, wornFor: 0 });
     turkey.heard = null;
     begin(turkey, "alert");
     say(turkey.emotes, DAPPER, true);
@@ -573,7 +556,6 @@ const wearHat = (turkey: Turkey, drop: Landing | null) => {
     return;
   }
 
-  Object.assign(hat, { drop: null, noticed: true, worn: false });
   say(turkey.emotes, UNHATTED, true);
 };
 
@@ -583,5 +565,5 @@ export const turkey: Creature<Turkey> = {
   poke: pokeTurkey,
   pose: turkeyPose,
   step: stepTurkey,
-  wear: wearHat,
+  wear: dress,
 };
