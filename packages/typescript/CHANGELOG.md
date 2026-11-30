@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- add `dom.json` — `base.json` plus the `DOM` and `DOM.Iterable` libs
+- declare `typescript >=5.8` as a peer dependency
 - add `node.json` — `base.json` plus Node's recommended type-stripping settings (`NodeNext`, `rewriteRelativeImportExtensions`, `erasableSyntaxOnly`, `verbatimModuleSyntax`)
 
 ## 1.3.0 — 2026-10-10

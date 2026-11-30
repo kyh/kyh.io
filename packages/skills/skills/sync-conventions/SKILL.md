@@ -52,7 +52,9 @@ Root `package.json` scripts should include:
   `@kyh/tsconfig/node.json` instead: Node's recommended type-stripping settings, so relative
   imports carry `.ts`. A bundled app importing such a package from source sets
   `allowImportingTsExtensions`.
-- `@kyh/tsconfig` ships `base.json` and `node.json`. Any reference to `internal-package.json` is
+- Browser code extends `@kyh/tsconfig/dom.json` instead of repeating the DOM `lib` line. `jsx`
+  and framework settings stay in the app's tsconfig.
+- `@kyh/tsconfig` ships `base.json`, `dom.json` and `node.json`. Any reference to `internal-package.json` is
   stale.
 
 ### 4. Stale References
