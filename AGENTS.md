@@ -9,7 +9,7 @@ pnpm install && pnpm bootstrap --yes
 pnpm dev:kyh    # → http://localhost:3000
 ```
 
-That's the whole setup. There is no Docker and no shared database — ten of the thirteen apps run with `pnpm install` alone, and `pnpm bootstrap` sets up the env files and the one local database. Node >= 24, pnpm 12 (`packageManager` pins it); `pnpm dev:commuting-clawders-mod` and `pnpm dev:mod-dev` additionally need the `claude` CLI.
+That's the whole setup. There is no Docker and no shared database — ten of the thirteen apps run with `pnpm install` alone, and `pnpm bootstrap` sets up the env files and the one local database. Node 26, pnpm 12 (`packageManager` pins pnpm, which downloads the pinned Node when yours differs); `pnpm dev:commuting-clawders-mod` and `pnpm dev:mod-dev` additionally need the `claude` CLI.
 
 Apps with an `.env.example` read a `.env`, loaded per-app by `dotenv-cli` (a missing file is not an error — the dev server still starts). Each example holds local-dev defaults, with secrets blank or a local-only dummy. `pnpm bootstrap` copies each missing one and pushes commuting-clawders' schema to its local `file:local.db`, and is safe to re-run. kyh gets its project images, commuting-clawders its database, autoplay renders a setup checklist until X + fal keys are filled in, and policingice still needs its production URL (see below).
 
