@@ -48,7 +48,14 @@ Root `package.json` scripts should include:
 - Packages published to npm (`exports`/`publishConfig` → `./dist/*.d.ts`) inline their own
   tsconfig — no `extends`, no `@kyh/tsconfig` devDependency — so they build standalone. They are
   the only packages that keep a `build` script.
-- `@kyh/tsconfig` ships `base.json` only. Any reference to `internal-package.json` is stale.
+- Workspaces plain `node` runs (scripts, `node --test`, no bundler) extend
+  `@kyh/tsconfig/node.json` instead: Node's recommended type-stripping settings, so relative
+  imports carry `.ts`. A bundled app importing such a package from source sets
+  `allowImportingTsExtensions`.
+- Browser code extends `@kyh/tsconfig/dom.json` instead of repeating the DOM `lib` line. `jsx`
+  and framework settings stay in the app's tsconfig.
+- `@kyh/tsconfig` ships `base.json`, `dom.json` and `node.json`. Any reference to `internal-package.json` is
+  stale.
 
 ### 4. Stale References
 
