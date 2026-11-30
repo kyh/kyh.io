@@ -7,7 +7,6 @@
     "build": "pnpm with-env next build",
     "clean": "git clean -xdf .cache .next .turbo node_modules",
     "dev": "pnpm with-env next dev",
-    "lint": "oxlint --report-unused-disable-directives",
     "start": "pnpm with-env next start",
     "test": "tsx --test --experimental-webstorage --localstorage-file=node_modules/.test-localstorage \"src/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",

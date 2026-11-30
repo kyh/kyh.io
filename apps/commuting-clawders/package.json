@@ -11,7 +11,6 @@
     "db:push-remote": "dotenv -e .env.production.local -- sh -c 'drizzle-kit push --explain && printf \"Apply to the REMOTE database? [y/N] \" && read ok && [ \"$ok\" = y ] && drizzle-kit push'",
     "db:studio": "pnpm with-env drizzle-kit studio",
     "dev": "pnpm with-env next dev --turbopack -p 3016",
-    "lint": "oxlint --report-unused-disable-directives",
     "start": "pnpm with-env next start",
     "test": "tsx --test \"src/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",

@@ -11,9 +11,8 @@
     "build": "tsc --noEmit && vite build",
     "clean": "git clean -xdf .cache .turbo dist node_modules",
     "dev": "vite",
-    "lint": "oxlint --report-unused-disable-directives",
     "preview": "vite preview",
-    "test": "tsx --test src/**/*.test.ts",
+    "test": "tsx --test \"src/**/*.test.ts\"",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

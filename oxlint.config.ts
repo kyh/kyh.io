@@ -8,28 +8,33 @@ import react from "ultracite/oxlint/react";
 const nextApps = [
   "apps/autoplay/**",
   "apps/boobounty/**",
+  "apps/commuting-clawders/**",
   "apps/kyh/**",
   "apps/policingice/**",
   "apps/stonksville/**",
 ];
 
+const nextMetadataImages = ["apps/*/src/app/**/{opengraph-image,twitter-image,icon}.tsx"];
+
 export default defineConfig({
   extends: [core, react, antiSlop, landmines],
   jsPlugins: landmines.jsPlugins,
-  options: { typeAware: true },
+  options: { denyWarnings: true, reportUnusedDisableDirectives: "error", typeAware: true },
   ignorePatterns: [
     ...(core.ignorePatterns ?? []),
-    "dist-electron",
-    ".expo",
-    ".wxt",
     ".claude",
     ".codex",
-    ".conductor",
-    ".cursor",
     ".superset",
     "packages/claude-code-types/claude-code.d.ts",
   ],
-  overrides: [{ files: nextApps, plugins: next.plugins, rules: next.rules }],
+  overrides: [
+    { files: nextApps, plugins: next.plugins, rules: next.rules },
+    {
+      files: nextMetadataImages,
+      plugins: next.plugins,
+      rules: { "nextjs/no-img-element": "off" },
+    },
+  ],
   rules: {
     "typescript/no-floating-promises": [
       "error",

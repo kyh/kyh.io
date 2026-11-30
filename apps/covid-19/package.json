@@ -6,7 +6,6 @@
   "scripts": {
     "build": "tsc --noEmit && vite build",
     "dev": "vite",
-    "lint": "oxlint --report-unused-disable-directives",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },
