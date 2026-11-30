@@ -25,7 +25,7 @@ Apps with an `.env.example` read a `.env`, loaded per-app by `dotenv-cli` (a mis
 
 `src/lib/auth-tables.test.ts` in policingice and autoplay is the only check that the hand-written Drizzle mirror of better-auth's tables has every model and field the library reads (matched on export key and property name, not column names); typecheck, lint and build never touch a database, so keep it when changing either side.
 
-**autoplay has its own Turso database** (clip archive), separate from policingice's. Its `pnpm -F @repo/autoplay db:push` targets that dedicated database and is safe to run; with no `TURSO_DATABASE_URL` the app falls back to an in-memory archive. No other app has a database. No `.env` is tracked — keep it that way; document new keys in the app's `.env.example`. Agents are denied reading or writing any `.env*` but the examples (`.claude/settings.json`); `pnpm bootstrap` writes the real ones.
+**autoplay has its own Turso database** (clip archive), separate from policingice's. Its `pnpm -F @repo/autoplay db:push` targets that dedicated database and is safe to run; with no `TURSO_DATABASE_URL` the app falls back to an in-memory archive. No other app has a database. No `.env` is tracked — keep it that way; document new keys in the app's `.env.example`. Claude Code's file tools are denied reading or writing any `.env*` but the examples (`.claude/settings.json`); `pnpm bootstrap` writes the real ones.
 
 ## Verify a change end-to-end
 

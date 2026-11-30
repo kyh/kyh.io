@@ -14,7 +14,9 @@ const nextApps = [
   "apps/stonksville/**",
 ];
 
-const nextMetadataImages = ["apps/*/src/app/**/{opengraph-image,twitter-image,icon}.tsx"];
+const nextMetadataImages = [
+  "apps/*/src/app/**/{opengraph-image,twitter-image,icon,apple-icon}.tsx",
+];
 
 export default defineConfig({
   extends: [core, react, antiSlop, landmines],
