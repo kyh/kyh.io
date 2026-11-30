@@ -1,6 +1,7 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    "target": "ES2023",
     "noEmit": false,
     "incremental": false,
     "outDir": "dist",

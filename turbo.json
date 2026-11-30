@@ -1,5 +1,5 @@
 {
-  "$schema": "https://turborepo.org/schema.json",
+  "$schema": "https://turborepo.dev/schema.json",
   "agentGuidance": false,
   "ui": "tui",
   "tasks": {
@@ -36,6 +36,6 @@
     "VERCEL",
     "VERCEL_ENV",
     "VERCEL_URL",
-    "npm_lifecycle_event"
+    "VERCEL_PROJECT_PRODUCTION_URL"
   ]
 }
