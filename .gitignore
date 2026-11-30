@@ -57,5 +57,6 @@ apps/policingice/scripts/.enriched-sentiment.json
 .claude/worktrees
 .playwright-mcp
 
-# next dev writes these for coding agents; agent docs live at the root
+# next dev writes these for coding agents (agentRules: false turns it off); apps/kyh's is ours
 apps/*/AGENTS.md
+!apps/kyh/AGENTS.md
