@@ -19,13 +19,12 @@ jobs:
     env:
       TURBO_TELEMETRY_DISABLED: 1
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
 
-      - uses: pnpm/setup@v2
+      - uses: pnpm/setup@703c52620218391530e48b9e8870d5c0082e1b9b # v2.1.0
         with:
-          runtime: node@26
           cache: true
 
       - name: Typecheck
@@ -40,6 +39,10 @@ jobs:
       - name: Test
         run: pnpm test
 
+      # Vercel builds the web apps on every PR; nothing else builds what npm gets.
+      - name: Build published packages
+        run: pnpm -F kyh -F @kyh/skills build
+
       # An installed mod runs its committed dist/ as is; a change to world/ or
       # stream/ without a rebuild would ship the old game.
       - name: Mod build is committed
@@ -53,13 +56,12 @@ jobs:
     env:
       TURBO_TELEMETRY_DISABLED: 1
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
 
-      - uses: pnpm/setup@v2
+      - uses: pnpm/setup@703c52620218391530e48b9e8870d5c0082e1b9b # v2.1.0
         with:
-          runtime: node@26
           cache: true
 
       - name: Build kyh
