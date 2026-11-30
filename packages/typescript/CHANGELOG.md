@@ -1,6 +1,6 @@
 # @kyh/tsconfig
 
-## Unreleased
+## 1.4.0 — 2026-11-29
 
 - add `dom.json` — `base.json` plus the `DOM` and `DOM.Iterable` libs
 - declare `typescript >=5.8` as a peer dependency
