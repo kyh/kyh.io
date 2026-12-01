@@ -1,9 +1,9 @@
-import type { CityPlan, Junction, Rect } from "./plan";
-import type { Random } from "@/lib/random";
-import type { Sketch, Vec3 } from "./sketch";
-import { paint } from "./palette";
-import { coastline, inland } from "./plan";
-import { box, face, ground, line } from "./sketch";
+import type { CityPlan, Junction, Rect } from "./plan.ts";
+import type { Random } from "#/lib/random.ts";
+import type { Sketch, Vec3 } from "./sketch.ts";
+import { paint } from "./palette.ts";
+import { coastline, inland } from "./plan.ts";
+import { box, face, ground, line } from "./sketch.ts";
 
 const ROAD_Y = 0.01;
 const CURB = paint("paving", "wallLeft", "wallRight");

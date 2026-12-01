@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { absoluteUrl, agentRoutes, siteRoutes } from "./config";
-import { buildLlmsTxt } from "./llms-txt";
-import { projects } from "./data";
-import { social } from "./social";
+import { absoluteUrl, agentRoutes, siteRoutes } from "./config.ts";
+import { buildLlmsTxt } from "./llms-txt.ts";
+import { projects } from "./data.ts";
+import { social } from "./social.ts";
 
 test("follows the llms.txt shape: one h1, then a blockquote summary", () => {
   const lines = buildLlmsTxt().split("\n");

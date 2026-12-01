@@ -1,10 +1,10 @@
 "use client";
 
-import { useSvgId } from "@/lib/svg-id";
-import { Stage } from "../follower/stage";
-import { INK, ShadeDots, townColor } from "../piece";
-import { ghost } from "./ghost";
-import { SQUINT_WIDTH } from "./face";
+import { useSvgId } from "#/lib/svg-id.ts";
+import { Stage } from "../follower/stage.tsx";
+import { INK, ShadeDots, townColor } from "../piece.tsx";
+import { ghost } from "./ghost.ts";
+import { SQUINT_WIDTH } from "./face.ts";
 
 const BOX = 140;
 

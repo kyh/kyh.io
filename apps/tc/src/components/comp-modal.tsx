@@ -4,11 +4,11 @@ import { NumericFormat } from "react-number-format";
 import Select, { components } from "react-select";
 import { useDebouncedCallback } from "use-debounce";
 
-import type { Props as ModalProps } from "@/components/modal";
-import type { CompHooksType } from "@/lib/comp";
-import { FormField } from "@/components/form-field";
-import { Modal } from "@/components/modal";
-import { currencyTextFormatProps, staticTextFormatProps } from "@/lib/form-props";
+import type { Props as ModalProps } from "#/components/modal.tsx";
+import type { CompHooksType } from "#/lib/comp.ts";
+import { FormField } from "#/components/form-field.tsx";
+import { Modal } from "#/components/modal.tsx";
+import { currencyTextFormatProps, staticTextFormatProps } from "#/lib/form-props.ts";
 import { cn } from "cn";
 
 type Props = { requestUpdate: () => void } & CompHooksType & Omit<ModalProps, "title" | "children">;

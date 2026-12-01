@@ -1,4 +1,4 @@
-import { auth } from "@/lib/auth";
+import { auth } from "#/lib/auth.ts";
 
 export const googleAccessToken = async (accountId: string, userId: string) => {
   const tokens =

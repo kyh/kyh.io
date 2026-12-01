@@ -1,6 +1,6 @@
-import type { Footprint } from "./draw-kit";
-import type { DrawLandmark, Site } from "./landmark";
-import type { Point2, Sketch, Vec3 } from "./sketch";
+import type { Footprint } from "./draw-kit.ts";
+import type { DrawLandmark, Site } from "./landmark.ts";
+import type { Point2, Sketch, Vec3 } from "./sketch.ts";
 import {
   bench,
   board,
@@ -17,9 +17,9 @@ import {
   storefront,
   tree,
   windows,
-} from "./draw-kit";
-import { bounds } from "./landmark";
-import { paint, ROOFS, WALLS } from "./palette";
+} from "./draw-kit.ts";
+import { bounds } from "./landmark.ts";
+import { paint, ROOFS, WALLS } from "./palette.ts";
 import {
   ball,
   ballTriangles,
@@ -33,7 +33,7 @@ import {
   round,
   roundTriangles,
   solid,
-} from "./sketch";
+} from "./sketch.ts";
 
 export const PLAZA = paint("paving", "wallLeft", "wallRight");
 

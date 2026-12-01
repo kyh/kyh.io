@@ -2,6 +2,9 @@
   "name": "@repo/autoplay",
   "private": true,
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "scripts": {
     "build": "pnpm with-env next build",
     "db:push": "pnpm with-env drizzle-kit push",

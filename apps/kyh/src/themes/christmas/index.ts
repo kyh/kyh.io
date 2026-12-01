@@ -1,8 +1,8 @@
-import type { Art } from "../art";
-import type { Theme } from "../theme";
-import { circle, point } from "../art";
-import { span } from "../calendar";
-import { namedConfetti } from "../theme";
+import type { Art } from "../art.ts";
+import type { Theme } from "../theme.ts";
+import { circle, point } from "../art.ts";
+import { span } from "../calendar.ts";
+import { namedConfetti } from "../theme.ts";
 
 const snowflake = (
   branches: readonly (readonly [reach: number, length: number, spread: number])[],

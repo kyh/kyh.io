@@ -1,5 +1,5 @@
-import { About, useAbout } from "@/components/about";
-import { Logo } from "@/components/logo";
+import { About, useAbout } from "#/components/about.tsx";
+import { Logo } from "#/components/logo.tsx";
 
 const homeLink = (
   <a href="/" className="inline-flex px-3 py-5">

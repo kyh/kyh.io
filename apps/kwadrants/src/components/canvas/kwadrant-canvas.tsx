@@ -3,12 +3,12 @@ import { useMemo, useState } from "react";
 import type { Ref } from "react";
 import { Layer, Stage } from "react-konva";
 
-import { useKwadrant } from "@/lib/kwadrant-context";
-import { getDefaultLabels, getLayout } from "@/lib/layouts";
-import { AxisLabels } from "./axis-labels";
-import { CanvasImage } from "./canvas-image";
-import { QuadrantGrid } from "./quadrant-grid";
-import { Tag } from "./tag";
+import { useKwadrant } from "#/lib/kwadrant-context.tsx";
+import { getDefaultLabels, getLayout } from "#/lib/layouts/index.ts";
+import { AxisLabels } from "./axis-labels.tsx";
+import { CanvasImage } from "./canvas-image.tsx";
+import { QuadrantGrid } from "./quadrant-grid.tsx";
+import { Tag } from "./tag.tsx";
 import { cn } from "cn";
 
 interface KwadrantCanvasProps {

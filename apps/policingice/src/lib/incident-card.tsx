@@ -1,7 +1,7 @@
-import { formatDate } from "@/lib/format";
-import { incidentDescription } from "@/lib/incident-seo";
-import type { IncidentSummary } from "@/lib/incident-seo";
-import { siteName } from "@/lib/site";
+import { formatDate } from "#/lib/format.ts";
+import { incidentDescription } from "#/lib/incident-seo.ts";
+import type { IncidentSummary } from "#/lib/incident-seo.ts";
+import { siteName } from "#/lib/site.ts";
 
 export const INCIDENT_CARD_SIZE = { height: 630, width: 1200 };
 

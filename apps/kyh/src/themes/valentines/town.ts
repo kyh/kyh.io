@@ -1,10 +1,10 @@
-import { heartCrest } from "@/app/showcase/_components/city/blimp";
-import { fountainHeart } from "@/app/showcase/_components/city/decor-giants";
-import { balloon } from "@/app/showcase/_components/city/decor-props";
-import { paint, RED, WHITE } from "@/app/showcase/_components/city/palette";
-import type { Token } from "@/app/showcase/_components/city/palette";
-import type { Town } from "@/app/showcase/_components/city/town-theme";
-import { HEART } from ".";
+import { heartCrest } from "#/app/showcase/_components/city/blimp.ts";
+import { fountainHeart } from "#/app/showcase/_components/city/decor-giants.ts";
+import { balloon } from "#/app/showcase/_components/city/decor-props.ts";
+import { paint, RED, WHITE } from "#/app/showcase/_components/city/palette.ts";
+import type { Token } from "#/app/showcase/_components/city/palette.ts";
+import type { Town } from "#/app/showcase/_components/city/town-theme.ts";
+import { HEART } from "./index.ts";
 
 const PINK = paint("accentPink");
 

@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import type { Ground } from "./carry";
-import { carryTo, HANG, pickUp, throwOf } from "./carry";
-import { VIEW } from "./sketch";
+import type { Ground } from "./carry.ts";
+import { carryTo, HANG, pickUp, throwOf } from "./carry.ts";
+import { VIEW } from "./sketch.ts";
 
 const near = (a: { x: number; z: number }, b: { x: number; z: number }) =>
   Math.hypot(a.x - b.x, a.z - b.z) < 1e-9;

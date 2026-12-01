@@ -1,15 +1,15 @@
 import type { Scene } from "three";
 
-import type { ThemeId } from "@/themes";
-import type { StartAt } from "./grow";
-import type { Scheme } from "./palette";
-import type { CityPlan } from "./plan";
-import type { Built, Materials } from "./render";
-import type { Vec3 } from "./sketch";
-import { raise } from "./grow";
-import { build } from "./render";
-import { decorSteps } from "./town-theme";
-import { createSketch } from "./sketch";
+import type { ThemeId } from "#/themes/index.ts";
+import type { StartAt } from "./grow.ts";
+import type { Scheme } from "./palette.ts";
+import type { CityPlan } from "./plan.ts";
+import type { Built, Materials } from "./render.ts";
+import type { Vec3 } from "./sketch.ts";
+import { raise } from "./grow.ts";
+import { build } from "./render.ts";
+import { decorSteps } from "./town-theme.ts";
+import { createSketch } from "./sketch.ts";
 
 export const createDecor = (
   scene: Scene,

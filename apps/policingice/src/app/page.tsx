@@ -1,15 +1,15 @@
 import { Suspense } from "react";
 
-import { DatabaseNotConfigured } from "@/components/database-not-configured";
-import { databaseConfigured } from "@/lib/env";
+import { DatabaseNotConfigured } from "#/components/database-not-configured.tsx";
+import { databaseConfigured } from "#/lib/env.ts";
 
-import { IncidentFeed } from "./incident-feed";
+import { IncidentFeed } from "./incident-feed.tsx";
 
 const loadFeed = async () => {
   const [{ getSession }, { getUserVotes }, { getIncidents }] = await Promise.all([
-    import("@/lib/auth"),
-    import("@/lib/incident-action"),
-    import("@/lib/incident-query"),
+    import("#/lib/auth.ts"),
+    import("#/lib/incident-action.ts"),
+    import("#/lib/incident-query.ts"),
   ]);
 
   const { incidents, nextOffset } = await getIncidents({});

@@ -1,8 +1,8 @@
-import type { Art } from "../art";
-import type { Theme } from "../theme";
-import { ellipse } from "../art";
-import { around, lunarNewYear } from "../calendar";
-import { namedConfetti } from "../theme";
+import type { Art } from "../art.ts";
+import type { Theme } from "../theme.ts";
+import { ellipse } from "../art.ts";
+import { around, lunarNewYear } from "../calendar.ts";
+import { namedConfetti } from "../theme.ts";
 
 const LANTERN = {
   layers: [

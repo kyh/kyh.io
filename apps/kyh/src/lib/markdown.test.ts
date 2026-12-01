@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { absoluteUrl, agentRoutes, siteConfig, siteRoutes } from "./config";
-import { buildHomeMarkdown, buildNotFoundMarkdown, renderPageMarkdown } from "./markdown";
-import { prosePages } from "./page-content";
+import { absoluteUrl, agentRoutes, siteConfig, siteRoutes } from "./config.ts";
+import { buildHomeMarkdown, buildNotFoundMarkdown, renderPageMarkdown } from "./markdown.ts";
+import { prosePages } from "./page-content.ts";
 
 test("the homepage markdown leads with a single h1 and covers every section", () => {
   const markdown = buildHomeMarkdown();

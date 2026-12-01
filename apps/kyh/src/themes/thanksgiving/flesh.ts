@@ -1,4 +1,4 @@
-import type { Chain, Hang, Point, Stuff } from "../follower/chain";
+import type { Chain, Hang, Point, Stuff } from "../follower/chain.ts";
 
 export const FLESH: Stuff = {
   damp: 6,

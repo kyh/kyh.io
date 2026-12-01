@@ -1,9 +1,9 @@
-import type { SiteRoute } from "@/lib/config";
-import { absoluteUrl, agentRoutes, siteConfig, siteRoutes } from "@/lib/config";
-import { projects, workHistory } from "@/lib/data";
-import { buildHomeMarkdown } from "@/lib/markdown";
-import { OPENAPI_PATH } from "@/lib/openapi";
-import { social } from "@/lib/social";
+import type { SiteRoute } from "#/lib/config.ts";
+import { absoluteUrl, agentRoutes, siteConfig, siteRoutes } from "#/lib/config.ts";
+import { projects, workHistory } from "#/lib/data.ts";
+import { buildHomeMarkdown } from "#/lib/markdown.ts";
+import { OPENAPI_PATH } from "#/lib/openapi.ts";
+import { social } from "#/lib/social.ts";
 
 const routeLine = (route: SiteRoute) =>
   `- [${route.title}](${absoluteUrl(route.path)}): ${route.description}`;

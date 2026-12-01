@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { cleanLine, editDraft, lineOf, MAX_CHARS, readChat, sayState, SHOW_MS } from "./chat";
+import { cleanLine, editDraft, lineOf, MAX_CHARS, readChat, sayState, SHOW_MS } from "./chat.ts";
 
 const press = (
   key: string,

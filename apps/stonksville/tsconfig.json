@@ -1,11 +1,13 @@
 {
   "extends": "@kyh/tsconfig/dom.json",
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
     "jsx": "preserve",
-    "paths": {
-      "@/*": ["./src/*"]
-    },
-    "plugins": [{ "name": "next" }],
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
     "module": "esnext",
     "noUncheckedIndexedAccess": false
   },

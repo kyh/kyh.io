@@ -1,8 +1,8 @@
 import { Fragment } from "react";
 import { Box, Text } from "ink";
 
-import { color } from "../lib/theme";
-import { truncate } from "../lib/utils";
+import { color } from "../lib/theme.ts";
+import { truncate } from "../lib/utils.ts";
 
 interface Key {
   keys: string;

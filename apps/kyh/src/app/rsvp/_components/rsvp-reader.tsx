@@ -3,18 +3,18 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 
-import { Counter } from "@/components/counter";
+import { Counter } from "#/components/counter.tsx";
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
   HomeIcon,
   PauseIcon,
   PlayIcon,
-} from "@/components/icons";
-import { discoverEgg } from "@/easter-eggs/store";
-import { RSVP_CONTENT, RSVP_SETTINGS } from "./rsvp-config";
+} from "#/components/icons.tsx";
+import { discoverEgg } from "#/easter-eggs/store.ts";
+import { RSVP_CONTENT, RSVP_SETTINGS } from "./rsvp-config.ts";
 import { cn } from "cn";
-import { graphemesOf } from "@/lib/graphemes";
+import { graphemesOf } from "#/lib/graphemes.ts";
 
 type RSVPState =
   | { status: "countdown"; count: number }

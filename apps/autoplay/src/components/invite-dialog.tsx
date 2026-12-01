@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 
-import { jsonRequest, okPayloadSchema, requestJson } from "@/lib/api-contract";
-import { WindowDialog } from "@/components/window-dialog";
+import { jsonRequest, okPayloadSchema, requestJson } from "#/lib/api-contract.ts";
+import { WindowDialog } from "#/components/window-dialog.tsx";
 
 interface InviteDialogProps {
   onInvited: () => void;

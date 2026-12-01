@@ -1,6 +1,6 @@
-import type { Confetto } from "./burst";
-import { stepConfetto, throwConfetti } from "./burst";
-import type { ConfettiSide } from "@/themes/theme";
+import type { Confetto } from "./burst.ts";
+import { stepConfetto, throwConfetti } from "./burst.ts";
+import type { ConfettiSide } from "#/themes/theme.ts";
 
 const LIFE = 1600;
 const FADE = 500;

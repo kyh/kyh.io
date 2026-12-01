@@ -4,10 +4,10 @@ import { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 
-import { EggCatcher, EggProgress, useEggsAwake } from "@/easter-eggs/provider";
-import { gradientOf, ownColor, subscribeToOwnColor } from "@/lib/color";
-import { useRoster } from "./multiplayer/provider";
-import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
+import { EggCatcher, EggProgress, useEggsAwake } from "#/easter-eggs/provider.tsx";
+import { gradientOf, ownColor, subscribeToOwnColor } from "#/lib/color.ts";
+import { useRoster } from "./multiplayer/provider.tsx";
+import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip.tsx";
 
 export const AvatarGroup = () => {
   const pathname = usePathname();

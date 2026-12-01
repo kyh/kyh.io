@@ -1,4 +1,4 @@
-import type { Sketch } from "./sketch";
+import type { Sketch } from "./sketch.ts";
 
 const STEP = 0.25;
 const FLAT = 0.86;

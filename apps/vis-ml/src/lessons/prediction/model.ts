@@ -1,4 +1,4 @@
-import type { SalaryObservation } from "./data";
+import type { SalaryObservation } from "./data.ts";
 
 export interface RegressionModel {
   weight: number;

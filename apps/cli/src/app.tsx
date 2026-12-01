@@ -3,17 +3,17 @@ import { Box, useApp, useInput, useWindowSize } from "ink";
 
 import packageJson from "../package.json" with { type: "json" };
 
-import { Comms } from "./components/comms";
-import { Directory } from "./components/directory";
-import { Footer } from "./components/footer";
-import { Header } from "./components/header";
-import { Identity } from "./components/identity";
-import { StatusPanel } from "./components/status-panel";
-import { Telemetry } from "./components/telemetry";
-import { contactLinks, heroText, projects, work } from "./data/content";
-import { useClock } from "./lib/hooks";
-import { color } from "./lib/theme";
-import { formatClock, formatUptime, openUrl, wrapText } from "./lib/utils";
+import { Comms } from "./components/comms.tsx";
+import { Directory } from "./components/directory.tsx";
+import { Footer } from "./components/footer.tsx";
+import { Header } from "./components/header.tsx";
+import { Identity } from "./components/identity.tsx";
+import { StatusPanel } from "./components/status-panel.tsx";
+import { Telemetry } from "./components/telemetry.tsx";
+import { contactLinks, heroText, projects, work } from "./data/content.ts";
+import { useClock } from "./lib/hooks.ts";
+import { color } from "./lib/theme.ts";
+import { formatClock, formatUptime, openUrl, wrapText } from "./lib/utils.ts";
 
 const LEFT_WIDTH = 40;
 const LEFT_MIN_WIDTH = 96;

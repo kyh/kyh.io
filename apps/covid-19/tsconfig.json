@@ -1,14 +1,8 @@
 {
   "extends": "@kyh/tsconfig/dom.json",
   "compilerOptions": {
-    "jsx": "react-jsx",
-    "paths": {
-      "components/*": ["./src/components/*"],
-      "data/*": ["./src/data/*"],
-      "features/*": ["./src/features/*"],
-      "hooks/*": ["./src/hooks/*"],
-      "utils/*": ["./src/utils/*"]
-    }
+    "allowImportingTsExtensions": true,
+    "jsx": "react-jsx"
   },
   "include": ["src", "vite.config.ts", "postcss.config.js"],
   "exclude": ["node_modules"]

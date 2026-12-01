@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { FORMATS, buildOpeningPrompt, buildSegmentPrompt, pickFormat } from "./prompt";
+import { FORMATS, buildOpeningPrompt, buildSegmentPrompt, pickFormat } from "./prompt.ts";
 
 describe("buildSegmentPrompt", () => {
   it("strips links and handles, which render as garbled text on screen", () => {

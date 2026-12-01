@@ -1,19 +1,19 @@
 import type { Scene } from "three";
 
-import type { ThemeId } from "@/themes";
-import { TOWNS } from "@/themes/towns";
-import type { BoatPose } from "./boats";
-import type { Scheme } from "./palette";
-import type { Built, Materials } from "./render";
-import type { BlimpLook } from "./blimp";
-import type { Flyer } from "./sky";
-import type { Sketch, Vec3 } from "./sketch";
-import { drawBlimp, PLAIN_BLIMP } from "./blimp";
-import { RAISE } from "./carry";
-import { BUILT, raise } from "./grow";
-import { build } from "./render";
-import { FLANK_ON, viewAt } from "./sketch";
-import { drawBalloon, drawBoat, drawDrone, drawFerry, FLYER_HEADING } from "./sky";
+import type { ThemeId } from "#/themes/index.ts";
+import { TOWNS } from "#/themes/towns.ts";
+import type { BoatPose } from "./boats.ts";
+import type { Scheme } from "./palette.ts";
+import type { Built, Materials } from "./render.ts";
+import type { BlimpLook } from "./blimp.ts";
+import type { Flyer } from "./sky.ts";
+import type { Sketch, Vec3 } from "./sketch.ts";
+import { drawBlimp, PLAIN_BLIMP } from "./blimp.ts";
+import { RAISE } from "./carry.ts";
+import { BUILT, raise } from "./grow.ts";
+import { build } from "./render.ts";
+import { FLANK_ON, viewAt } from "./sketch.ts";
+import { drawBalloon, drawBoat, drawDrone, drawFerry, FLYER_HEADING } from "./sky.ts";
 
 interface Crossing {
   heading: number;

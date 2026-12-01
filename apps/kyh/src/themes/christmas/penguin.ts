@@ -1,21 +1,28 @@
-import type { Random } from "@/lib/random";
-import { createRandom } from "@/lib/random";
-import type { Chain, Stuff } from "../follower/chain";
-import type { Creature, Landing } from "../follower/creature";
-import type { Emotes } from "../follower/emote";
-import type { Feet, Steps } from "../follower/feet";
-import type { Hat } from "../follower/hatted";
-import type { Spring } from "../follower/solid";
-import type { Gait, Point, Walker } from "../follower/walk";
-import type { Go } from "./penguin-go";
-import { createChain, hangOf, stepChain } from "../follower/chain";
-import { createEmotes, PETTED_S, reached, say, sayWithHeart, stepEmotes } from "../follower/emote";
-import { createFeet, groundSpeedOf, stepFeet } from "../follower/feet";
-import { createHat, isEyeing, stepHat, wearHat } from "../follower/hatted";
-import { faceGoal, smooth, springAt, stepSpring } from "../follower/solid";
-import { createWalker, isOnWalker } from "../follower/walk";
-import { createGo, isDown, SIZE, stepGo, WALK, WALK_TOP, wayOf } from "./penguin-go";
-import { layerSidesOf, orderOf, penguinPose, scarfHangOf } from "./penguin-pose";
+import type { Random } from "#/lib/random.ts";
+import { createRandom } from "#/lib/random.ts";
+import type { Chain, Stuff } from "../follower/chain.ts";
+import type { Creature, Landing } from "../follower/creature.ts";
+import type { Emotes } from "../follower/emote.ts";
+import type { Feet, Steps } from "../follower/feet.ts";
+import type { Hat } from "../follower/hatted.ts";
+import type { Spring } from "../follower/solid.ts";
+import type { Gait, Point, Walker } from "../follower/walk.ts";
+import type { Go } from "./penguin-go.ts";
+import { createChain, hangOf, stepChain } from "../follower/chain.ts";
+import {
+  createEmotes,
+  PETTED_S,
+  reached,
+  say,
+  sayWithHeart,
+  stepEmotes,
+} from "../follower/emote.ts";
+import { createFeet, groundSpeedOf, stepFeet } from "../follower/feet.ts";
+import { createHat, isEyeing, stepHat, wearHat } from "../follower/hatted.ts";
+import { faceGoal, smooth, springAt, stepSpring } from "../follower/solid.ts";
+import { createWalker, isOnWalker } from "../follower/walk.ts";
+import { createGo, isDown, SIZE, stepGo, WALK, WALK_TOP, wayOf } from "./penguin-go.ts";
+import { layerSidesOf, orderOf, penguinPose, scarfHangOf } from "./penguin-pose.ts";
 
 /** A moment's business: a preen, a look about, a stretch, the ecstatic display, a jump (startled, or for joy). */
 type Act = "none" | "preen" | "look" | "stretch" | "display" | "jump";

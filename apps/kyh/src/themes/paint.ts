@@ -1,6 +1,6 @@
-import type { ThemeId } from "./index";
-import type { GreyTint, Mode } from "./theme";
-import { themeOf } from "./index";
+import type { ThemeId } from "./index.ts";
+import type { GreyTint, Mode } from "./theme.ts";
+import { themeOf } from "./index.ts";
 
 /** Where the visitor's own light or dark is kept, for the store and the pre-paint script. */
 export const MODE_KEY = "theme";

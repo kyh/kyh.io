@@ -1,8 +1,8 @@
 import { cacheLife } from "next/cache";
 
-import type { PageMetadataInput } from "@/lib/page-metadata";
-import { buildPageMetadata, siteVideoFor } from "@/lib/page-metadata";
-import { themeOn } from "@/themes";
+import type { PageMetadataInput } from "#/lib/page-metadata.ts";
+import { buildPageMetadata, siteVideoFor } from "#/lib/page-metadata.ts";
+import { themeOn } from "#/themes/index.ts";
 
 /**
  * The site's clip for the theme the calendar picks today, every page's

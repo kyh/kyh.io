@@ -1,10 +1,10 @@
-import { santaTrim } from "@/app/showcase/_components/city/blimp";
-import { santaHat } from "@/app/showcase/_components/city/hats";
-import { townTree } from "@/app/showcase/_components/city/decor-giants";
-import { christmasTree, present, snowman } from "@/app/showcase/_components/city/decor-props";
-import { GREEN, RED, snowfall } from "@/app/showcase/_components/city/palette";
-import { drawSleigh } from "@/app/showcase/_components/city/sky";
-import type { Town } from "@/app/showcase/_components/city/town-theme";
+import { santaTrim } from "#/app/showcase/_components/city/blimp.ts";
+import { santaHat } from "#/app/showcase/_components/city/hats.ts";
+import { townTree } from "#/app/showcase/_components/city/decor-giants.ts";
+import { christmasTree, present, snowman } from "#/app/showcase/_components/city/decor-props.ts";
+import { GREEN, RED, snowfall } from "#/app/showcase/_components/city/palette.ts";
+import { drawSleigh } from "#/app/showcase/_components/city/sky.ts";
+import type { Town } from "#/app/showcase/_components/city/town-theme.ts";
 
 export const town: Town = {
   blimp: {

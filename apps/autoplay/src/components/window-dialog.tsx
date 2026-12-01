@@ -2,7 +2,7 @@
 
 import { Dialog } from "@base-ui/react/dialog";
 
-import { Glyph } from "@/components/glyph";
+import { Glyph } from "#/components/glyph.tsx";
 import { cn } from "cn";
 
 interface WindowDialogProps {

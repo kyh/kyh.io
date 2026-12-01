@@ -1,4 +1,7 @@
 {
   "extends": "@repo/claude-code-types/tsconfig.json",
-  "include": ["hooks", "types", "test/*.test.ts"]
+  "include": ["hooks", "types", "test/*.test.ts"],
+  "compilerOptions": {
+    "allowImportingTsExtensions": true
+  }
 }

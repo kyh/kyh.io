@@ -10,7 +10,7 @@ import {
   EBML_TIMECODE_SCALE,
   finalizeWebm,
   readVint,
-} from "./webm";
+} from "./webm.ts";
 
 const UNKNOWN_8 = [0x01, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff];
 

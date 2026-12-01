@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Box, Text, useAnimation } from "ink";
 
-import { renderHedron } from "../lib/hedron";
+import { renderHedron } from "../lib/hedron.ts";
 
 interface HedronProps {
   width: number;

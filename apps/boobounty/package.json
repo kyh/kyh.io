@@ -3,6 +3,9 @@
   "private": true,
   "description": "Honeypot pentesting for AI companies",
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "scripts": {
     "build": "next build",
     "clean": "git clean -xdf .cache .next .turbo node_modules",

@@ -1,10 +1,10 @@
-import type { Part, Pose } from "../follower/creature";
-import type { Ellipse, Mat3, Vec3 } from "../follower/solid";
-import type { Point } from "../follower/walk";
-import type { Leprechaun } from "./leprechaun";
-import { point, round } from "../art";
-import { chainAbout } from "../follower/chain";
-import { footIn, groundSpeedOf } from "../follower/feet";
+import type { Part, Pose } from "../follower/creature.ts";
+import type { Ellipse, Mat3, Vec3 } from "../follower/solid.ts";
+import type { Point } from "../follower/walk.ts";
+import type { Leprechaun } from "./leprechaun.ts";
+import { point, round } from "../art.ts";
+import { chainAbout } from "../follower/chain.ts";
+import { footIn, groundSpeedOf } from "../follower/feet.ts";
 import {
   add,
   apply,
@@ -32,8 +32,8 @@ import {
   TOWARD_CAMERA,
   toScreen,
   yawOf,
-} from "../follower/solid";
-import { limbOf } from "../follower/walk";
+} from "../follower/solid.ts";
+import { limbOf } from "../follower/walk.ts";
 import {
   coinOf,
   doffOf,
@@ -51,7 +51,7 @@ import {
   SIZE,
   stampOf,
   STEPS,
-} from "./leprechaun-acts";
+} from "./leprechaun-acts.ts";
 
 const COAT: Vec3 = [0.4, 19.6, 0];
 const COAT_RADII: Vec3 = [6.8, 9.2, 8.4];

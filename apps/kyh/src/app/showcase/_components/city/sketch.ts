@@ -1,4 +1,4 @@
-import type { Paint, Token } from "./palette";
+import type { Paint, Token } from "./palette.ts";
 
 export type Vec3 = readonly [x: number, y: number, z: number];
 

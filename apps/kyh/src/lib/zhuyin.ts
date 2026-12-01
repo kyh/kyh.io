@@ -1,4 +1,4 @@
-import { graphemesOf } from "@/lib/graphemes";
+import { graphemesOf } from "#/lib/graphemes.ts";
 
 /**
  * What each scrambled heading says in Chinese (traditional, as in Taiwan),

@@ -1,5 +1,5 @@
-import type { Random } from "@/lib/random";
-import { createRandom } from "@/lib/random";
+import type { Random } from "#/lib/random.ts";
+import { createRandom } from "#/lib/random.ts";
 
 export interface Emotes {
   /** What its bubble says now; null, nothing. */

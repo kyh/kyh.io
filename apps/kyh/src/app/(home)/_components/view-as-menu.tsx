@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Menu } from "@base-ui/react/menu";
 import { AnimatePresence, motion } from "motion/react";
 
-import { AnimateSection } from "@/components/animate-text";
+import { AnimateSection } from "#/components/animate-text.tsx";
 import {
   BotIcon,
   ChatGPTIcon,
@@ -13,8 +13,8 @@ import {
   MarkdownIcon,
   TerminalIcon,
   TextIcon,
-} from "@/components/icons";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip";
+} from "#/components/icons.tsx";
+import { Tooltip, TooltipContent, TooltipTrigger } from "#/components/tooltip.tsx";
 
 const iconButtonClassName =
   "inline-flex -m-1 p-1 rounded-sm text-foreground-faded transition-colors duration-150 hover:text-foreground-highlighted hover:bg-background-hover";

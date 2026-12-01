@@ -8,7 +8,7 @@ import {
   huntedEggs,
   progressOf,
   subscribeToEggs,
-} from "./store";
+} from "./store.ts";
 
 test("each egg is found once, and only a new find is heard", () => {
   const heard: string[] = [];

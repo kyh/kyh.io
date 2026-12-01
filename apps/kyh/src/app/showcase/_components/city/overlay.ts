@@ -1,8 +1,8 @@
-import type { Line } from "@/lib/chat";
-import { CHAT_BUBBLE_CLASS } from "@/components/chat-bubble";
-import { gradientOf } from "@/lib/color";
-import { CURSOR_ARROW } from "@/components/cursor";
-import { clamp01, lerp } from "./ease";
+import type { Line } from "#/lib/chat.ts";
+import { CHAT_BUBBLE_CLASS } from "#/components/chat-bubble.tsx";
+import { gradientOf } from "#/lib/color.ts";
+import { CURSOR_ARROW } from "#/components/cursor.tsx";
+import { clamp01, lerp } from "./ease.ts";
 
 const SVG = "http://www.w3.org/2000/svg";
 

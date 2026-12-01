@@ -1,10 +1,10 @@
 import { OrthographicCamera, Plane, Raycaster, Vector2, Vector3 } from "three";
 
-import type { Placed } from "./draw-landmarks";
-import type { Vec3 } from "./sketch";
-import { withinReach } from "./plan";
-import { viewAt } from "./sketch";
-import { approach, clamp } from "./ease";
+import type { Placed } from "./draw-landmarks.ts";
+import type { Vec3 } from "./sketch.ts";
+import { withinReach } from "./plan.ts";
+import { viewAt } from "./sketch.ts";
+import { approach, clamp } from "./ease.ts";
 
 /** CSS pixels per world unit at zoom 1: a cell's diamond is 64px wide. */
 export const PIXELS_PER_UNIT = 64 / Math.SQRT2;

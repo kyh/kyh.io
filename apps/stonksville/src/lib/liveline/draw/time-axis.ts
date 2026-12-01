@@ -1,7 +1,7 @@
-import type { LivelinePalette, ChartLayout } from "../types";
-import { niceTimeInterval } from "../math/intervals";
-import { lerp } from "../math/lerp";
-import { edgeFade } from "./grid";
+import type { LivelinePalette, ChartLayout } from "../types.ts";
+import { niceTimeInterval } from "../math/intervals.ts";
+import { lerp } from "../math/lerp.ts";
+import { edgeFade } from "./grid.ts";
 
 export interface TimeAxisState {
   labels: Map<number, { alpha: number; text: string }>;

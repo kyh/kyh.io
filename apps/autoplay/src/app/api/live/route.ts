@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-import type { LivePayload } from "@/lib/api-contract";
-import { liveRequestSchema } from "@/lib/api-contract";
-import { budgetViewerOf, resolveSource } from "@/lib/lineup";
-import { programming } from "@/lib/live";
-import { errorResponse, readBody, requireSession } from "@/lib/route";
+import type { LivePayload } from "#/lib/api-contract.ts";
+import { liveRequestSchema } from "#/lib/api-contract.ts";
+import { budgetViewerOf, resolveSource } from "#/lib/lineup.ts";
+import { programming } from "#/lib/live.ts";
+import { errorResponse, readBody, requireSession } from "#/lib/route.ts";
 
 export const POST = async (request: NextRequest) => {
   const body = await readBody(

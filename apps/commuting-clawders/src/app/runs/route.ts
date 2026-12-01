@@ -2,9 +2,9 @@ import { revalidateTag } from "next/cache";
 import { connection } from "next/server";
 import * as z from "zod/mini";
 
-import { posterOf } from "@/lib/poster";
-import { runSchema } from "@/lib/runs";
-import { BOARD_TAG, canPost, saveRun, standings } from "@/lib/standings";
+import { posterOf } from "#/lib/poster.ts";
+import { runSchema } from "#/lib/runs.ts";
+import { BOARD_TAG, canPost, saveRun, standings } from "#/lib/standings.ts";
 
 export const GET = async () => {
   await connection();

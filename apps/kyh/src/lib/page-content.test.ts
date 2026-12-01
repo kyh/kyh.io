@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { siteRoutes } from "./config";
-import { aboutContent, contactContent, privacyContent, prosePages } from "./page-content";
+import { siteRoutes } from "./config.ts";
+import { aboutContent, contactContent, privacyContent, prosePages } from "./page-content.ts";
 
 const textLength = (page: (typeof prosePages)[number]) => {
   const blocks = page.sections.flatMap((section) => [

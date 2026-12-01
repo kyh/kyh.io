@@ -1,4 +1,4 @@
-import { graphemesOf } from "@/lib/graphemes";
+import { graphemesOf } from "#/lib/graphemes.ts";
 
 /**
  * The heading scramble, after rauno.me/projects: the text types itself out one

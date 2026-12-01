@@ -1,5 +1,5 @@
-export type * from "./types";
+export type * from "./types.ts";
 
-export * from "./registry";
+export * from "./registry.ts";
 
-export { axisLayout, edgeLayout } from "./configs";
+export { axisLayout, edgeLayout } from "./configs.ts";

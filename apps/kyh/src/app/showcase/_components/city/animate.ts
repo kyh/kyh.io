@@ -1,9 +1,9 @@
 import type { Group } from "three";
 
-import type { Built, LiveScreen } from "./render";
-import type { Scheme, Tint } from "./palette";
-import { greyIn } from "./palette";
-import { TRACK } from "./landmarks-outskirts";
+import type { Built, LiveScreen } from "./render.ts";
+import type { Scheme, Tint } from "./palette.ts";
+import { greyIn } from "./palette.ts";
+import { TRACK } from "./landmarks-outskirts.ts";
 
 const LAUNCH_PERIOD = 46;
 const IGNITION = 30;

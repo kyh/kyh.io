@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { LAG, SPELL, scrambleFrame, scrambleTicks } from "./scramble";
+import { LAG, SPELL, scrambleFrame, scrambleTicks } from "./scramble.ts";
 
 const noise = ["#"];
 

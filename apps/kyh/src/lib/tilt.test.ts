@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { tiltGravity } from "./tilt";
+import { tiltGravity } from "./tilt.ts";
 
 const close = (actual: { x: number; y: number }, x: number, y: number) => {
   assert.ok(Math.abs(actual.x - x) < 1e-9, `x ${actual.x} ≠ ${x}`);

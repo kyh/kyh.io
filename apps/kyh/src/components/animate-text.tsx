@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef } from "react";
 
-import { scrambleFrame, scrambleTicks, TICK_MS } from "@/lib/scramble";
-import { readingOf, scrambleChars } from "@/lib/zhuyin";
+import { scrambleFrame, scrambleTicks, TICK_MS } from "#/lib/scramble.ts";
+import { readingOf, scrambleChars } from "#/lib/zhuyin.ts";
 
 export interface AnimateSectionProps<C> {
   children: React.ReactNode;

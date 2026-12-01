@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 
-import App from "./features/app/app";
+import App from "./features/app/app.tsx";
 
 import "./index.css";
 

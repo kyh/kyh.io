@@ -1,10 +1,10 @@
 import type { Scene } from "three";
 
-import type { Scheme } from "./palette";
-import type { CityPlan } from "./plan";
-import type { Built, Materials } from "./render";
-import type { Schedule } from "./schedule";
-import { cranePose, planWorks, truckPose, yardShown } from "./crews";
+import type { Scheme } from "./palette.ts";
+import type { CityPlan } from "./plan.ts";
+import type { Built, Materials } from "./render.ts";
+import type { Schedule } from "./schedule.ts";
+import { cranePose, planWorks, truckPose, yardShown } from "./crews.ts";
 import {
   drawDumpTruck,
   drawMixer,
@@ -12,10 +12,10 @@ import {
   drawTowerCrane,
   drawYard,
   TRUCK_SCALE,
-} from "./draw-crews";
-import { BUILT, raise } from "./grow";
-import { build } from "./render";
-import { roadGraph } from "./traffic";
+} from "./draw-crews.ts";
+import { BUILT, raise } from "./grow.ts";
+import { build } from "./render.ts";
+import { roadGraph } from "./traffic.ts";
 
 interface Placed<T> {
   work: T;

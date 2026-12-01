@@ -1,10 +1,10 @@
 import { parseArgs } from "node:util";
 import { put } from "@vercel/blob";
 
-import { replayPayloadSchema } from "@/lib/api-contract";
-import { env } from "@/lib/env";
-import { OWNER_SOURCE_ID } from "@/lib/source-kinds";
-import { TEST_STREAM_PATH } from "@/lib/test-stream";
+import { replayPayloadSchema } from "#/lib/api-contract.ts";
+import { env } from "#/lib/env.ts";
+import { OWNER_SOURCE_ID } from "#/lib/source-kinds.ts";
+import { TEST_STREAM_PATH } from "#/lib/test-stream.ts";
 
 const main = async () => {
   if (env.BLOB_READ_WRITE_TOKEN === undefined) {

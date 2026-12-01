@@ -1,12 +1,12 @@
 "use client";
 
-import { useSvgId } from "@/lib/svg-id";
-import { filled, stroked } from "../follower/ink";
-import { Solid } from "../follower/shaded";
-import { Stage } from "../follower/stage";
-import { ShadeDots } from "../piece";
-import { bunny } from "./bunny";
-import { SIZE } from "./bunny-pose";
+import { useSvgId } from "#/lib/svg-id.ts";
+import { filled, stroked } from "../follower/ink.ts";
+import { Solid } from "../follower/shaded.tsx";
+import { Stage } from "../follower/stage.tsx";
+import { ShadeDots } from "../piece.tsx";
+import { bunny } from "./bunny.ts";
+import { SIZE } from "./bunny-pose.ts";
 
 const ink = (width: number) => width / SIZE;
 

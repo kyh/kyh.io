@@ -1,14 +1,14 @@
-import { Card } from "components/card";
-import { LineChart } from "components/line-chart";
-import { StatCard, StatRow } from "components/stat-card";
+import { Card } from "#/components/card.tsx";
+import { LineChart } from "#/components/line-chart.tsx";
+import { StatCard, StatRow } from "#/components/stat-card.tsx";
 import { differenceInDays } from "date-fns";
-import type { CountKey, Day } from "utils/daily";
-import { formatNumber } from "utils/formatter";
-import { stateAbbrevToFullname } from "utils/map-utils";
-import { growthRate } from "utils/stats";
+import type { CountKey, Day } from "#/utils/daily.ts";
+import { formatNumber } from "#/utils/formatter.ts";
+import { stateAbbrevToFullname } from "#/utils/map-utils.ts";
+import { growthRate } from "#/utils/stats.ts";
 
-import { DataFilter } from "./data-filter";
-import type { Selection } from "./data-filter";
+import { DataFilter } from "./data-filter.tsx";
+import type { Selection } from "./data-filter.tsx";
 
 const now = new Date();
 

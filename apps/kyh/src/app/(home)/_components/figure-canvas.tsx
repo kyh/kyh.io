@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 
 export const FigureCanvas = dynamic(
   async () => {
-    const { FigurePhysics } = await import("./figure-physics");
+    const { FigurePhysics } = await import("./figure-physics.tsx");
 
     return FigurePhysics;
   },

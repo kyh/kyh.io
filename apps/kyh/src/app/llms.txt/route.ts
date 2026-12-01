@@ -1,4 +1,4 @@
-import { buildLlmsTxt } from "@/lib/llms-txt";
+import { buildLlmsTxt } from "#/lib/llms-txt.ts";
 
 export const GET = () =>
   new Response(buildLlmsTxt(), {

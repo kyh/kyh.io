@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Box, Text, useBoxMetrics } from "ink";
 import type { DOMElement } from "ink";
 
-import { color, panelBorder } from "../lib/theme";
+import { color, panelBorder } from "../lib/theme.ts";
 
 interface PanelProps {
   title?: string;

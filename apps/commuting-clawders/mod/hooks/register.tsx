@@ -8,7 +8,7 @@ import type {
   TurnStepResult,
 } from "claude-code";
 
-import type { View } from "../types";
+import type { View } from "../types/index.d.ts";
 
 import {
   GRACE_MS,
@@ -20,10 +20,10 @@ import {
   resultOf,
   startTurn,
   statusOf,
-} from "./run";
-import type { Result, Run } from "./run";
-import { drawsImages, frameUrl, lastWords, parseFrame, placementOf } from "./screen";
-import type { Frame, Mode } from "./screen";
+} from "./run.ts";
+import type { Result, Run } from "./run.ts";
+import { drawsImages, frameUrl, lastWords, parseFrame, placementOf } from "./screen.ts";
+import type { Frame, Mode } from "./screen.ts";
 
 const PANE = "clawders";
 const SCREEN = "game";

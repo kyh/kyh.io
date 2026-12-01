@@ -1,4 +1,4 @@
-import type { LayoutConfig } from "./types";
+import type { LayoutConfig } from "./types.ts";
 
 const PADDING = 16;
 

@@ -1,11 +1,11 @@
-import type { Chain } from "../follower/chain";
-import type { Part, Pose } from "../follower/creature";
-import type { Ellipsoid, Vec3 } from "../follower/solid";
-import type { Point } from "../follower/walk";
-import type { Dragon } from "./dragon";
-import type { HeadFrame, Ring } from "./dragon-body";
-import { round } from "../art";
-import { chainAbout, chainPath, hangOf } from "../follower/chain";
+import type { Chain } from "../follower/chain.ts";
+import type { Part, Pose } from "../follower/creature.ts";
+import type { Ellipsoid, Vec3 } from "../follower/solid.ts";
+import type { Point } from "../follower/walk.ts";
+import type { Dragon } from "./dragon.ts";
+import type { HeadFrame, Ring } from "./dragon-body.ts";
+import { round } from "../art.ts";
+import { chainAbout, chainPath, hangOf } from "../follower/chain.ts";
 import {
   add,
   apply,
@@ -26,7 +26,7 @@ import {
   sub,
   tangentsOf,
   toScreen,
-} from "../follower/solid";
+} from "../follower/solid.ts";
 import {
   bodyOf,
   finFacings,
@@ -38,7 +38,7 @@ import {
   spineOf,
   swungOf,
   tailPoints,
-} from "./dragon-body";
+} from "./dragon-body.ts";
 
 const HEAD_SIZE = 1.14;
 const SKULL: Vec3 = [0, 0.4, 0];

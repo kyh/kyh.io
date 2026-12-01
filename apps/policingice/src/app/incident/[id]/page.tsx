@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { desc, sql } from "drizzle-orm";
 
-import { db } from "@/db/drizzle-client";
-import { incidents } from "@/db/drizzle-schema";
+import { db } from "#/db/drizzle-client.ts";
+import { incidents } from "#/db/drizzle-schema.ts";
 
 import {
   incidentDescription,
@@ -11,11 +11,11 @@ import {
   incidentPath,
   incidentTitle,
   serializeJsonLd,
-} from "@/lib/incident-seo";
-import { siteName } from "@/lib/site";
+} from "#/lib/incident-seo.ts";
+import { siteName } from "#/lib/site.ts";
 
-import { getIncident, parseId } from "./get-incident";
-import { IncidentDetail } from "./incident-detail";
+import { getIncident, parseId } from "./get-incident.ts";
+import { IncidentDetail } from "./incident-detail.tsx";
 
 export const ensureStatic = "navigation";
 

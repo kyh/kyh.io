@@ -3,11 +3,11 @@
 import { revalidateTag } from "next/cache";
 import { eq } from "drizzle-orm";
 
-import type { IncidentStatus } from "@/db/drizzle-schema";
-import { db } from "@/db/drizzle-client";
-import { incidents, videos } from "@/db/drizzle-schema";
-import { getSession } from "@/lib/auth";
-import { detectPlatform, isValidVideoUrl, resolveVideoUrl } from "@/lib/video-utils";
+import type { IncidentStatus } from "#/db/drizzle-schema.ts";
+import { db } from "#/db/drizzle-client.ts";
+import { incidents, videos } from "#/db/drizzle-schema.ts";
+import { getSession } from "#/lib/auth.ts";
+import { detectPlatform, isValidVideoUrl, resolveVideoUrl } from "#/lib/video-utils.ts";
 
 interface FeedPost {
   id: string;

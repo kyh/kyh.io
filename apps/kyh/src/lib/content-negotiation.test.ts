@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { acceptsHtml, acceptsMarkdown, prefersHtml } from "./content-negotiation";
+import { acceptsHtml, acceptsMarkdown, prefersHtml } from "./content-negotiation.ts";
 
 test("recognises an explicit markdown request", () => {
   assert.equal(acceptsMarkdown("text/markdown"), true);

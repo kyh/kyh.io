@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { WALLS } from "./palette";
-import { box, createSketch } from "./sketch";
-import { createHeights } from "./heights";
+import { WALLS } from "./palette.ts";
+import { box, createSketch } from "./sketch.ts";
+import { createHeights } from "./heights.ts";
 
 test("over a building its roof is the top; off it the floor is", () => {
   const sketch = createSketch();

@@ -1,6 +1,6 @@
-import type { Gait, Point, Walker } from "../follower/walk";
-import { PITCH } from "../follower/solid";
-import { spotOf, stepWalker } from "../follower/walk";
+import type { Gait, Point, Walker } from "../follower/walk.ts";
+import { PITCH } from "../follower/solid.ts";
+import { spotOf, stepWalker } from "../follower/walk.ts";
 
 const SIN = Math.sin(PITCH);
 

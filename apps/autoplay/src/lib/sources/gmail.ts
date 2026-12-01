@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import { cachedPick, decodeEntities, fetchJson } from "./types";
-import type { AccessOf, Item, SourceContext } from "./types";
+import { cachedPick, decodeEntities, fetchJson } from "./types.ts";
+import type { AccessOf, Item, SourceContext } from "./types.ts";
 
 const GMAIL_BASE = "https://gmail.googleapis.com/gmail/v1/users/me";
 const LIST_QUERY = "newer_than:7d -in:chats -category:social";

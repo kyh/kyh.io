@@ -1,13 +1,13 @@
 import { useMemo, useState } from "react";
 import { format, geoAlbersUsa, geoPath, group, index, max, scaleSqrt, scaleThreshold } from "d3";
 import type { GeoPath, ScalePower } from "d3";
-import statesGeoJson from "data/states.json";
+import statesGeoJson from "#/data/states.json";
 import type { Feature, MultiPolygon, Polygon } from "geojson";
-import type { MapField, StateDay } from "utils/daily";
-import { formatDate, formatNumber } from "utils/formatter";
+import type { MapField, StateDay } from "#/utils/daily.ts";
+import { formatDate, formatNumber } from "#/utils/formatter.ts";
 import { z } from "zod";
 
-import { ChoroLegend } from "./choro-legend";
+import { ChoroLegend } from "./choro-legend.tsx";
 
 const ring = z.array(z.array(z.number()));
 

@@ -1,5 +1,5 @@
-import type { Footprint } from "./draw-kit";
-import type { Sketch } from "./sketch";
+import type { Footprint } from "./draw-kit.ts";
+import type { Sketch } from "./sketch.ts";
 
 /** A lot to build on, and the height of the ground under it. */
 export interface Site extends Footprint {

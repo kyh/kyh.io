@@ -6,7 +6,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { cn } from "cn";
 
-import { SortableGrid } from "@/components/sortable-grid";
+import { SortableGrid } from "#/components/sortable-grid.tsx";
 
 interface Point {
   x: number;

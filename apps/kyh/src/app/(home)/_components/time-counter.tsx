@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import { Counter } from "@/components/counter";
+import { Counter } from "#/components/counter.tsx";
 
 const getPstTime = () =>
   new Date().toLocaleString("en-US", {

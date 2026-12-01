@@ -1,6 +1,6 @@
 import { Box, Text } from "ink";
 
-import { color } from "../lib/theme";
+import { color } from "../lib/theme.ts";
 
 interface HeaderProps {
   clock: string;

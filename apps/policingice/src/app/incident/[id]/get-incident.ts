@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 
-import { db } from "@/db/drizzle-client";
+import { db } from "#/db/drizzle-client.ts";
 
 /** An approved, visible incident, or null; shared by the page, its metadata and its card. */
 export const getIncident = async (id: number) => {

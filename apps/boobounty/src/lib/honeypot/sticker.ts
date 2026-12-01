@@ -1,6 +1,6 @@
 import { CanvasTexture, Mesh, MeshStandardMaterial, PlaneGeometry, SRGBColorSpace } from "three";
 
-import { labelRadiusAt } from "./models";
+import { labelRadiusAt } from "./models.ts";
 
 const FONT = "BooMarker";
 const FONT_URL = "/fonts/permanent-marker.woff2";

@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-import type { ReplayPayload } from "@/lib/api-contract";
-import { getSession } from "@/lib/auth";
-import { resolveSource } from "@/lib/lineup";
-import { listSessions } from "@/lib/recordings";
-import { errorResponse } from "@/lib/route";
+import type { ReplayPayload } from "#/lib/api-contract.ts";
+import { getSession } from "#/lib/auth.ts";
+import { resolveSource } from "#/lib/lineup.ts";
+import { listSessions } from "#/lib/recordings.ts";
+import { errorResponse } from "#/lib/route.ts";
 
 export const GET = async (request: NextRequest) => {
   const sourceId = request.nextUrl.searchParams.get("sourceId");

@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-import { recordingRequestSchema } from "@/lib/api-contract";
-import { addChunk } from "@/lib/recordings";
-import { errorResponse, readBody, requireOwner } from "@/lib/route";
-import { OWNER_SOURCE_ID } from "@/lib/source-kinds";
+import { recordingRequestSchema } from "#/lib/api-contract.ts";
+import { addChunk } from "#/lib/recordings.ts";
+import { errorResponse, readBody, requireOwner } from "#/lib/route.ts";
+import { OWNER_SOURCE_ID } from "#/lib/source-kinds.ts";
 
 // WARNING: only the station's own Blob store; any other URL lets a replay play whatever someone points it at.
 const inOwnStore = (url: string) => {

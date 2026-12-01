@@ -1,11 +1,11 @@
 import { useState } from "react";
 
-import { ScrollyStory } from "../../components/scrolly-story";
-import type { StorySteps } from "../../components/scrolly-story";
-import { salaryData } from "./data";
-import { makeFirstGuess } from "./model";
-import { PredictionGraphic } from "./prediction-graphic";
-import type { PredictionScene } from "./prediction-graphic";
+import { ScrollyStory } from "../../components/scrolly-story.tsx";
+import type { StorySteps } from "../../components/scrolly-story.tsx";
+import { salaryData } from "./data.ts";
+import { makeFirstGuess } from "./model.ts";
+import { PredictionGraphic } from "./prediction-graphic.tsx";
+import type { PredictionScene } from "./prediction-graphic.tsx";
 
 const steps: StorySteps<PredictionScene> = [
   {

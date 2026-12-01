@@ -1,4 +1,4 @@
-import type { LivelinePoint, Momentum } from "../types";
+import type { LivelinePoint, Momentum } from "../types.ts";
 
 /**
  * Auto-detect momentum from recent data points.

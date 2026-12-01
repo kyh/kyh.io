@@ -1,6 +1,6 @@
-import type { Art } from "../art";
-import type { Theme } from "../theme";
-import { span } from "../calendar";
+import type { Art } from "../art.ts";
+import type { Theme } from "../theme.ts";
+import { span } from "../calendar.ts";
 
 /** A heart, for a piece or anything else drawn in its 24×24 box. */
 export const HEART =

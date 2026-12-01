@@ -1,19 +1,26 @@
-import type { Random } from "@/lib/random";
-import { createRandom } from "@/lib/random";
-import type { Chain, Stuff } from "../follower/chain";
-import type { Creature } from "../follower/creature";
-import type { Emotes } from "../follower/emote";
-import type { Spring } from "../follower/solid";
-import type { Point } from "../follower/walk";
-import type { Flex } from "./flex";
-import { flickChain, stepChain } from "../follower/chain";
-import { createEmotes, reached, say, stepEmotes } from "../follower/emote";
-import { headingOf, PITCH, smooth, springAt, stepAngle, stepSpring } from "../follower/solid";
-import { approach, turnBack } from "../follower/walk";
-import { flexAt, kickFlex, stepFlex } from "./flex";
-import type { View } from "./lovebird-pose";
-import { lovebirdPose, settleFaces, settleView, SIZE, tailHangOf, viewOf } from "./lovebird-pose";
-import { strokeAt } from "./wingbeat";
+import type { Random } from "#/lib/random.ts";
+import { createRandom } from "#/lib/random.ts";
+import type { Chain, Stuff } from "../follower/chain.ts";
+import type { Creature } from "../follower/creature.ts";
+import type { Emotes } from "../follower/emote.ts";
+import type { Spring } from "../follower/solid.ts";
+import type { Point } from "../follower/walk.ts";
+import type { Flex } from "./flex.ts";
+import { flickChain, stepChain } from "../follower/chain.ts";
+import { createEmotes, reached, say, stepEmotes } from "../follower/emote.ts";
+import { headingOf, PITCH, smooth, springAt, stepAngle, stepSpring } from "../follower/solid.ts";
+import { approach, turnBack } from "../follower/walk.ts";
+import { flexAt, kickFlex, stepFlex } from "./flex.ts";
+import type { View } from "./lovebird-pose.ts";
+import {
+  lovebirdPose,
+  settleFaces,
+  settleView,
+  SIZE,
+  tailHangOf,
+  viewOf,
+} from "./lovebird-pose.ts";
+import { strokeAt } from "./wingbeat.ts";
 
 /** A moment's business, perched: a preen, a chirp, a cock of the head, a rousing shake of its feathers, a nuzzle petted. */
 type Act = "none" | "preen" | "chirp" | "tilt" | "rouse" | "nuzzle";

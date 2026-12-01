@@ -1,8 +1,8 @@
-import type { Ground, Held } from "./carry";
-import type { Spot } from "./net";
-import { carryTo, flightOf, pickUp, throwOf } from "./carry";
-import { clamp, easeInOut, lerp } from "./ease";
-import { CENTER, inland } from "./plan";
+import type { Ground, Held } from "./carry.ts";
+import type { Spot } from "./net.ts";
+import { carryTo, flightOf, pickUp, throwOf } from "./carry.ts";
+import { clamp, easeInOut, lerp } from "./ease.ts";
+import { CENTER, inland } from "./plan.ts";
 
 /** How many sailboats circle the island; the ferry, when there's a pier, comes after them. */
 export const SAILBOATS = 3;

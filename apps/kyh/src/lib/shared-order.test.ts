@@ -8,7 +8,7 @@ import {
   ordersEntry,
   parseReorder,
   readSharedOrder,
-} from "./shared-order";
+} from "./shared-order.ts";
 
 test("a reorder intent parses only in the right shape", () => {
   assert.deepEqual(parseReorder({ grid: "side-quests", n: 3, order: ["a", "b"] }), {

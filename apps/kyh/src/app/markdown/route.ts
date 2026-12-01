@@ -1,4 +1,4 @@
-import { buildHomeMarkdown } from "@/lib/markdown";
+import { buildHomeMarkdown } from "#/lib/markdown.ts";
 
 export const GET = () =>
   new Response(buildHomeMarkdown(), {

@@ -1,9 +1,9 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { and, eq, gt, isNull, lt, or, sql } from "drizzle-orm";
 
-import { db } from "@/db/drizzle-client";
-import { inviteCode } from "@/db/drizzle-schema";
-import { env } from "@/lib/env";
+import { db } from "#/db/drizzle-client.ts";
+import { inviteCode } from "#/db/drizzle-schema.ts";
+import { env } from "#/lib/env.ts";
 
 export const INVITE_COOKIE = "autoplay.invite";
 

@@ -1,6 +1,6 @@
-import type { Vec3 } from "./solid";
-import type { Point, Walker } from "./walk";
-import { add, dot, normalize, PITCH, scale, sub } from "./solid";
+import type { Vec3 } from "./solid.ts";
+import type { Point, Walker } from "./walk.ts";
+import { add, dot, normalize, PITCH, scale, sub } from "./solid.ts";
 
 const SIN = Math.sin(PITCH);
 

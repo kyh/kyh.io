@@ -1,8 +1,8 @@
-import { topHatTrim } from "@/app/showcase/_components/city/blimp";
-import { topHat } from "@/app/showcase/_components/city/hats";
-import { giantShamrock } from "@/app/showcase/_components/city/decor-giants";
-import { potOfGold, rainbow } from "@/app/showcase/_components/city/decor-props";
-import type { Town } from "@/app/showcase/_components/city/town-theme";
+import { topHatTrim } from "#/app/showcase/_components/city/blimp.ts";
+import { topHat } from "#/app/showcase/_components/city/hats.ts";
+import { giantShamrock } from "#/app/showcase/_components/city/decor-giants.ts";
+import { potOfGold, rainbow } from "#/app/showcase/_components/city/decor-props.ts";
+import type { Town } from "#/app/showcase/_components/city/town-theme.ts";
 
 export const town: Town = {
   blimp: {

@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import type { Junction, Road } from "./plan";
-import type { Site } from "./schedule";
-import { cranePose, planWorks, truckPose, yardShown } from "./crews";
-import { roadGraph } from "./traffic";
+import type { Junction, Road } from "./plan.ts";
+import type { Site } from "./schedule.ts";
+import { cranePose, planWorks, truckPose, yardShown } from "./crews.ts";
+import { roadGraph } from "./traffic.ts";
 
 const junctions: Junction[] = [];
 const roads: Road[] = [];

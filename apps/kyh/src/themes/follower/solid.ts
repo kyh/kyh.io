@@ -1,5 +1,5 @@
-import type { Point } from "./walk";
-import { ellipse, round } from "../art";
+import type { Point } from "./walk.ts";
+import { ellipse, round } from "../art.ts";
 
 export type Vec3 = readonly [number, number, number];
 

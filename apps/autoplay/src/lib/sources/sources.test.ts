@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { isNewsletter, parseFrom } from "./gmail";
-import { bestOf, decodeEntities, itemKind, plainText, recencyScore } from "./types";
+import { isNewsletter, parseFrom } from "./gmail.ts";
+import { bestOf, decodeEntities, itemKind, plainText, recencyScore } from "./types.ts";
 
 describe("isNewsletter", () => {
   it("is decided by list headers, not by the sender", () => {

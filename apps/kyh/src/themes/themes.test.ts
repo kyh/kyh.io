@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { FOLLOWERS } from "./followers";
-import { DEFAULT_THEME, THEMES, themeOn, windowIn } from "./index";
+import { FOLLOWERS } from "./followers.ts";
+import { DEFAULT_THEME, THEMES, themeOn, windowIn } from "./index.ts";
 
 const on = (year: number, month: number, day: number) => themeOn(new Date(year, month - 1, day));
 

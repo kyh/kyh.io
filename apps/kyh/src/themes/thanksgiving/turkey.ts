@@ -1,20 +1,27 @@
-import type { Random } from "@/lib/random";
-import { createRandom } from "@/lib/random";
-import type { Creature, Landing } from "../follower/creature";
-import type { Hat } from "../follower/hatted";
-import type { Emotes } from "../follower/emote";
-import type { Feet, Steps } from "../follower/feet";
-import type { Spring } from "../follower/solid";
-import type { Chain } from "../follower/chain";
-import type { Gait, Point, Walker } from "../follower/walk";
-import { createEmotes, PETTED_S, reached, say, sayWithHeart, stepEmotes } from "../follower/emote";
-import { createFeet, groundSpeedOf, keepPace, stepFeet } from "../follower/feet";
-import { faceGoal, smooth, springAt, stepAngle, stepSpring } from "../follower/solid";
-import { createChain, flickChain, hangOf, stepChain } from "../follower/chain";
-import { createHat, isEyeing, stepHat, wearHat } from "../follower/hatted";
-import { createWalker, isOnWalker, stepWalker } from "../follower/walk";
-import { FLESH, holdFlesh } from "./flesh";
-import { fleshOf, SIZE, turkeyPose, wingOverOf } from "./turkey-pose";
+import type { Random } from "#/lib/random.ts";
+import { createRandom } from "#/lib/random.ts";
+import type { Creature, Landing } from "../follower/creature.ts";
+import type { Hat } from "../follower/hatted.ts";
+import type { Emotes } from "../follower/emote.ts";
+import type { Feet, Steps } from "../follower/feet.ts";
+import type { Spring } from "../follower/solid.ts";
+import type { Chain } from "../follower/chain.ts";
+import type { Gait, Point, Walker } from "../follower/walk.ts";
+import {
+  createEmotes,
+  PETTED_S,
+  reached,
+  say,
+  sayWithHeart,
+  stepEmotes,
+} from "../follower/emote.ts";
+import { createFeet, groundSpeedOf, keepPace, stepFeet } from "../follower/feet.ts";
+import { faceGoal, smooth, springAt, stepAngle, stepSpring } from "../follower/solid.ts";
+import { createChain, flickChain, hangOf, stepChain } from "../follower/chain.ts";
+import { createHat, isEyeing, stepHat, wearHat } from "../follower/hatted.ts";
+import { createWalker, isOnWalker, stepWalker } from "../follower/walk.ts";
+import { FLESH, holdFlesh } from "./flesh.ts";
+import { fleshOf, SIZE, turkeyPose, wingOverOf } from "./turkey-pose.ts";
 
 const TOP = 150;
 

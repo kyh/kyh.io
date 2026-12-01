@@ -1,4 +1,4 @@
-import { absoluteUrl, siteConfig } from "@/lib/config";
+import { absoluteUrl, siteConfig } from "#/lib/config.ts";
 
 /** The JSON Schema subset this document uses. */
 interface SchemaObject {

@@ -1,8 +1,8 @@
-import type { Paint, Token } from "./palette";
-import type { Tree } from "./plan";
-import type { Point2, Side, Sketch, Vec3, Weight } from "./sketch";
-import { paint, WALLS } from "./palette";
-import { hashString } from "@/lib/random";
+import type { Paint, Token } from "./palette.ts";
+import type { Tree } from "./plan.ts";
+import type { Point2, Side, Sketch, Vec3, Weight } from "./sketch.ts";
+import { paint, WALLS } from "./palette.ts";
+import { hashString } from "#/lib/random.ts";
 import {
   ball,
   box,
@@ -17,7 +17,7 @@ import {
   seesWall,
   sub,
   wallLength,
-} from "./sketch";
+} from "./sketch.ts";
 
 export const FLOOR = 0.36;
 const CANOPY = paint("tree", "tree", "treeShade");

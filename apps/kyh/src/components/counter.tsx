@@ -3,7 +3,7 @@
 import type { Transition } from "motion/react";
 import { useCallback, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { graphemesOf } from "@/lib/graphemes";
+import { graphemesOf } from "#/lib/graphemes.ts";
 
 interface VerticalProps {
   letter: string;

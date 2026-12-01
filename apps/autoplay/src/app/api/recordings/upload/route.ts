@@ -4,9 +4,9 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { z } from "zod";
 
-import { MAX_CHUNK_BYTES } from "@/lib/recordings";
-import { errorResponse, requireOwner } from "@/lib/route";
-import { OWNER_SOURCE_ID } from "@/lib/source-kinds";
+import { MAX_CHUNK_BYTES } from "#/lib/recordings.ts";
+import { errorResponse, requireOwner } from "#/lib/route.ts";
+import { OWNER_SOURCE_ID } from "#/lib/source-kinds.ts";
 
 const blobEventSchema = z.discriminatedUnion("type", [
   z.object({

@@ -1,17 +1,17 @@
-import type { Random } from "@/lib/random";
-import type { ThemeId } from "@/themes";
-import { createRandom, hashString } from "@/lib/random";
-import { themeOf } from "@/themes";
-import { TOWNS } from "@/themes/towns";
-import type { BlimpLook } from "./blimp";
-import type { Kind } from "./open-spots";
-import type { Emote } from "./overlay";
-import type { Repaint, Time, Token, Scheme } from "./palette";
-import type { CityPlan } from "./plan";
-import type { Flyer } from "./sky";
-import type { Placed, Sketch } from "./sketch";
-import { eaveLights } from "./decor-props";
-import { KINDS, openSpots } from "./open-spots";
+import type { Random } from "#/lib/random.ts";
+import type { ThemeId } from "#/themes/index.ts";
+import { createRandom, hashString } from "#/lib/random.ts";
+import { themeOf } from "#/themes/index.ts";
+import { TOWNS } from "#/themes/towns.ts";
+import type { BlimpLook } from "./blimp.ts";
+import type { Kind } from "./open-spots.ts";
+import type { Emote } from "./overlay.ts";
+import type { Repaint, Time, Token, Scheme } from "./palette.ts";
+import type { CityPlan } from "./plan.ts";
+import type { Flyer } from "./sky.ts";
+import type { Placed, Sketch } from "./sketch.ts";
+import { eaveLights } from "./decor-props.ts";
+import { KINDS, openSpots } from "./open-spots.ts";
 
 const SPOTS_A_STEP = 12;
 

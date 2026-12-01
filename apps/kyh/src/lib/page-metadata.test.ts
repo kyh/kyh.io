@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { THEMES } from "@/themes";
-import { siteConfig, siteRoutes } from "./config";
-import { buildPageMetadata, ogVideoOf, siteVideoFor } from "./page-metadata";
+import { THEMES } from "#/themes/index.ts";
+import { siteConfig, siteRoutes } from "./config.ts";
+import { buildPageMetadata, ogVideoOf, siteVideoFor } from "./page-metadata.ts";
 
 test("every canonical route shares the theme's clip as og:video", () => {
   for (const { id } of THEMES) {

@@ -1,4 +1,4 @@
-import { db } from "@/db/drizzle-client";
+import { db } from "#/db/drizzle-client.ts";
 
 const siteUrl = "https://policingice.com";
 const DEFAULT_LIMIT = 100;

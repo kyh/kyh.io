@@ -3,12 +3,12 @@
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 
-import { lastPointer, pointerLifted, subscribeToPointer } from "@/lib/pointer";
-import type { Spider as Body } from "./bungee";
-import { bounce, climb, SLACK, settled } from "./bungee";
-import { themeOf } from "./index";
-import { useTheme } from "./store";
-import type { Bend } from "./web";
+import { lastPointer, pointerLifted, subscribeToPointer } from "#/lib/pointer.ts";
+import type { Spider as Body } from "./bungee.ts";
+import { bounce, climb, SLACK, settled } from "./bungee.ts";
+import { themeOf } from "./index.ts";
+import { useTheme } from "./store.ts";
+import type { Bend } from "./web.ts";
 import {
   BEND_REACH,
   HANG,
@@ -19,7 +19,7 @@ import {
   WEB_PATH,
   WEB_SIZE,
   webPath,
-} from "./web";
+} from "./web.ts";
 
 type Side = "left" | "right";
 

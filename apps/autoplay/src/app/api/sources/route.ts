@@ -1,15 +1,15 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-import type { ChannelsPayload } from "@/lib/api-contract";
+import type { ChannelsPayload } from "#/lib/api-contract.ts";
 import {
   addSourceRequestSchema,
   removeSourceRequestSchema,
   reorderSourcesRequestSchema,
-} from "@/lib/api-contract";
-import { addRssSource, listChannels, removeSource, reorderSources } from "@/lib/lineup";
-import { errorResponse, readBody, requireSession } from "@/lib/route";
-import type { Session } from "@/lib/route";
+} from "#/lib/api-contract.ts";
+import { addRssSource, listChannels, removeSource, reorderSources } from "#/lib/lineup.ts";
+import { errorResponse, readBody, requireSession } from "#/lib/route.ts";
+import type { Session } from "#/lib/route.ts";
 
 const lineupResponse = async (session: Session) => {
   const payload: ChannelsPayload = { channels: await listChannels(session) };

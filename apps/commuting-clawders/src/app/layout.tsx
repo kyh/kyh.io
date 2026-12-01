@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 
-import { description, ogVideo, serializedStructuredData } from "@/lib/og-video";
-import { SITE_URL } from "@/lib/site";
+import { description, ogVideo, serializedStructuredData } from "#/lib/og-video.ts";
+import { SITE_URL } from "#/lib/site.ts";
 
 import "./globals.css";
 

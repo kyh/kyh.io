@@ -1,8 +1,8 @@
-import type { Footprint } from "./draw-kit";
-import type { Paint, Token } from "./palette";
-import type { Block, Tree } from "./plan";
-import type { Random } from "@/lib/random";
-import type { Side, Sketch } from "./sketch";
+import type { Footprint } from "./draw-kit.ts";
+import type { Paint, Token } from "./palette.ts";
+import type { Block, Tree } from "./plan.ts";
+import type { Random } from "#/lib/random.ts";
+import type { Side, Sketch } from "./sketch.ts";
 import {
   bench,
   bush,
@@ -19,10 +19,10 @@ import {
   storefront,
   tree,
   windows,
-} from "./draw-kit";
-import { ACCENTS, paint, ROOF_GRAY, ROOFS, WALLS } from "./palette";
-import { createRandom } from "@/lib/random";
-import { ball, box, ellipse, face, gable, ground, hip, onWall, round } from "./sketch";
+} from "./draw-kit.ts";
+import { ACCENTS, paint, ROOF_GRAY, ROOFS, WALLS } from "./palette.ts";
+import { createRandom } from "#/lib/random.ts";
+import { ball, box, ellipse, face, gable, ground, hip, onWall, round } from "./sketch.ts";
 
 export const CURB_TOP = 0.04;
 const LAWN = paint("lawn", "lawn", "lawn");

@@ -2,12 +2,12 @@ import { useEffect, useRef } from "react";
 import type { RefObject } from "react";
 import { Interpolator, lerp } from "@vibedgames/multiplayer";
 
-import type { Chat } from "@/lib/chat";
-import { lineOf } from "@/lib/chat";
-import type { PagePoint } from "@/lib/page-point";
-import { readViewport, toScreen } from "@/lib/page-point";
-import { useSvgId } from "@/lib/svg-id";
-import { ChatBubble } from "@/components/chat-bubble";
+import type { Chat } from "#/lib/chat.ts";
+import { lineOf } from "#/lib/chat.ts";
+import type { PagePoint } from "#/lib/page-point.ts";
+import { readViewport, toScreen } from "#/lib/page-point.ts";
+import { useSvgId } from "#/lib/svg-id.ts";
+import { ChatBubble } from "#/components/chat-bubble.tsx";
 
 interface CursorProps {
   at: PagePoint;

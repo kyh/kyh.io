@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { santaHat, witchHat } from "./hats";
-import { PALETTE } from "./palette";
-import { pictureOf } from "./picture";
+import { santaHat, witchHat } from "./hats.ts";
+import { PALETTE } from "./palette.ts";
+import { pictureOf } from "./picture.ts";
 
 test("a hat's picture frames its brim's middle and draws its faces and ink", () => {
   const { box, layers } = pictureOf(witchHat, "night");

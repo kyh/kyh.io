@@ -1,10 +1,10 @@
-import type { Part, Pose } from "../follower/creature";
-import type { Ellipse, Mat3, Vec3 } from "../follower/solid";
-import type { Point } from "../follower/walk";
-import type { Lovebird } from "./lovebird";
-import { HELD, upstrokeAt } from "./wingbeat";
-import { round } from "../art";
-import { chainAbout, hangOf } from "../follower/chain";
+import type { Part, Pose } from "../follower/creature.ts";
+import type { Ellipse, Mat3, Vec3 } from "../follower/solid.ts";
+import type { Point } from "../follower/walk.ts";
+import type { Lovebird } from "./lovebird.ts";
+import { HELD, upstrokeAt } from "./wingbeat.ts";
+import { round } from "../art.ts";
+import { chainAbout, hangOf } from "../follower/chain.ts";
 import {
   add,
   apply,
@@ -33,7 +33,7 @@ import {
   toScreen,
   TOWARD_CAMERA,
   yawOf,
-} from "../follower/solid";
+} from "../follower/solid.ts";
 
 /**
  * How big it's drawn, to its own pixels: about the ghost's size on the

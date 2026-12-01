@@ -1,5 +1,5 @@
-import type { LayoutLabels, QuadrantColors } from "./types";
-import { getAllLayouts, getDefaultLabels } from "./layouts/registry";
+import type { LayoutLabels, QuadrantColors } from "./types.ts";
+import { getAllLayouts, getDefaultLabels } from "./layouts/registry.ts";
 
 export const DEFAULT_QUADRANT_COLORS: QuadrantColors = {
   bottomLeft: "transparent",

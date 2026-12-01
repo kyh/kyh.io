@@ -1,4 +1,4 @@
-import { PageContainer } from "components/page-container";
+import { PageContainer } from "#/components/page-container.tsx";
 import { Link } from "react-router-dom";
 
 export const NotFoundPage = () => (

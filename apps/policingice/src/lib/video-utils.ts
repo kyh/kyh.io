@@ -1,4 +1,4 @@
-import type { VideoPlatform } from "@/db/drizzle-schema";
+import type { VideoPlatform } from "#/db/drizzle-schema.ts";
 
 export const detectPlatform: (url: string) => VideoPlatform = (url) => {
   const u = url.toLowerCase();

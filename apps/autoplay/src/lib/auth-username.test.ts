@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { z } from "zod";
 
-import { auth } from "./auth";
+import { auth } from "./auth.ts";
 
 const fieldSchema = z.object({ input: z.boolean().optional() });
 

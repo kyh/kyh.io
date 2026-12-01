@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import * as cli from "../../../cli/src/data/content";
-import { projects, workHistory } from "./data";
+import * as cli from "../../../cli/src/data/content.ts";
+import { projects, workHistory } from "./data.ts";
 
 const withoutEmoji = (text: string) =>
   text

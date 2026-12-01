@@ -1,6 +1,6 @@
-import type { CityPlan, Rect } from "./plan";
-import { CENTER, contains } from "./plan";
-import { createRandom } from "@/lib/random";
+import type { CityPlan, Rect } from "./plan.ts";
+import { CENTER, contains } from "./plan.ts";
+import { createRandom } from "#/lib/random.ts";
 
 /** Cells a building rises a second while it's going up. */
 export const RISE = 4;

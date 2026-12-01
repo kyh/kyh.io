@@ -1,9 +1,9 @@
 "use client";
 
-import { EasterEggProvider } from "@/easter-eggs/provider";
+import { EasterEggProvider } from "#/easter-eggs/provider.tsx";
 
-import { MultiplayerProvider } from "./multiplayer/provider";
-import { TooltipProvider } from "./tooltip";
+import { MultiplayerProvider } from "./multiplayer/provider.tsx";
+import { TooltipProvider } from "./tooltip.tsx";
 
 export const Providers = ({ children }: { children: React.ReactNode }) => (
   <TooltipProvider>

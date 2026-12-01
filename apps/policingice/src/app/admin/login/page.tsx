@@ -5,8 +5,8 @@ import { Field } from "@base-ui/react/field";
 import { Form } from "@base-ui/react/form";
 import { useRouter } from "next/navigation";
 
-import { authClient } from "@/lib/auth-client";
-import { formString } from "@/lib/form-utils";
+import { authClient } from "#/lib/auth-client.ts";
+import { formString } from "#/lib/form-utils.ts";
 
 const AdminLogin = () => {
   const router = useRouter();

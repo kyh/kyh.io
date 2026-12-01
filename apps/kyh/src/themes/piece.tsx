@@ -1,9 +1,9 @@
 "use client";
 
-import type { Token } from "@/app/showcase/_components/city/palette";
-import { PALETTE } from "@/app/showcase/_components/city/palette";
-import { useSvgId } from "@/lib/svg-id";
-import type { Art, Layer } from "./art";
+import type { Token } from "#/app/showcase/_components/city/palette.ts";
+import { PALETTE } from "#/app/showcase/_components/city/palette.ts";
+import { useSvgId } from "#/lib/svg-id.ts";
+import type { Art, Layer } from "./art.ts";
 
 /** A palette color by day and by night, as the page is. */
 export const townColor = (token: Token) =>

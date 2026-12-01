@@ -1,10 +1,10 @@
-import type { Rect } from "./plan";
-import type { Schedule, Site } from "./schedule";
-import type { Graph } from "./traffic";
-import { createRandom } from "@/lib/random";
-import { RISE } from "./schedule";
-import { edgePoint, LANE, nearestEdge, pathTo, routeTo } from "./traffic";
-import { clamp01, easeInOut, shownBetween } from "./ease";
+import type { Rect } from "./plan.ts";
+import type { Schedule, Site } from "./schedule.ts";
+import type { Graph } from "./traffic.ts";
+import { createRandom } from "#/lib/random.ts";
+import { RISE } from "./schedule.ts";
+import { edgePoint, LANE, nearestEdge, pathTo, routeTo } from "./traffic.ts";
+import { clamp01, easeInOut, shownBetween } from "./ease.ts";
 
 const ONE_CRANE = 2.5;
 const TWO_CRANES = 5;

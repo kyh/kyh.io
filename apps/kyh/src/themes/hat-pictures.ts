@@ -1,8 +1,8 @@
-import type { Picture } from "@/app/showcase/_components/city/picture";
-import { pictureOf } from "@/app/showcase/_components/city/picture";
-import type { ThemeId } from ".";
-import { THEMES } from ".";
-import { TOWNS } from "./towns";
+import type { Picture } from "#/app/showcase/_components/city/picture.ts";
+import { pictureOf } from "#/app/showcase/_components/city/picture.ts";
+import type { ThemeId } from "./index.ts";
+import { THEMES } from "./index.ts";
+import { TOWNS } from "./towns.ts";
 
 export type HatPictures = Partial<Record<ThemeId, Picture>>;
 

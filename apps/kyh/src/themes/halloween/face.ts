@@ -1,6 +1,6 @@
-import type { Random } from "@/lib/random";
-import { createRandom } from "@/lib/random";
-import { ellipse, point } from "../art";
+import type { Random } from "#/lib/random.ts";
+import { createRandom } from "#/lib/random.ts";
+import { ellipse, point } from "../art.ts";
 
 interface Point {
   x: number;

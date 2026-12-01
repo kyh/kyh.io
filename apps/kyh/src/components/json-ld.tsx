@@ -2,8 +2,8 @@ import {
   buildStructuredData,
   buildVideoObject,
   serializeStructuredData,
-} from "@/lib/structured-data";
-import { todaysVideo } from "@/lib/todays-video";
+} from "#/lib/structured-data.ts";
+import { todaysVideo } from "#/lib/todays-video.ts";
 
 const structuredData = serializeStructuredData(buildStructuredData());
 

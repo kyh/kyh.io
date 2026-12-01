@@ -1,4 +1,4 @@
-import type { LivelinePalette, ChartLayout } from "../types";
+import type { LivelinePalette, ChartLayout } from "../types.ts";
 
 export interface MultiSeriesHoverEntry {
   color: string;

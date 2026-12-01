@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { createShow, glowOf, MARGIN, ROCKETS, SPARKS, stepShow, WAIT } from "./fireworks";
+import { createShow, glowOf, MARGIN, ROCKETS, SPARKS, stepShow, WAIT } from "./fireworks.ts";
 
 const WIDTH = 1200;
 const HEIGHT = 800;

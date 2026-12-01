@@ -7,14 +7,21 @@ import type {
   ToolUseSummary,
 } from "claude-code";
 
-import type { Review } from "../types";
-import { ledgerOf, statusOf, usesOf } from "./evidence";
-import type { Ledger, Row, Use } from "./evidence";
-import { DIFF_SCRIPT, fingerprintOf, hashOf, parseDiff } from "./git";
-import { MARK_LOOK, VERDICT_COLOR, scoreRows, statusLine, verdictChip, verdictLine } from "./board";
-import { asksOf, checksLine, fixLine, promptOf, replyOf, scorecardOf, verdictOf } from "./grade";
-import { entriesOf, linesOf, matchesOf } from "./look";
-import type { Look } from "./look";
+import type { Review } from "../types/index.d.ts";
+import { ledgerOf, statusOf, usesOf } from "./evidence.ts";
+import type { Ledger, Row, Use } from "./evidence.ts";
+import { DIFF_SCRIPT, fingerprintOf, hashOf, parseDiff } from "./git.ts";
+import {
+  MARK_LOOK,
+  VERDICT_COLOR,
+  scoreRows,
+  statusLine,
+  verdictChip,
+  verdictLine,
+} from "./board.ts";
+import { asksOf, checksLine, fixLine, promptOf, replyOf, scorecardOf, verdictOf } from "./grade.ts";
+import { entriesOf, linesOf, matchesOf } from "./look.ts";
+import type { Look } from "./look.ts";
 import {
   BAR,
   checksOf,
@@ -29,11 +36,11 @@ import {
   packageFrom,
   reviewText,
   unverifiedOf,
-} from "./proof";
-import type { Package, Check } from "./proof";
-import { reviewChange } from "./review";
-import type { Models, Ports } from "./review";
-import type { Grade, Instruction } from "./grade";
+} from "./proof.ts";
+import type { Package, Check } from "./proof.ts";
+import { reviewChange } from "./review.ts";
+import type { Models, Ports } from "./review.ts";
+import type { Grade, Instruction } from "./grade.ts";
 
 const INSTRUCTION_FILES = ["AGENTS.md", "CLAUDE.md", "REVIEW.md"];
 const MAX_DIRS = 30;

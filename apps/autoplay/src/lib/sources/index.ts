@@ -1,8 +1,8 @@
-import { pickGmailCandidate } from "./gmail";
-import { pickRssCandidate } from "./rss";
-import type { SourceAccess, SourceContext } from "./types";
-import { pickXCandidate } from "./x";
-import { pickYoutubeCandidate } from "./youtube";
+import { pickGmailCandidate } from "./gmail.ts";
+import { pickRssCandidate } from "./rss.ts";
+import type { SourceAccess, SourceContext } from "./types.ts";
+import { pickXCandidate } from "./x.ts";
+import { pickYoutubeCandidate } from "./youtube.ts";
 
 /** The item that should air next on a source, or undefined when nothing new qualifies. */
 export const pickCandidate = async (

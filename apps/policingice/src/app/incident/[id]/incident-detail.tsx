@@ -4,16 +4,16 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
-import { IncidentCardContent } from "@/components/incident-card-content";
+import { IncidentCardContent } from "#/components/incident-card-content.tsx";
 import {
   KeyboardShortcutsProvider,
   useKeyboardShortcuts,
-} from "@/components/keyboard-shortcuts-provider";
-import { toast } from "@/components/toast";
-import { authClient } from "@/lib/auth-client";
-import { getUserVote, reportIncident, submitVote } from "@/lib/incident-action";
+} from "#/components/keyboard-shortcuts-provider.tsx";
+import { toast } from "#/components/toast.tsx";
+import { authClient } from "#/lib/auth-client.ts";
+import { getUserVote, reportIncident, submitVote } from "#/lib/incident-action.ts";
 
-import type { getIncidents } from "@/lib/incident-action";
+import type { getIncidents } from "#/lib/incident-action.ts";
 
 type Incident = Awaited<ReturnType<typeof getIncidents>>["incidents"][0];
 

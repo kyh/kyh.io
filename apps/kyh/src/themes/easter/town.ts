@@ -1,9 +1,9 @@
-import { bunnyEarTrim } from "@/app/showcase/_components/city/blimp";
-import { bunnyEars } from "@/app/showcase/_components/city/hats";
-import { giantEgg } from "@/app/showcase/_components/city/decor-giants";
-import { egg } from "@/app/showcase/_components/city/decor-props";
-import { PASTEL_ROOFS, slopesOf } from "@/app/showcase/_components/city/palette";
-import type { Prop, Town } from "@/app/showcase/_components/city/town-theme";
+import { bunnyEarTrim } from "#/app/showcase/_components/city/blimp.ts";
+import { bunnyEars } from "#/app/showcase/_components/city/hats.ts";
+import { giantEgg } from "#/app/showcase/_components/city/decor-giants.ts";
+import { egg } from "#/app/showcase/_components/city/decor-props.ts";
+import { PASTEL_ROOFS, slopesOf } from "#/app/showcase/_components/city/palette.ts";
+import type { Prop, Town } from "#/app/showcase/_components/city/town-theme.ts";
 
 const pastelEgg: Prop = (sketch, x, z, random) => {
   egg(sketch, x, z, random.pick(PASTEL_ROOFS));

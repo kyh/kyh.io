@@ -1,25 +1,25 @@
 import type { Scene } from "three";
 
-import type { CityProject, Placed } from "./draw-landmarks";
-import type { ThemeId } from "@/themes";
-import type { Look, Scheme } from "./palette";
-import type { CityPlan } from "./plan";
-import type { Built, createMaterials } from "./render";
-import type { StartAt } from "./grow";
-import type { Sketch, Vec3 } from "./sketch";
-import type { Steps } from "./steps";
-import { createAnimations } from "./animate";
-import { drawBlock } from "./draw-blocks";
-import { countrysideSteps } from "./draw-countryside";
-import { drawGround } from "./draw-ground";
-import { lotSteps } from "./draw-landmarks";
-import { raise } from "./grow";
-import { build } from "./render";
-import { createRandom } from "@/lib/random";
-import { createSketch, HEADINGS, viewAt } from "./sketch";
-import { createDecor } from "./decor-scene";
-import { createSky } from "./sky-scene";
-import { finish, runFor } from "./steps";
+import type { CityProject, Placed } from "./draw-landmarks.ts";
+import type { ThemeId } from "#/themes/index.ts";
+import type { Look, Scheme } from "./palette.ts";
+import type { CityPlan } from "./plan.ts";
+import type { Built, createMaterials } from "./render.ts";
+import type { StartAt } from "./grow.ts";
+import type { Sketch, Vec3 } from "./sketch.ts";
+import type { Steps } from "./steps.ts";
+import { createAnimations } from "./animate.ts";
+import { drawBlock } from "./draw-blocks.ts";
+import { countrysideSteps } from "./draw-countryside.ts";
+import { drawGround } from "./draw-ground.ts";
+import { lotSteps } from "./draw-landmarks.ts";
+import { raise } from "./grow.ts";
+import { build } from "./render.ts";
+import { createRandom } from "#/lib/random.ts";
+import { createSketch, HEADINGS, viewAt } from "./sketch.ts";
+import { createDecor } from "./decor-scene.ts";
+import { createSky } from "./sky-scene.ts";
+import { finish, runFor } from "./steps.ts";
 
 const AHEAD_MS = 4;
 

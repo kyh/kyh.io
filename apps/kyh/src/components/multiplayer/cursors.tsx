@@ -3,16 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
-import { AvatarGroup } from "@/components/avatar-group";
-import { ChatBubble } from "@/components/chat-bubble";
-import { Cursor } from "@/components/cursor";
-import type { Player } from "@/lib/player";
-import type { Line } from "@/lib/chat";
-import { lineOf, readChat } from "@/lib/chat";
-import { lastPointer, subscribeToPointer } from "@/lib/pointer";
-import { asFinite } from "@/lib/wire";
-import { useChat, usePlayers, useRoomClock, useSelf } from "./provider";
-import type { PagePoint } from "@/lib/page-point";
+import { AvatarGroup } from "#/components/avatar-group.tsx";
+import { ChatBubble } from "#/components/chat-bubble.tsx";
+import { Cursor } from "#/components/cursor.tsx";
+import type { Player } from "#/lib/player.ts";
+import type { Line } from "#/lib/chat.ts";
+import { lineOf, readChat } from "#/lib/chat.ts";
+import { lastPointer, subscribeToPointer } from "#/lib/pointer.ts";
+import { asFinite } from "#/lib/wire.ts";
+import { useChat, usePlayers, useRoomClock, useSelf } from "./provider.tsx";
+import type { PagePoint } from "#/lib/page-point.ts";
 
 const pagePointOf = (state: Player["state"]) => {
   const fromCenter = asFinite(state.fromCenter);

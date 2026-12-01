@@ -1,4 +1,4 @@
-import { absoluteUrl } from "@/lib/config";
+import { absoluteUrl } from "#/lib/config.ts";
 
 export const GET = () => {
   const body = `User-agent: *

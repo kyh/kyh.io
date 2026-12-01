@@ -6,13 +6,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "motion/react";
 
-import { iconAttrs } from "@/components/icons";
-import { ThemeIcon } from "@/components/theme-icon";
-import { discoverEgg } from "@/easter-eggs/store";
-import { DEFAULT_THEME, themeOf } from "@/themes";
-import { nextTap, toggleTheme, useAppearance } from "@/themes/store";
+import { iconAttrs } from "#/components/icons.tsx";
+import { ThemeIcon } from "#/components/theme-icon.tsx";
+import { discoverEgg } from "#/easter-eggs/store.ts";
+import { DEFAULT_THEME, themeOf } from "#/themes/index.ts";
+import { nextTap, toggleTheme, useAppearance } from "#/themes/store.ts";
 
-const loadBloom = async () => await import("@/components/theme-bloom");
+const loadBloom = async () => await import("#/components/theme-bloom.tsx");
 
 const ThemeBloom = lazy(async () => {
   const { ThemeBloom: loaded } = await loadBloom();

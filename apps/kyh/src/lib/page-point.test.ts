@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { toPage, toScreen } from "./page-point";
+import { toPage, toScreen } from "./page-point.ts";
 
 test("a spot over the same content lands on it at any width and scroll", () => {
   const wide = { scrollX: 0, scrollY: 0, width: 1600 };

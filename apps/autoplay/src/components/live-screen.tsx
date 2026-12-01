@@ -4,15 +4,19 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { wma } from "@fal-ai/client/realtime/wma";
 import { z } from "zod";
 
-import type { LiveProgram } from "@/lib/api-contract";
-import { DIRECTOR_MODEL, jsonRequest, livePayloadSchema, requestJson } from "@/lib/api-contract";
-import { fal } from "@/lib/fal-client";
-import { canRecord, createRecorder } from "@/lib/recorder";
-import type { Recorder } from "@/lib/recorder";
-import type { LiveState } from "@/lib/screen-state";
-import { openTestStreamSession, testStreamProgram, testStreamRequested } from "@/lib/test-stream";
-import type { ClientMessage } from "@/lib/test-stream";
-import { TvVideo, playQuietly, useVideoPlayback } from "@/components/tv-video";
+import type { LiveProgram } from "#/lib/api-contract.ts";
+import { DIRECTOR_MODEL, jsonRequest, livePayloadSchema, requestJson } from "#/lib/api-contract.ts";
+import { fal } from "#/lib/fal-client.ts";
+import { canRecord, createRecorder } from "#/lib/recorder.ts";
+import type { Recorder } from "#/lib/recorder.ts";
+import type { LiveState } from "#/lib/screen-state.ts";
+import {
+  openTestStreamSession,
+  testStreamProgram,
+  testStreamRequested,
+} from "#/lib/test-stream.ts";
+import type { ClientMessage } from "#/lib/test-stream.ts";
+import { TvVideo, playQuietly, useVideoPlayback } from "#/components/tv-video.tsx";
 
 const HOLD_SECONDS = 10;
 const IDLE_CLOSE_MS = 30_000;

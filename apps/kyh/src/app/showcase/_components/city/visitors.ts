@@ -1,7 +1,7 @@
-import type { Graph, Pose } from "./traffic";
-import type { Block, Rect } from "./plan";
-import { advance, drawOf } from "@/lib/random";
-import { cornerId, moverSeed, nearestEdge, routeTo, TICK } from "./traffic";
+import type { Graph, Pose } from "./traffic.ts";
+import type { Block, Rect } from "./plan.ts";
+import { advance, drawOf } from "#/lib/random.ts";
+import { cornerId, moverSeed, nearestEdge, routeTo, TICK } from "./traffic.ts";
 
 /** A project's front door, and the stretch of sidewalk it opens onto. */
 export interface Door {

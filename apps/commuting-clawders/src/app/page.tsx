@@ -1,5 +1,5 @@
-import { Demo } from "@/components/demo";
-import { board } from "@/lib/standings";
+import { Demo } from "#/components/demo.tsx";
+import { board } from "#/lib/standings.ts";
 
 const HomePage = async () => {
   const { rows, total } = await board();

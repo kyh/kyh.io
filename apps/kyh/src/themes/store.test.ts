@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test, { mock } from "node:test";
 
-import { DEFAULT_THEME, THEMES, themeOn } from "./index";
+import { DEFAULT_THEME, THEMES, themeOn } from "./index.ts";
 import {
   calendarTheme,
   chooseTheme,
@@ -10,7 +10,7 @@ import {
   nextTap,
   subscribeToTheme,
   toggleTheme,
-} from "./store";
+} from "./store.ts";
 
 test("the calendar's theme plays until another is chosen, and choosing it again hands it back", () => {
   assert.equal(calendarTheme(), themeOn(new Date()));

@@ -2,14 +2,14 @@
 
 import { useReducedMotion } from "motion/react";
 
-import type { Random } from "@/lib/random";
-import { createRandom } from "@/lib/random";
-import { useSvgId } from "@/lib/svg-id";
-import type { Art } from "./art";
-import type { Drift } from "./theme";
-import { PieceDefs, PieceLayers } from "./piece";
-import { themeOf } from "./index";
-import { useTheme } from "./store";
+import type { Random } from "#/lib/random.ts";
+import { createRandom } from "#/lib/random.ts";
+import { useSvgId } from "#/lib/svg-id.ts";
+import type { Art } from "./art.ts";
+import type { Drift } from "./theme.ts";
+import { PieceDefs, PieceLayers } from "./piece.tsx";
+import { themeOf } from "./index.ts";
+import { useTheme } from "./store.ts";
 
 type Motion = "flutter" | "tumble";
 

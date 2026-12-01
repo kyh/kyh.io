@@ -1,7 +1,7 @@
-import type { SiteRoute } from "@/lib/config";
-import type { ContentLink, PageContent } from "@/lib/page-content";
-import { absoluteUrl, agentRoutes, siteConfig, siteRoutes } from "@/lib/config";
-import { connectLinks, projects, workHistory } from "@/lib/data";
+import type { SiteRoute } from "#/lib/config.ts";
+import type { ContentLink, PageContent } from "#/lib/page-content.ts";
+import { absoluteUrl, agentRoutes, siteConfig, siteRoutes } from "#/lib/config.ts";
+import { connectLinks, projects, workHistory } from "#/lib/data.ts";
 
 const resolveHref = (href: string) => (href.startsWith("/") ? absoluteUrl(href) : href);
 

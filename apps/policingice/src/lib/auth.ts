@@ -1,11 +1,11 @@
 import { cache } from "react";
-import { headers } from "next/headers";
+import { headers } from "next/headers.js";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { nextCookies } from "better-auth/next-js";
 import { anonymous } from "better-auth/plugins";
 
-import { db } from "@/db/drizzle-client";
+import { db } from "#/db/drizzle-client.ts";
 
 const resolveBaseUrl = () => {
   if (process.env.VERCEL_ENV === "production") {

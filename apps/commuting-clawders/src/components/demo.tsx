@@ -3,14 +3,14 @@
 import { isActive, statusOf } from "@repo/commuting-clawders-mod/run";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-import { demoAt, formatTokens } from "@/lib/demo";
-import type { Line } from "@/lib/demo";
-import type { Standing, Totals } from "@/lib/standings";
-import { INSTALL_COMMAND } from "@/lib/site";
+import { demoAt, formatTokens } from "#/lib/demo.ts";
+import type { Line } from "#/lib/demo.ts";
+import type { Standing, Totals } from "#/lib/standings.ts";
+import { INSTALL_COMMAND } from "#/lib/site.ts";
 
-import { ClawdSprite } from "./clawd-sprite";
-import { CopyCommand } from "./copy-command";
-import { Leaderboard } from "./leaderboard";
+import { ClawdSprite } from "./clawd-sprite.tsx";
+import { CopyCommand } from "./copy-command.tsx";
+import { Leaderboard } from "./leaderboard.tsx";
 
 const TICK_MS = 100;
 const STILL_SECONDS = 9;

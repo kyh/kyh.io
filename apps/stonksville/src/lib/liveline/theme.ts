@@ -1,4 +1,4 @@
-import type { ThemeMode, LivelinePalette, LivelineSeries } from "./types";
+import type { ThemeMode, LivelinePalette, LivelineSeries } from "./types.ts";
 
 const HEX_RE = /^#(?<hex>[0-9a-f]{3,8})$/iu;
 const RGB_RE = /rgba?\(\s*(?<r>\d+)\s*,\s*(?<g>\d+)\s*,\s*(?<b>\d+)/u;

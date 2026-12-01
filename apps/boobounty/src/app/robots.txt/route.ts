@@ -1,4 +1,4 @@
-import { siteConfig } from "@/lib/site";
+import { siteConfig } from "#/lib/site.ts";
 
 export const GET = () => {
   const body = `User-agent: *

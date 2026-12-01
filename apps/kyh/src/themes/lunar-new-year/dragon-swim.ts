@@ -1,7 +1,7 @@
-import type { Spring } from "../follower/solid";
-import type { Mark, Trail } from "./dragon-trail";
-import { PITCH, smooth, springAt, stepSpring } from "../follower/solid";
-import { createTrail, extendTrail } from "./dragon-trail";
+import type { Spring } from "../follower/solid.ts";
+import type { Mark, Trail } from "./dragon-trail.ts";
+import { PITCH, smooth, springAt, stepSpring } from "../follower/solid.ts";
+import { createTrail, extendTrail } from "./dragon-trail.ts";
 
 /** Where it wants to go this step. */
 export interface Course {

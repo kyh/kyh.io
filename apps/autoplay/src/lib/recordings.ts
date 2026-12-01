@@ -1,11 +1,11 @@
 import { del, put } from "@vercel/blob";
 import { asc, desc, eq, inArray, min } from "drizzle-orm";
 
-import { db } from "@/db/drizzle-client";
-import { recording, recordingFile } from "@/db/drizzle-schema";
-import type { RecordedSession } from "@/lib/api-contract";
-import { itemKind } from "@/lib/sources/types";
-import { finalizeWebm } from "@/lib/webm";
+import { db } from "#/db/drizzle-client.ts";
+import { recording, recordingFile } from "#/db/drizzle-schema.ts";
+import type { RecordedSession } from "#/lib/api-contract.ts";
+import { itemKind } from "#/lib/sources/types.ts";
+import { finalizeWebm } from "#/lib/webm.ts";
 
 const KEPT_SESSIONS = 6;
 

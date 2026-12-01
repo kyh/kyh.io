@@ -10,10 +10,10 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { z } from "zod";
 
-import { DIRECTOR_MODEL } from "@/lib/api-contract";
-import { getSession } from "@/lib/auth";
-import { budgetViewerOf } from "@/lib/lineup";
-import { programming } from "@/lib/live";
+import { DIRECTOR_MODEL } from "#/lib/api-contract.ts";
+import { getSession } from "#/lib/auth.ts";
+import { budgetViewerOf } from "#/lib/lineup.ts";
+import { programming } from "#/lib/live.ts";
 
 const SESSION_URL = "https://wma.fal.run/session";
 const HEARTBEAT_URL = "https://wma.fal.run/session/heartbeat";

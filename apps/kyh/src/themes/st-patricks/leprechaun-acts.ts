@@ -1,8 +1,8 @@
-import type { Vec3 } from "../follower/solid";
-import type { Leprechaun } from "./leprechaun";
-import type { Steps } from "../follower/feet";
-import { groundSpeedOf } from "../follower/feet";
-import { add, mix, PITCH, smooth } from "../follower/solid";
+import type { Vec3 } from "../follower/solid.ts";
+import type { Leprechaun } from "./leprechaun.ts";
+import type { Steps } from "../follower/feet.ts";
+import { groundSpeedOf } from "../follower/feet.ts";
+import { add, mix, PITCH, smooth } from "../follower/solid.ts";
 
 /** A moment's business: a coin flipped, his hat doffed, a cross word with his arms folded. */
 export type Act = "none" | "coin" | "doff" | "cross";

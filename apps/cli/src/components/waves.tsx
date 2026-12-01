@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import { Text, useAnimation } from "ink";
 
-import { renderWaves } from "../lib/ascii";
-import { color } from "../lib/theme";
+import { renderWaves } from "../lib/ascii.ts";
+import { color } from "../lib/theme.ts";
 
 interface WavesProps {
   width: number;

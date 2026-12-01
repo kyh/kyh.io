@@ -14,15 +14,6 @@ const nextApps = [
   "apps/stonksville/**",
 ];
 
-const nodeRun = [
-  "scripts/**",
-  "apps/commuting-clawders/src/**/*.test.ts",
-  "apps/commuting-clawders/mod/{hooks,stream}/*.ts",
-  "apps/commuting-clawders/mod/test/*.mts",
-  "apps/mod-dev/hooks/*.ts",
-  "apps/mod-dev/test/*.mts",
-];
-
 const nextMetadataImages = [
   "apps/*/src/app/**/{opengraph-image,twitter-image,icon,apple-icon}.tsx",
 ];
@@ -41,18 +32,13 @@ export default defineConfig({
   overrides: [
     { files: nextApps, plugins: next.plugins, rules: next.rules },
     {
-      files: nodeRun,
-      rules: {
-        "import/extensions": ["error", "always", { checkTypeImports: true, ignorePackages: true }],
-      },
-    },
-    {
       files: nextMetadataImages,
       plugins: next.plugins,
       rules: { "nextjs/no-img-element": "off" },
     },
   ],
   rules: {
+    "import/extensions": ["error", "always", { checkTypeImports: true, ignorePackages: true }],
     "typescript/no-floating-promises": [
       "error",
       {

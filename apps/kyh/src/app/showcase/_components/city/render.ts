@@ -15,10 +15,10 @@ import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
 import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js";
 
-import type { Scheme, Tint, Token } from "./palette";
-import type { Screen, Sign, Sketch, Vec3, Weight } from "./sketch";
-import { SHADE, shade } from "./palette";
-import { createShadowDots } from "./shadow-dots";
+import type { Scheme, Tint, Token } from "./palette.ts";
+import type { Screen, Sign, Sketch, Vec3, Weight } from "./sketch.ts";
+import { SHADE, shade } from "./palette.ts";
+import { createShadowDots } from "./shadow-dots.ts";
 
 /** Whether a scene object is a mesh, typed with its default geometry and material. */
 export const isMesh = (object: Object3D): object is Mesh => object instanceof Mesh;

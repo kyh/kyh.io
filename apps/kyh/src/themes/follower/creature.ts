@@ -1,5 +1,5 @@
-import type { Point } from "./walk";
-import type { Crown } from "./wear";
+import type { Point } from "./walk.ts";
+import type { Crown } from "./wear.ts";
 
 /** One drawn part this frame; what's left out stays as it was. */
 export interface Part {

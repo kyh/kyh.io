@@ -1,4 +1,4 @@
-import type { Point } from "./walk";
+import type { Point } from "./walk.ts";
 
 /** Where a follower's hat sits on the screen: its brim's middle, tilted `angle` degrees clockwise, `width` pixels across. */
 export interface Crown extends Point {

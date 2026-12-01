@@ -2,9 +2,9 @@
 
 import { upload } from "@vercel/blob/client";
 
-import type { LiveProgram, RecordingRequest } from "@/lib/api-contract";
-import { jsonRequest } from "@/lib/api-contract";
-import { EBML_CLUSTER, EBML_SEGMENT, EBML_TIMECODE, readUint, readVint } from "@/lib/webm";
+import type { LiveProgram, RecordingRequest } from "#/lib/api-contract.ts";
+import { jsonRequest } from "#/lib/api-contract.ts";
+import { EBML_CLUSTER, EBML_SEGMENT, EBML_TIMECODE, readUint, readVint } from "#/lib/webm.ts";
 
 const VIDEO_BITS_PER_SECOND = 1_500_000;
 const MIME_TYPE = "video/webm;codecs=vp8,opus";

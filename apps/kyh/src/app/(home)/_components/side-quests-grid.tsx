@@ -1,10 +1,10 @@
 "use client";
 
-import type { ProjectAppItem } from "@/components/project-app-group";
-import { useSharedOrder } from "@/components/multiplayer/provider";
-import { ProjectApp, ProjectAppGroup } from "@/components/project-app-group";
-import { SortableGrid } from "@/components/sortable-grid";
-import { discoverEgg } from "@/easter-eggs/store";
+import type { ProjectAppItem } from "#/components/project-app-group.tsx";
+import { useSharedOrder } from "#/components/multiplayer/provider.tsx";
+import { ProjectApp, ProjectAppGroup } from "#/components/project-app-group.tsx";
+import { SortableGrid } from "#/components/sortable-grid.tsx";
+import { discoverEgg } from "#/easter-eggs/store.ts";
 
 export type SortableTile =
   | { key: string; kind: "app"; app: ProjectAppItem }

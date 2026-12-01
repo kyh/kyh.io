@@ -2,6 +2,9 @@
   "name": "@repo/stonksville",
   "private": true,
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "scripts": {
     "build": "next build",
     "dev": "next dev --turbopack -p 3004",

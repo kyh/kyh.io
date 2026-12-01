@@ -1,6 +1,6 @@
 import { MotionConfig } from "motion/react";
 
-import Index from "./components/Index";
+import Index from "./components/Index.tsx";
 
 const App = () => (
   <MotionConfig reducedMotion="user">

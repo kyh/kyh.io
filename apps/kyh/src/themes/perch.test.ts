@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { HOME, landing, leanFor, PERCH_REACH, perchFor } from "./perch";
+import { HOME, landing, leanFor, PERCH_REACH, perchFor } from "./perch.ts";
 
 const perches = [
   { key: "app:a", x: 100, y: 100 },

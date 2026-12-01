@@ -1,9 +1,9 @@
-import type { CityPlan, Field, Spot } from "./plan";
-import type { Sketch, Vec3 } from "./sketch";
-import { tree } from "./draw-kit";
-import { paint, WALLS } from "./palette";
-import { ball, box, face, gable, line, part, round } from "./sketch";
-import { finish } from "./steps";
+import type { CityPlan, Field, Spot } from "./plan.ts";
+import type { Sketch, Vec3 } from "./sketch.ts";
+import { tree } from "./draw-kit.ts";
+import { paint, WALLS } from "./palette.ts";
+import { ball, box, face, gable, line, part, round } from "./sketch.ts";
+import { finish } from "./steps.ts";
 
 const CROPS: Record<Field["crop"], "field" | "fieldGreen" | "soil"> = {
   green: "fieldGreen",

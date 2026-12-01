@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import type { Spider } from "./bungee";
-import { bounce, climb, restingReach, settled } from "./bungee";
+import type { Spider } from "./bungee.ts";
+import { bounce, climb, restingReach, settled } from "./bungee.ts";
 
 const anchor = { x: 0, y: 0 };
 

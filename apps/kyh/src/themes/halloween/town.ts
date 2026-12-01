@@ -1,9 +1,9 @@
-import { witchTrim } from "@/app/showcase/_components/city/blimp";
-import { witchHat } from "@/app/showcase/_components/city/hats";
-import { giantSkeleton } from "@/app/showcase/_components/city/decor-giants";
-import { deadTree, gravestone, pumpkin } from "@/app/showcase/_components/city/decor-props";
-import { drawWitch } from "@/app/showcase/_components/city/sky";
-import type { Town } from "@/app/showcase/_components/city/town-theme";
+import { witchTrim } from "#/app/showcase/_components/city/blimp.ts";
+import { witchHat } from "#/app/showcase/_components/city/hats.ts";
+import { giantSkeleton } from "#/app/showcase/_components/city/decor-giants.ts";
+import { deadTree, gravestone, pumpkin } from "#/app/showcase/_components/city/decor-props.ts";
+import { drawWitch } from "#/app/showcase/_components/city/sky.ts";
+import type { Town } from "#/app/showcase/_components/city/town-theme.ts";
 
 export const town: Town = {
   blimp: {

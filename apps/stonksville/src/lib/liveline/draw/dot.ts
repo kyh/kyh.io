@@ -1,7 +1,7 @@
-import type { Momentum, LivelinePalette } from "../types";
-import type { ArrowState } from "./index";
-import { parseColorRgb } from "../theme";
-import { lerp } from "../math/lerp";
+import type { Momentum, LivelinePalette } from "../types.ts";
+import type { ArrowState } from "./index.ts";
+import { parseColorRgb } from "../theme.ts";
+import { lerp } from "../math/lerp.ts";
 
 const PULSE_INTERVAL = 1500;
 const PULSE_DURATION = 900;

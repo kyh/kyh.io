@@ -1,9 +1,9 @@
-import type { Landing } from "./creature";
-import type { Vec3 } from "./solid";
-import type { Point } from "./walk";
-import { round } from "../art";
-import { LANDING_MS, landingAt } from "../perch";
-import { toScreen } from "./solid";
+import type { Landing } from "./creature.ts";
+import type { Vec3 } from "./solid.ts";
+import type { Point } from "./walk.ts";
+import { round } from "../art.ts";
+import { LANDING_MS, landingAt } from "../perch.ts";
+import { toScreen } from "./solid.ts";
 
 /** The homepage hat, and the follower that can wear it: carried near, or worn. */
 export interface Hat {

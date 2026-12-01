@@ -1,6 +1,6 @@
 import type { JsonRecord } from "@vibedgames/multiplayer";
-import { asText } from "@/lib/wire";
-import { graphemesOf } from "@/lib/graphemes";
+import { asText } from "#/lib/wire.ts";
+import { graphemesOf } from "#/lib/graphemes.ts";
 
 /** The longest line, in characters. */
 export const MAX_CHARS = 120;

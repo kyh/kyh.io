@@ -1,6 +1,6 @@
-import { DribbbleIcon, GitHubIcon, LinkedInIcon, TwitterIcon } from "@/components/icons";
-import type { SocialKind } from "@/lib/data";
-import { connectLinks } from "@/lib/data";
+import { DribbbleIcon, GitHubIcon, LinkedInIcon, TwitterIcon } from "#/components/icons.tsx";
+import type { SocialKind } from "#/lib/data.ts";
+import { connectLinks } from "#/lib/data.ts";
 
 const icons = {
   dribbble: DribbbleIcon,

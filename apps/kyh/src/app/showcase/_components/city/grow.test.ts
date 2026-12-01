@@ -1,16 +1,16 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import type { Built } from "./render";
+import type { Built } from "./render.ts";
 import type { Object3D } from "three";
 import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
 
-import type { StartAt } from "./grow";
-import { BUILT, raise } from "./grow";
-import { WALLS } from "./palette";
-import { build, createMaterials, isMesh } from "./render";
-import { schemeOf } from "./town-theme";
-import { box, createSketch, part } from "./sketch";
+import type { StartAt } from "./grow.ts";
+import { BUILT, raise } from "./grow.ts";
+import { WALLS } from "./palette.ts";
+import { build, createMaterials, isMesh } from "./render.ts";
+import { schemeOf } from "./town-theme.ts";
+import { box, createSketch, part } from "./sketch.ts";
 
 const stampOf = (object: Object3D) => {
   if (object instanceof LineSegments2) {

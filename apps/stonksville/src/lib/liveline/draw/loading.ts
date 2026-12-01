@@ -1,11 +1,11 @@
-import type { LivelinePalette, Padding } from "../types";
-import { drawSpline } from "../math/spline";
+import type { LivelinePalette, Padding } from "../types.ts";
+import { drawSpline } from "../math/spline.ts";
 import {
   loadingY,
   loadingBreath,
   LOADING_AMPLITUDE_RATIO,
   LOADING_SCROLL_SPEED,
-} from "./loading-shape";
+} from "./loading-shape.ts";
 
 /**
  * Draw the loading state: a gently undulating line in accent color at

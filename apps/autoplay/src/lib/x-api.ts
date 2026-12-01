@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { env } from "@/lib/env";
+import { env } from "#/lib/env.ts";
 
 const X_API_BASE = env.X_API_URL ?? "https://api.x.com/2";
 const X_TOKEN_URL = `${X_API_BASE}/oauth2/token`;

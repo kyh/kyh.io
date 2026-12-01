@@ -1,6 +1,6 @@
 import { defineConfig } from "drizzle-kit";
 
-import { env } from "./src/lib/env";
+import { env } from "./src/lib/env.ts";
 
 const url = env.TURSO_DATABASE_URL;
 

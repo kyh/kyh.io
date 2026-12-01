@@ -1,5 +1,5 @@
-import { createView } from "./view";
-import type { Frame } from "./view";
+import { createView } from "./view.ts";
+import type { Frame } from "./view.ts";
 
 const IDLE_FRAME_MS = 250;
 const params = new URLSearchParams(location.search);

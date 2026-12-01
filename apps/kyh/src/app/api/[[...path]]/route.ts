@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 
-import { OPENAPI_PATH } from "@/lib/openapi";
-import { buildNotFoundProblem } from "@/lib/problem";
+import { OPENAPI_PATH } from "#/lib/openapi.ts";
+import { buildNotFoundProblem } from "#/lib/problem.ts";
 
 const handle = (req: NextRequest) =>
   Response.json(buildNotFoundProblem(req.nextUrl.pathname), {

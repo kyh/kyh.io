@@ -1,7 +1,7 @@
-import type { CityProject } from "./_components/city/draw-landmarks";
-import { projects } from "@/lib/data";
-import { todaysPageMetadata } from "@/lib/todays-video";
-import { CityShowcase } from "./_components/city-showcase";
+import type { CityProject } from "./_components/city/draw-landmarks.ts";
+import { projects } from "#/lib/data.ts";
+import { todaysPageMetadata } from "#/lib/todays-video.ts";
+import { CityShowcase } from "./_components/city-showcase.tsx";
 
 export const generateMetadata = async () =>
   await todaysPageMetadata({

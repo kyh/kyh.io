@@ -1,6 +1,6 @@
-import { salaryData } from "./data";
-import { makeFirstGuess, meanAbsoluteError, predict } from "./model";
-import type { RegressionModel } from "./model";
+import { salaryData } from "./data.ts";
+import { makeFirstGuess, meanAbsoluteError, predict } from "./model.ts";
+import type { RegressionModel } from "./model.ts";
 
 export type PredictionScene =
   | { kind: "offer" }

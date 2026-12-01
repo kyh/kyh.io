@@ -1,4 +1,4 @@
-import { themeScript } from "./script";
+import { themeScript } from "./script.ts";
 
 const script = themeScript();
 

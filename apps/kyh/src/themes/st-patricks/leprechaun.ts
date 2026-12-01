@@ -1,17 +1,17 @@
-import type { Random } from "@/lib/random";
-import { createRandom } from "@/lib/random";
-import type { Chain, Stuff } from "../follower/chain";
-import type { Creature } from "../follower/creature";
-import type { Emotes } from "../follower/emote";
-import type { Spring } from "../follower/solid";
-import type { Gait, Point, Walker } from "../follower/walk";
-import type { Feet } from "../follower/feet";
-import type { Act } from "./leprechaun-acts";
-import { createChain, flickChain, hangOf, stepChain } from "../follower/chain";
-import { createEmotes, PETTED_S, reached, say, stepEmotes } from "../follower/emote";
-import { createFeet, keepPace, stepFeet } from "../follower/feet";
-import { faceGoal, headingOf, PITCH, smooth, springAt, stepSpring } from "../follower/solid";
-import { createWalker, isOnWalker, stepWalker } from "../follower/walk";
+import type { Random } from "#/lib/random.ts";
+import { createRandom } from "#/lib/random.ts";
+import type { Chain, Stuff } from "../follower/chain.ts";
+import type { Creature } from "../follower/creature.ts";
+import type { Emotes } from "../follower/emote.ts";
+import type { Spring } from "../follower/solid.ts";
+import type { Gait, Point, Walker } from "../follower/walk.ts";
+import type { Feet } from "../follower/feet.ts";
+import type { Act } from "./leprechaun-acts.ts";
+import { createChain, flickChain, hangOf, stepChain } from "../follower/chain.ts";
+import { createEmotes, PETTED_S, reached, say, stepEmotes } from "../follower/emote.ts";
+import { createFeet, keepPace, stepFeet } from "../follower/feet.ts";
+import { faceGoal, headingOf, PITCH, smooth, springAt, stepSpring } from "../follower/solid.ts";
+import { createWalker, isOnWalker, stepWalker } from "../follower/walk.ts";
 import {
   ACT_S,
   BEATS_S,
@@ -26,8 +26,8 @@ import {
   SIZE,
   STEPS,
   timeIn,
-} from "./leprechaun-acts";
-import { leprechaunPose, stepPoseOf } from "./leprechaun-pose";
+} from "./leprechaun-acts.ts";
+import { leprechaunPose, stepPoseOf } from "./leprechaun-pose.ts";
 
 const GAIT: Gait = { accel: 900, behind: 60 * SIZE, below: 34 * SIZE, stride: 26 * SIZE, top: 200 };
 

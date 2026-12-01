@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { displayPostText } from "./post-text";
+import { displayPostText } from "./post-text.ts";
 
 describe("displayPostText", () => {
   it("drops t.co links, which mean nothing to a viewer", () => {

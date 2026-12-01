@@ -1,8 +1,8 @@
 import { group } from "d3";
 import { useMemo } from "react";
 import useSWR from "swr";
-import { byDate, fetchJson, stateDaysSchema } from "utils/daily";
-import type { StateDay } from "utils/daily";
+import { byDate, fetchJson, stateDaysSchema } from "#/utils/daily.ts";
+import type { StateDay } from "#/utils/daily.ts";
 
 const STATES_DAILY_URL =
   "https://raw.githubusercontent.com/kyh/covid-19/c1f39d90340bbb966f1380bfb79a7a95564bcf30/data/states.json";

@@ -1,13 +1,13 @@
 "use client";
 
-import type { Token } from "@/app/showcase/_components/city/palette";
-import { useSvgId } from "@/lib/svg-id";
-import { filled, stroked } from "../follower/ink";
-import { Solid } from "../follower/shaded";
-import { Stage } from "../follower/stage";
-import { ShadeDots } from "../piece";
-import { leprechaun } from "./leprechaun";
-import { SIZE } from "./leprechaun-acts";
+import type { Token } from "#/app/showcase/_components/city/palette.ts";
+import { useSvgId } from "#/lib/svg-id.ts";
+import { filled, stroked } from "../follower/ink.ts";
+import { Solid } from "../follower/shaded.tsx";
+import { Stage } from "../follower/stage.tsx";
+import { ShadeDots } from "../piece.tsx";
+import { leprechaun } from "./leprechaun.ts";
+import { SIZE } from "./leprechaun-acts.ts";
 
 const inked = (width: number) => width / SIZE;
 

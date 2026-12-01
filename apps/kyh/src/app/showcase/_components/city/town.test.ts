@@ -1,16 +1,16 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import type { CityProject } from "./draw-landmarks";
-import { projects } from "@/lib/data";
-import { drawBlock } from "./draw-blocks";
-import { drawCountryside } from "./draw-countryside";
-import { drawGround } from "./draw-ground";
-import { drawLots, planEntries } from "./draw-landmarks";
-import { dominant } from "./palette";
-import { planCity } from "./plan";
-import { createRandom } from "@/lib/random";
-import { createSketch, faceAreas } from "./sketch";
+import type { CityProject } from "./draw-landmarks.ts";
+import { projects } from "#/lib/data.ts";
+import { drawBlock } from "./draw-blocks.ts";
+import { drawCountryside } from "./draw-countryside.ts";
+import { drawGround } from "./draw-ground.ts";
+import { drawLots, planEntries } from "./draw-landmarks.ts";
+import { dominant } from "./palette.ts";
+import { planCity } from "./plan.ts";
+import { createRandom } from "#/lib/random.ts";
+import { createSketch, faceAreas } from "./sketch.ts";
 
 const cityProjects: CityProject[] = projects.map((project) => ({
   description: project.description,

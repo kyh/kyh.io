@@ -1,6 +1,6 @@
-import { colorNamed, GOLD } from "@/lib/color";
-import type { Art } from "./art";
-import type { Window } from "./calendar";
+import { colorNamed, GOLD } from "#/lib/color.ts";
+import type { Art } from "./art.ts";
+import type { Window } from "./calendar.ts";
 
 /** The site's greys turned to a hue (OKLCH degrees), their chroma a multiple of slate's own. */
 export interface GreyTint {

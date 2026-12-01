@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { finish, runFor } from "./steps";
+import { finish, runFor } from "./steps.ts";
 
 const counting = function* counting(log: number[], steps: number) {
   for (let index = 0; index < steps; index += 1) {

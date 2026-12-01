@@ -1,8 +1,8 @@
-import { Loader } from "components/loader";
-import { Progress } from "components/progress";
-import type { Day, StateDay } from "utils/daily";
-import { formatNumber } from "utils/formatter";
-import { stateAbbrevToFullname } from "utils/map-utils";
+import { Loader } from "#/components/loader.tsx";
+import { Progress } from "#/components/progress.tsx";
+import type { Day, StateDay } from "#/utils/daily.ts";
+import { formatNumber } from "#/utils/formatter.ts";
+import { stateAbbrevToFullname } from "#/utils/map-utils.ts";
 
 interface SidebarProps {
   states: readonly string[];

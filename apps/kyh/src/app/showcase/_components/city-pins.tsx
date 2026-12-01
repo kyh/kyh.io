@@ -4,7 +4,7 @@ import type { Ref } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
 
-import type { CityProject } from "./city/draw-landmarks";
+import type { CityProject } from "./city/draw-landmarks.ts";
 
 const hostOf = (url: string) => {
   try {

@@ -1,5 +1,5 @@
-import type { Token } from "@/app/showcase/_components/city/palette";
-import { filled, stroked } from "./ink";
+import type { Token } from "#/app/showcase/_components/city/palette.ts";
+import { filled, stroked } from "./ink.ts";
 
 /**
  * A shaded solid named `name`. `id` is the drawing's own (`useSvgId`), whose

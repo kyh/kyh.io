@@ -1,12 +1,12 @@
 import { ParentSize } from "@visx/responsive";
 import { NumericFormat } from "react-number-format";
 
-import Chart from "@/components/chart";
-import { CompForm } from "@/components/comp-form";
-import { CompTable } from "@/components/comp-table";
-import { Navigation } from "@/components/navigation";
-import { useCompHooks } from "@/lib/comp";
-import { currencyTextFormatProps } from "@/lib/form-props";
+import Chart from "#/components/chart.tsx";
+import { CompForm } from "#/components/comp-form.tsx";
+import { CompTable } from "#/components/comp-table.tsx";
+import { Navigation } from "#/components/navigation.tsx";
+import { useCompHooks } from "#/lib/comp.ts";
+import { currencyTextFormatProps } from "#/lib/form-props.ts";
 import { cn } from "cn";
 
 const productHuntBadge = (

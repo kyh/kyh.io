@@ -1,4 +1,4 @@
-import { clamp01, easeInOut } from "./ease";
+import { clamp01, easeInOut } from "./ease.ts";
 
 const LONGEST_FRAME = 0.05;
 const PULL_BACK = 0.8;

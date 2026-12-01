@@ -1,4 +1,4 @@
-import type { DailyBar } from "./spx-data";
+import type { DailyBar } from "./spx-data.ts";
 
 export interface PricePoint {
   time: number;

@@ -13,9 +13,9 @@ import type {
   QuadrantColors,
   Tag,
   ThemeType,
-} from "./types";
-import { DEFAULT_LAYOUT_LABELS, DEFAULT_QUADRANT_COLORS, STORAGE_KEY } from "./constants";
-import { generateId } from "./utils";
+} from "./types.ts";
+import { DEFAULT_LAYOUT_LABELS, DEFAULT_QUADRANT_COLORS, STORAGE_KEY } from "./constants.ts";
+import { generateId } from "./utils.ts";
 
 interface KwadrantContextValue {
   state: KwadrantState;

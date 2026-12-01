@@ -1,7 +1,7 @@
-import type { Art } from "../art";
-import type { Theme } from "../theme";
-import { EGG } from "../art";
-import { namedConfetti } from "../theme";
+import type { Art } from "../art.ts";
+import type { Theme } from "../theme.ts";
+import { EGG } from "../art.ts";
+import { namedConfetti } from "../theme.ts";
 
 const GOLDEN_EGG = {
   layers: [{ d: EGG, fill: "gold", shade: "goldShade" }],

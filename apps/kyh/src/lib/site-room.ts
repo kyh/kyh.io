@@ -1,13 +1,13 @@
 import { MultiplayerClient } from "@vibedgames/multiplayer";
 
 import type { JsonRecord, JsonValue, MultiplayerSnapshot } from "@vibedgames/multiplayer";
-import type { PlayerMap, Visitor } from "@/lib/player";
-import type { Drop } from "@/lib/shared-order";
-import { draftState, sayState } from "@/lib/chat";
-import { lookOf, ownColor, ownColorName, subscribeToOwnColor } from "@/lib/color";
-import { PARTY, PARTY_HOST } from "@/lib/party";
-import { asText } from "@/lib/wire";
-import { acceptOrder, hostReorder, ordersEntry, REORDER } from "@/lib/shared-order";
+import type { PlayerMap, Visitor } from "#/lib/player.ts";
+import type { Drop } from "#/lib/shared-order.ts";
+import { draftState, sayState } from "#/lib/chat.ts";
+import { lookOf, ownColor, ownColorName, subscribeToOwnColor } from "#/lib/color.ts";
+import { PARTY, PARTY_HOST } from "#/lib/party.ts";
+import { asText } from "#/lib/wire.ts";
+import { acceptOrder, hostReorder, ordersEntry, REORDER } from "#/lib/shared-order.ts";
 
 const SITE_ROOM = "kyh-site";
 

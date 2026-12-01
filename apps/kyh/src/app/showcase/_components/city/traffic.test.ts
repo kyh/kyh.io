@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { planCity } from "./plan";
-import { createCrowd, createTraffic, roadGraph, sidewalkGraph } from "./traffic";
+import { planCity } from "./plan.ts";
+import { createCrowd, createTraffic, roadGraph, sidewalkGraph } from "./traffic.ts";
 
 const plan = planCity([]);
 

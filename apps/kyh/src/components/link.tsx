@@ -3,7 +3,7 @@
 import Image from "next/image";
 import NextLink from "next/link";
 
-import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip.tsx";
 
 interface LinkProps {
   children: React.ReactNode;

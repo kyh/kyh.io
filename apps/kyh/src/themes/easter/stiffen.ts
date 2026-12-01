@@ -1,4 +1,4 @@
-import type { Chain, Hang, Point } from "../follower/chain";
+import type { Chain, Hang, Point } from "../follower/chain.ts";
 
 const ORIGIN: Point = { x: 0, y: 0 };
 

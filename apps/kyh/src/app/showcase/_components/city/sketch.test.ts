@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import type { Vec3 } from "./sketch";
-import { paint } from "./palette";
-import { rodTriangles } from "./sketch";
+import type { Vec3 } from "./sketch.ts";
+import { paint } from "./palette.ts";
+import { rodTriangles } from "./sketch.ts";
 
 test("a rod runs from one end to the other, its round its radius from its axis", () => {
   const from: Vec3 = [1, 0.5, -2];

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { prosePages } from "./page-content";
-import { GLYPHS, ZHUYIN, readingOf, scrambleChars } from "./zhuyin";
+import { prosePages } from "./page-content.ts";
+import { GLYPHS, ZHUYIN, readingOf, scrambleChars } from "./zhuyin.ts";
 
 test("a translated heading scrambles through its own spelling, each symbol once", () => {
   assert.deepEqual(scrambleChars("Kaiyu Hsu"), ["ㄒ", "ㄩ", "ㄎ", "ㄞ"]);

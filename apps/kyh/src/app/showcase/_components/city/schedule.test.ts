@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { createSchedule, LEAD, RISE } from "./schedule";
-import type { Block, Lot } from "./plan";
+import { createSchedule, LEAD, RISE } from "./schedule.ts";
+import type { Block, Lot } from "./plan.ts";
 
 const block = (x: number, z: number) =>
   ({

@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { absoluteUrl, agentRoutes, siteRoutes } from "./config";
-import { DEFAULT_THEME } from "@/themes";
-import { buildNotFoundHtml } from "./not-found-html";
-import { siteVideoFor } from "./page-metadata";
+import { absoluteUrl, agentRoutes, siteRoutes } from "./config.ts";
+import { DEFAULT_THEME } from "#/themes/index.ts";
+import { buildNotFoundHtml } from "./not-found-html.ts";
+import { siteVideoFor } from "./page-metadata.ts";
 
 test("is a complete, self-contained document", () => {
   const html = buildNotFoundHtml("/missing");

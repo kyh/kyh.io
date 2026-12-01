@@ -3,19 +3,19 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { PreviewCard } from "@base-ui/react/preview-card";
 
-import type { ChannelSummary, LiveProgram, SessionPayload } from "@/lib/api-contract";
-import { PUBLIC_CHANNEL } from "@/lib/api-contract";
-import { authClient } from "@/lib/auth-client";
-import { displayPostText } from "@/lib/post-text";
-import { screenState, surfaceOf } from "@/lib/screen-state";
-import type { LiveState, ReplayState, ScreenState } from "@/lib/screen-state";
-import { OWNER_SOURCE_ID, SOURCE_KIND_NAMES } from "@/lib/source-kinds";
-import { testStreamRequested } from "@/lib/test-stream";
-import { Glyph } from "@/components/glyph";
-import { InviteDialog } from "@/components/invite-dialog";
-import { LiveScreen } from "@/components/live-screen";
-import { ReplayScreen } from "@/components/replay-screen";
-import { SourcesDialog } from "@/components/sources-dialog";
+import type { ChannelSummary, LiveProgram, SessionPayload } from "#/lib/api-contract.ts";
+import { PUBLIC_CHANNEL } from "#/lib/api-contract.ts";
+import { authClient } from "#/lib/auth-client.ts";
+import { displayPostText } from "#/lib/post-text.ts";
+import { screenState, surfaceOf } from "#/lib/screen-state.ts";
+import type { LiveState, ReplayState, ScreenState } from "#/lib/screen-state.ts";
+import { OWNER_SOURCE_ID, SOURCE_KIND_NAMES } from "#/lib/source-kinds.ts";
+import { testStreamRequested } from "#/lib/test-stream.ts";
+import { Glyph } from "#/components/glyph.tsx";
+import { InviteDialog } from "#/components/invite-dialog.tsx";
+import { LiveScreen } from "#/components/live-screen.tsx";
+import { ReplayScreen } from "#/components/replay-screen.tsx";
+import { SourcesDialog } from "#/components/sources-dialog.tsx";
 
 const login = () => {
   void authClient.signIn.social({ callbackURL: "/", provider: "twitter" });

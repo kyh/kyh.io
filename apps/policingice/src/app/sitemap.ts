@@ -3,7 +3,7 @@
 import type { MetadataRoute } from "next";
 import { cacheLife, cacheTag } from "next/cache";
 
-import { db } from "@/db/drizzle-client";
+import { db } from "#/db/drizzle-client.ts";
 
 const siteUrl = "https://www.policingice.com";
 

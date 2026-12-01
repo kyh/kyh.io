@@ -7,27 +7,27 @@ import type {
   OrderbookData,
   DegenOptions,
   CandlePoint,
-} from "../types";
-import { drawGrid } from "./grid";
-import type { GridState } from "./grid";
-import { drawLine } from "./line";
-import { drawDot, drawArrows, drawSimpleDot, drawMultiDot } from "./dot";
-import { drawCrosshair, drawMultiCrosshair } from "./crosshair";
-import type { MultiSeriesHoverEntry } from "./crosshair";
-import { drawReferenceLine } from "./reference-line";
-import { drawTimeAxis } from "./time-axis";
-import type { TimeAxisState } from "./time-axis";
-import { drawOrderbook } from "./orderbook";
-import type { OrderbookState } from "./orderbook";
-import { drawParticles, spawnOnSwing } from "./particles";
-import type { ParticleState } from "./particles";
+} from "../types.ts";
+import { drawGrid } from "./grid.ts";
+import type { GridState } from "./grid.ts";
+import { drawLine } from "./line.ts";
+import { drawDot, drawArrows, drawSimpleDot, drawMultiDot } from "./dot.ts";
+import { drawCrosshair, drawMultiCrosshair } from "./crosshair.ts";
+import type { MultiSeriesHoverEntry } from "./crosshair.ts";
+import { drawReferenceLine } from "./reference-line.ts";
+import { drawTimeAxis } from "./time-axis.ts";
+import type { TimeAxisState } from "./time-axis.ts";
+import { drawOrderbook } from "./orderbook.ts";
+import type { OrderbookState } from "./orderbook.ts";
+import { drawParticles, spawnOnSwing } from "./particles.ts";
+import type { ParticleState } from "./particles.ts";
 import {
   drawCandlesticks,
   drawClosePrice,
   drawCandleCrosshair,
   drawLineModeCrosshair,
-} from "./candlestick";
-import { drawEmpty } from "./empty";
+} from "./candlestick.ts";
+import { drawEmpty } from "./empty.ts";
 
 type Point = [number, number];
 
