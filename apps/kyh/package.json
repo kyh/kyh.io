@@ -7,7 +7,6 @@
     "build": "pnpm with-env next build",
     "clean": "git clean -xdf .cache .next .turbo node_modules",
     "dev": "pnpm with-env next dev",
-    "lint": "oxlint --report-unused-disable-directives",
     "start": "pnpm with-env next start",
     "test": "tsx --test --experimental-webstorage --localstorage-file=node_modules/.test-localstorage \"src/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
@@ -23,11 +22,11 @@
     "geist": "^1.9.2",
     "lucide-react": "catalog:",
     "matter-js": "^0.20.0",
-    "motion": "^14.14.0",
+    "motion": "catalog:",
     "next": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "three": "^0.186.1"
+    "three": "catalog:"
   },
   "devDependencies": {
     "@kyh/tsconfig": "workspace:^",
@@ -36,11 +35,14 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "@types/three": "^0.186.0",
+    "@types/three": "catalog:",
     "postcss": "catalog:",
     "sharp": "^0.35.5",
     "tailwindcss": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:"
+  },
+  "engines": {
+    "node": "26.x"
   }
 }

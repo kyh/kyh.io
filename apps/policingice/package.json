@@ -4,28 +4,27 @@
   "type": "module",
   "scripts": {
     "build": "pnpm with-env next build",
-    "check": "oxfmt --write . && oxlint --fix",
     "db:push": "pnpm with-env drizzle-kit push",
-    "db:push-remote": "dotenv -e .env.production.local -- sh -c 'drizzle-kit push --explain && printf \"Apply to the REMOTE database? [y/N] \" && read ok && [ \"$ok\" = y ] && drizzle-kit push'",
+    "db:push-remote": "ALLOW_REMOTE_DATABASE=1 dotenv -e .env.production.local -- sh -c 'drizzle-kit push --explain && printf \"Apply to the REMOTE database? [y/N] \" && read ok && [ \"$ok\" = y ] && drizzle-kit push'",
     "db:studio": "pnpm with-env drizzle-kit studio",
     "dev": "pnpm with-env next dev --turbopack -p 3000",
-    "lint": "oxlint --report-unused-disable-directives",
     "start": "pnpm with-env next start",
-    "test": "TURSO_DATABASE_URL=libsql://never-connected.invalid tsx --test src/**/*.test.ts",
+    "test": "TURSO_DATABASE_URL=file::memory: tsx --test \"src/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
-    "with-env": "dotenv -e .env --"
+    "with-env": "dotenv -e .env --",
+    "with-env-remote": "ALLOW_REMOTE_DATABASE=1 dotenv -e .env.production.local --"
   },
   "dependencies": {
     "@ai-sdk/xai": "^5.0.48",
     "@base-ui/react": "catalog:",
-    "@better-auth/drizzle-adapter": "^1.7.27",
-    "@libsql/client": "^0.18.0",
+    "@better-auth/drizzle-adapter": "catalog:",
+    "@libsql/client": "catalog:",
     "@vercel/analytics": "catalog:",
     "ai": "^7.0.179",
-    "better-auth": "^1.7.27",
+    "better-auth": "catalog:",
     "cn": "catalog:",
-    "drizzle-kit": "1.0.0-rc.4",
-    "drizzle-orm": "1.0.0-rc.4",
+    "drizzle-kit": "catalog:",
+    "drizzle-orm": "catalog:",
     "embla-carousel-react": "^8.6.0",
     "lucide-react": "catalog:",
     "next": "catalog:",
@@ -35,7 +34,7 @@
     "react-tweet": "^3.3.1",
     "sonner": "^2.0.8",
     "tailwindcss": "catalog:",
-    "zod": "^4.6.7"
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@kyh/tsconfig": "workspace:^",
@@ -46,5 +45,8 @@
     "postcss": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:"
+  },
+  "engines": {
+    "node": "26.x"
   }
 }

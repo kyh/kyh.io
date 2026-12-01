@@ -19,6 +19,7 @@ import { IncidentDetail } from "./incident-detail";
 
 export const ensureStatic = "navigation";
 
+/** Never empty: Cache Components fails the build on `[]` (a fresh local database), so "0", which `parseId` rejects, stands in and renders `notFound()`. */
 export const generateStaticParams = async () => {
   const rows = await db
     .select({ id: incidents.id })
@@ -29,7 +30,7 @@ export const generateStaticParams = async () => {
     .orderBy(desc(incidents.createdAt))
     .limit(100);
 
-  return rows.map((row) => ({ id: String(row.id) }));
+  return rows.length === 0 ? [{ id: "0" }] : rows.map((row) => ({ id: String(row.id) }));
 };
 
 export const generateMetadata = async ({ params }: { params: Promise<{ id: string }> }) => {

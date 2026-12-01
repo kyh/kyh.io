@@ -1,6 +1,7 @@
 {
-  "extends": "@kyh/tsconfig/dom.json",
+  "extends": "@kyh/tsconfig/node.json",
   "compilerOptions": {
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "types": ["node"]
   },
   "include": ["."]

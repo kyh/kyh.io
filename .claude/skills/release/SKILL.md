@@ -6,11 +6,11 @@ allowed-tools: Bash(*), Read, Edit, Write
 
 # Release
 
-Cut new npm versions of the publishable packages in this repo. Replaces the old changesets flow (`publish:packages`).
+Cut new npm versions of the publishable packages in this repo.
 
 ## Context
 
-- Repo root: `/Users/kyh/Documents/Projects/kyh/kyh.io`
+- Repo root: the project root (`${CLAUDE_PROJECT_DIR}`)
 - Releasable units (path = where commits "count" for change detection; tag prefix = npm name):
   - **cli** → `kyh` → `apps/cli` → tag `kyh@`
   - **skills** → `@kyh/skills` → `packages/skills` → tag `@kyh/skills@`
@@ -20,8 +20,8 @@ Cut new npm versions of the publishable packages in this repo. Replaces the old 
 - **skills** compiles `src/*.ts` to `dist/` with `tsc` (`prepack` runs it, so `pnpm publish` always ships a fresh build); `bin` is `dist/cli.js`.
 - **cli** is one pure-JS package: `pnpm build` (esbuild) bundles `src/` into `apps/cli/dist/index.js` with `ink` and `react` left as runtime `dependencies`, and `files` limits the tarball to `dist/` + `CHANGELOG.md`. It publishes from `apps/cli` like the others.
 - Many internal apps (`@repo/*`) consume `@kyh/tsconfig` via the workspace catalog. Rolling a new version out to **other repos'** catalogs is a separate concern — see the global `publish-and-sync-packages` skill. This skill is npm-only and does not touch downstream consumers.
-- Current branch: !`git -C /Users/kyh/Documents/Projects/kyh/kyh.io rev-parse --abbrev-ref HEAD`
-- Working tree: !`git -C /Users/kyh/Documents/Projects/kyh/kyh.io status --short`
+- Current branch: !`git -C "${CLAUDE_PROJECT_DIR}" rev-parse --abbrev-ref HEAD`
+- Working tree: !`git -C "${CLAUDE_PROJECT_DIR}" status --short`
 
 ## Arguments
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "prompt": "Monorepo of independent apps — read AGENTS.md first. `pnpm install` is the whole setup for 7 of the 9 apps; apps/kyh and apps/policingice want a `.env` (copy each app's .env.example). Run `pnpm verify` before committing. policingice's database is REMOTE PRODUCTION — never run its db:push, db:studio or anything in apps/policingice/scripts.",
+  "claudeMdExcludes": ["**/packages/skills/CLAUDE.md"],
   "permissions": {
     "allow": [
       "Bash(pnpm install)",
@@ -15,23 +15,14 @@
       "Bash(pnpm bootstrap:*)"
     ],
     "deny": [
-      "Bash(pnpm db:push:*)",
-      "Bash(pnpm db:studio:*)",
-      "Bash(pnpm -F @repo/policingice db:push:*)",
-      "Bash(pnpm -F @repo/policingice db:studio:*)",
-      "Bash(pnpm --filter @repo/policingice db:push:*)",
-      "Bash(pnpm --filter @repo/policingice db:studio:*)",
-      "Bash(drizzle-kit:*)",
-      "Bash(npx drizzle-kit:*)",
-      "Bash(pnpm with-env tsx:*)",
-      "Bash(pnpm -F @repo/policingice with-env:*)",
-      "Bash(pnpm --filter @repo/policingice with-env:*)",
-      "Bash(tsx scripts/:*)",
-      "Bash(npx tsx scripts/:*)",
-      "Bash(tsx apps/policingice/scripts/:*)",
-      "Bash(npx tsx apps/policingice/scripts/:*)",
-      "Bash(pnpm db:push-remote:*)",
-      "Bash(pnpm * db:push-remote:*)"
+      "Bash(*push-remote*)",
+      "Bash(*push:remote*)",
+      "Bash(*with-env-remote*)",
+      "Bash(*ALLOW_REMOTE_DATABASE*)",
+      "Bash(*.env.production*)",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(!.env.example)"
     ]
   },
   "hooks": {
@@ -41,16 +32,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ \"$CLAUDE_CODE_REMOTE\" = \"true\" ] && cd \"$CLAUDE_PROJECT_DIR\" && { [ ! -x /opt/node24/bin/node ] || { export PATH=\"/opt/node24/bin:$PATH\"; [ -z \"$CLAUDE_ENV_FILE\" ] || echo 'export PATH=\"/opt/node24/bin:$PATH\"' >> \"$CLAUDE_ENV_FILE\"; }; } && pnpm install || true",
+            "command": "[ \"$CLAUDE_CODE_REMOTE\" != \"true\" ] || (cd \"$CLAUDE_PROJECT_DIR\" && pnpm install) || true",
             "timeout": 600
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "sid=$(sed -n 's/.*\"session_id\" *: *\"\\([^\"]*\\)\".*/\\1/p' | cut -c1-8); [ -z \"$CLAUDE_ENV_FILE\" ] || echo \"export AGENT_BROWSER_SESSION=${sid:-$$}\" >> \"$CLAUDE_ENV_FILE\""
           }
         ]
       }
@@ -62,27 +45,6 @@
           {
             "type": "command",
             "command": "payload=$(cat); file=$(printf '%s' \"$payload\" | jq -r '.tool_input.file_path // empty'); [ -n \"$file\" ] || exit 0; root=$(git -C \"$(dirname \"$file\")\" rev-parse --show-toplevel 2>/dev/null) || exit 0; bin=\"$root/node_modules/.bin/ultracite\"; [ -x \"$bin\" ] || exit 0; cd \"$root\" && printf '%s' \"$payload\" | \"$bin\" fix --hook"
-          }
-        ]
-      }
-    ],
-    "SessionEnd": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "sid=$(sed -n 's/.*\"session_id\" *: *\"\\([^\"]*\\)\".*/\\1/p' | cut -c1-8); [ -n \"$sid\" ] && command -v agent-browser >/dev/null && agent-browser session list 2>/dev/null | sed -n \"s/^[^[:alnum:]]*\\($sid[^ ]*\\) *$/\\1/p\" | while read -r s; do agent-browser --session \"$s\" close >/dev/null 2>&1; done; true",
-            "timeout": 30
-          }
-        ]
-      }
-    ],
-    "SubagentStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "in=$(cat); sid=$(printf '%s' \"$in\" | sed -n 's/.*\"session_id\" *: *\"\\([^\"]*\\)\".*/\\1/p' | cut -c1-8); aid=$(printf '%s' \"$in\" | sed -n 's/.*\"agent_id\" *: *\"\\([^\"]*\\)\".*/\\1/p' | sed 's/^agent-//' | cut -c1-6); [ -z \"$sid\" ] || [ -z \"$aid\" ] || printf '{\"hookSpecificOutput\":{\"hookEventName\":\"SubagentStart\",\"additionalContext\":\"If you drive a browser, pass --session %s-%s to every agent-browser command, so you get a browser of your own.\"}}' \"$sid\" \"$aid\"; true"
           }
         ]
       }

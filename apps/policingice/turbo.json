@@ -1,5 +1,5 @@
 {
-  "$schema": "https://turborepo.org/schema.json",
+  "$schema": "https://turborepo.dev/schema.json",
   "extends": ["//"],
   "tasks": {
     "build": {
@@ -9,7 +9,6 @@
         "BETTER_AUTH_SECRET",
         "TURSO_DATABASE_URL",
         "TURSO_AUTH_TOKEN",
-        "VERCEL_PROJECT_PRODUCTION_URL",
         "XAI_API_KEY"
       ],
       "outputs": [".next/**", "!.next/cache/**", "next-env.d.ts"]

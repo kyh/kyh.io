@@ -1,9 +1,10 @@
 {
-  "$schema": "https://turborepo.org/schema.json",
+  "$schema": "https://turborepo.dev/schema.json",
   "extends": ["//"],
   "tasks": {
     "build": {
       "dependsOn": ["^topo"],
+      "env": ["BLOB_READ_WRITE_TOKEN", "CRON_SECRET"],
       "outputs": [".next/**", "!.next/cache/**", "next-env.d.ts"]
     },
     "dev": {

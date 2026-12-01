@@ -9,17 +9,22 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# No step writes to the repo, so a wider default token set on the repo or org stops here.
+permissions:
+  contents: read
+
 jobs:
   ci:
     runs-on: ubuntu-latest
     env:
       TURBO_TELEMETRY_DISABLED: 1
     steps:
-      - uses: actions/checkout@v6
-
-      - uses: pnpm/setup@v2
+      - uses: actions/checkout@v6.1.0
         with:
-          runtime: node@24
+          persist-credentials: false
+
+      - uses: pnpm/setup@v2.1.0
+        with:
           cache: true
 
       - name: Typecheck
@@ -34,6 +39,10 @@ jobs:
       - name: Test
         run: pnpm test
 
+      # Vercel builds the web apps on every PR; nothing else builds what npm gets.
+      - name: Build published packages
+        run: pnpm -F kyh -F @kyh/skills build
+
       # An installed mod runs its committed dist/ as is; a change to world/ or
       # stream/ without a rebuild would ship the old game.
       - name: Mod build is committed
@@ -47,11 +56,12 @@ jobs:
     env:
       TURBO_TELEMETRY_DISABLED: 1
     steps:
-      - uses: actions/checkout@v6
-
-      - uses: pnpm/setup@v2
+      - uses: actions/checkout@v6.1.0
         with:
-          runtime: node@24
+          persist-credentials: false
+
+      - uses: pnpm/setup@v2.1.0
+        with:
           cache: true
 
       - name: Build kyh
@@ -66,3 +76,13 @@ jobs:
       - name: kyh log
         if: failure()
         run: cat "$RUNNER_TEMP/kyh.log"
+
+  # Without Dependabot, this is what catches an actions.lock out of step with the workflows.
+  lockfile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: github/gh-actions-lock@verify/v0.5.1

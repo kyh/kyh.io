@@ -7,7 +7,6 @@
   "sideEffects": false,
   "scripts": {
     "dev": "vite",
-    "lint": "oxlint --report-unused-disable-directives",
     "build": "tsc && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
@@ -33,12 +32,12 @@
   },
   "devDependencies": {
     "@kyh/tsconfig": "workspace:^",
-    "@tailwindcss/forms": "^0.5.11",
+    "@tailwindcss/forms": "catalog:",
     "@tailwindcss/postcss": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "@types/react-portal": "^4.0.7",
+    "@types/react-portal": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "postcss": "catalog:",
     "tailwindcss": "catalog:",
