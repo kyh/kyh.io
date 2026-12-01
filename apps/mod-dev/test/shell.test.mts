@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { commandsOf, unwrap, withoutHeredocs } from "../hooks/shell";
+import { commandsOf, unwrap, withoutHeredocs } from "../hooks/shell.ts";
 
 describe("commandsOf", () => {
   it("splits at operators and keeps quoted words whole", () => {

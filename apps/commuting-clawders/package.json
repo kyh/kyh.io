@@ -12,7 +12,7 @@
     "db:studio": "pnpm with-env drizzle-kit studio",
     "dev": "pnpm with-env next dev --turbopack -p 3016",
     "start": "pnpm with-env next start",
-    "test": "tsx --test \"src/**/*.test.ts\"",
+    "test": "node --test \"src/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "with-env": "dotenv -e .env --"
   },
@@ -33,7 +33,6 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@types/three": "catalog:",
-    "tsx": "catalog:",
     "typescript": "catalog:"
   },
   "engines": {

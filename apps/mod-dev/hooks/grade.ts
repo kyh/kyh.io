@@ -1,6 +1,6 @@
-import { MARKS, ledgerText } from "./evidence";
-import type { Ledger, Row } from "./evidence";
-import type { Check } from "./proof";
+import { MARKS, ledgerText } from "./evidence.ts";
+import type { Ledger, Row } from "./evidence.ts";
+import type { Check } from "./proof.ts";
 
 export type Dimension = "confidence" | "idiomatic" | "simplicity" | "scope";
 

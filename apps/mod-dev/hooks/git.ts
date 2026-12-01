@@ -1,4 +1,4 @@
-import type { Diff } from "./grade";
+import type { Diff } from "./grade.ts";
 
 export const DIFF_SCRIPT = `
 ref="\${1:-}"

@@ -1,4 +1,3 @@
-#!/usr/bin/env npx tsx
 import { eq } from "drizzle-orm";
 
 import { db } from "../src/db/drizzle-client";

@@ -1,6 +1,6 @@
-import { EDIT_TOOLS, KINDS, effectOf } from "./commands";
-import type { Call, Kind } from "./commands";
-import { withoutHeredocs } from "./shell";
+import { EDIT_TOOLS, KINDS, effectOf } from "./commands.ts";
+import type { Call, Kind } from "./commands.ts";
+import { withoutHeredocs } from "./shell.ts";
 
 export type State = "pass" | "fail" | "stale" | "none";
 

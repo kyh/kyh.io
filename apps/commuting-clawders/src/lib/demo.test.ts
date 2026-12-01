@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { BEATS, LOOP_SECONDS, demoAt, formatTokens } from "./demo";
+import { BEATS, LOOP_SECONDS, demoAt, formatTokens } from "./demo.ts";
 
 const starts: number[] = [];
 let at = 1.5;

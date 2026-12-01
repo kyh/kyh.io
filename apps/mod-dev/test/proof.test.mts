@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { ledgerOf } from "../hooks/evidence";
+import { ledgerOf } from "../hooks/evidence.ts";
 import {
   checksOf,
   countsFor,
@@ -16,9 +16,9 @@ import {
   packageFrom,
   reviewText,
   unverifiedOf,
-} from "../hooks/proof";
-import type { Kind } from "../hooks/commands";
-import type { Package } from "../hooks/proof";
+} from "../hooks/proof.ts";
+import type { Kind } from "../hooks/commands.ts";
+import type { Package } from "../hooks/proof.ts";
 
 const ROOT = "/repo";
 

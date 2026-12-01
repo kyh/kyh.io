@@ -1,6 +1,6 @@
-import type { Kind } from "./commands";
-import { stateOf } from "./evidence";
-import type { Ledger, State } from "./evidence";
+import type { Kind } from "./commands.ts";
+import { stateOf } from "./evidence.ts";
+import type { Ledger, State } from "./evidence.ts";
 
 export interface Package {
   dir: string;

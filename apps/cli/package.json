@@ -28,7 +28,6 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "esbuild": "^0.28.2",
-    "tsx": "catalog:",
     "typescript": "catalog:"
   },
   "engines": {

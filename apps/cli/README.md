@@ -31,7 +31,7 @@ pnpm install
 pnpm dev:cli
 ```
 
-`dev` runs `src/` directly under `tsx watch`. It needs a real TTY.
+`dev` runs `src/` directly under `tsx watch` (the root devDependency; Node can't run Ink's JSX). It needs a real TTY.
 
 ## Distribution
 

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { chromeArgs, chromePaths } from "../stream/chrome";
-import { assetPath, contentType } from "../stream/files";
+import { chromeArgs, chromePaths } from "../stream/chrome.ts";
+import { assetPath, contentType } from "../stream/files.ts";
 
 describe("chrome", () => {
   it("finds Chrome where each platform installs it", () => {
