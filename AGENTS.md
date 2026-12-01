@@ -9,23 +9,22 @@ pnpm install && pnpm bootstrap --yes
 pnpm dev:kyh    # → http://localhost:3000
 ```
 
-That's the whole setup. There is no Docker and no shared database — ten of the thirteen apps run with `pnpm install` alone, and `pnpm bootstrap` sets up the env files and the one local database. Node 26, pnpm 12 (`packageManager` pins pnpm, which downloads the pinned Node when yours differs); `pnpm dev:commuting-clawders-mod` and `pnpm dev:mod-dev` additionally need the `claude` CLI.
+That's the whole setup. There is no Docker and no shared database — ten of the thirteen apps run with `pnpm install` alone, and `pnpm bootstrap` sets up the env files and the two local databases. Node 26, pnpm 12 (`packageManager` pins pnpm, which downloads the pinned Node when yours differs); `pnpm dev:commuting-clawders-mod` and `pnpm dev:mod-dev` additionally need the `claude` CLI.
 
-Apps with an `.env.example` read a `.env`, loaded per-app by `dotenv-cli` (a missing file is not an error — the dev server still starts). Each example holds local-dev defaults, with secrets blank or a local-only dummy. `pnpm bootstrap` copies each missing one and pushes commuting-clawders' schema to its local `file:local.db`, and is safe to re-run. kyh gets its project images, commuting-clawders its database, autoplay renders a setup checklist until X + fal keys are filled in, and policingice still needs its production URL (see below).
+Apps with an `.env.example` read a `.env`, loaded per-app by `dotenv-cli` (a missing file is not an error — the dev server still starts). Each example holds local-dev defaults, with secrets blank or a local-only dummy. `pnpm bootstrap` copies each missing one and pushes the commuting-clawders and policingice schemas to their local `file:local.db`, and is safe to re-run. kyh gets its project images, commuting-clawders and policingice their databases, and autoplay renders a setup checklist until X + fal keys are filled in.
 
 `pnpm dev` starts _everything_ at once via `turbo watch`. Prefer a single `pnpm dev:<app>` — `dev:kyh` and `dev:policingice` both bind :3000 and cannot run together.
 
 ## Databases and credentials
 
-**policingice has no local database.** `TURSO_DATABASE_URL` points at the live production Turso instance, and `src/db/drizzle-client.ts` imports `@libsql/client/web`, which only accepts `libsql:`/`http(s):`/`ws(s):` URLs — a `file:./local.db` fallback is not available. Consequences, in order of how badly they bite:
+**policingice develops against a local file.** `TURSO_DATABASE_URL="file:local.db"` in its `.env`, through the native `@libsql/client`. `src/lib/env.ts` refuses any other URL off Vercel (`VERCEL_ENV` `production`/`preview`) unless `ALLOW_REMOTE_DATABASE=1` is set, so `dev`, `build`, `db:push`, `db:studio` and `scripts/` fail fast on a stale remote URL instead of reaching production. Production credentials live only in `apps/policingice/.env.production.local`, read by the two commands that set the flag:
 
-- `pnpm -F @repo/policingice db:push` and `db:studio` operate on **production**. Never run them.
-- Everything in `apps/policingice/scripts/` (`create-admin`, `delete-admin`, `enrich-*`, `embed-incidents`) writes to **production**. Never run them.
-- **There is no seeded login and no test account.** Nothing in this repo creates one. Any authenticated policingice flow (`/admin/*`) needs real credentials a human supplies; an agent cannot self-provision one. Verify admin changes with `pnpm verify` and a human check.
+- `db:push-remote` prints the plan and applies it on a typed `y`. `with-env-remote <cmd>` runs a script (`tsx scripts/enrich-metadata.ts`, …) against production. Both are human-only, and denied to Claude Code in `.claude/settings.json`.
+- Locally, everything else is safe: `pnpm -F @repo/policingice with-env tsx scripts/create-admin.ts <email> <password>` makes a local login for `/admin/*`.
 
-`src/lib/auth-tables.test.ts` in policingice and autoplay is the only check that the hand-written Drizzle mirror of better-auth's tables has every model and field the library reads (matched on export key and property name, not column names); typecheck, lint and build never touch a database, so keep it when changing either side.
+`src/lib/auth-tables.test.ts` in policingice and autoplay is the only check that the hand-written Drizzle mirror of better-auth's tables has every model and field the library reads (matched on export key and property name, not column names); typecheck and lint never touch a database, so keep it when changing either side.
 
-**autoplay has its own Turso database** (clip archive), separate from policingice's. Its `pnpm -F @repo/autoplay db:push` targets that dedicated database and is safe to run; with no `TURSO_DATABASE_URL` the app falls back to an in-memory archive. No other app has a database. No `.env` is tracked — keep it that way; document new keys in the app's `.env.example`. Claude Code's file tools are denied reading or writing any `.env*` but the examples (`.claude/settings.json`); `pnpm bootstrap` writes the real ones.
+**autoplay has its own Turso database** (clip archive), separate from policingice's. Its `pnpm -F @repo/autoplay db:push` targets that dedicated database and is safe to run; with no `TURSO_DATABASE_URL` the app falls back to an in-memory archive. commuting-clawders has the third (its leaderboard, a local file in dev); no other app has a database. No `.env` is tracked — keep it that way; document new keys in the app's `.env.example`. Claude Code's file tools are denied reading or writing any `.env*` but the examples (`.claude/settings.json`); `pnpm bootstrap` writes the real ones.
 
 ## Verify a change end-to-end
 
@@ -64,7 +63,7 @@ Don't stop at typecheck — exercise the actual page and look at the result.
 | App                      | Dev command                       | Port                        | Agent-verifiable at runtime?                           |
 | ------------------------ | --------------------------------- | --------------------------- | ------------------------------------------------------ |
 | `kyh`                    | `pnpm dev:kyh`                    | 3000                        | **Yes** — headless, no config; has tests               |
-| `policingice`            | `pnpm dev:policingice`            | 3000 (conflicts with `kyh`) | Public pages yes, `/admin/*` no (see above)            |
+| `policingice`            | `pnpm dev:policingice`            | 3000 (conflicts with `kyh`) | **Yes** — local DB; `/admin/*` after `create-admin`    |
 | `stonksville`            | `pnpm dev:stonksville`            | 3004                        | **Yes** — headless, no config                          |
 | `autoplay`               | `pnpm dev:autoplay`               | 3005                        | OFF AIR screen yes; live TV needs X + fal keys         |
 | `boobounty`              | `pnpm dev:boobounty`              | 3006                        | **Yes** — static, no config                            |
@@ -167,7 +166,7 @@ into `source_read`, $10 a day the station, served between buys from
 **Stack**: Next.js, Tailwind v4, zod, Drizzle + Turso, better-auth (X social
 provider for sign-in, Google linked for grants), Base UI dialogs,
 `@fal-ai/client` realtime + `@fal-ai/server-proxy` — the policingice stack, on
-autoplay's own database (its `db:push` is safe, unlike policingice's; sign-in
+autoplay's own database (its `db:push` is safe; sign-in
 needs the DB, aired items fall back in-memory). Port 3005.
 
 **Key files**:

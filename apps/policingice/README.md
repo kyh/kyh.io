@@ -18,6 +18,7 @@ Policing ICE is a community-driven platform for collecting and sharing video doc
 
 ```bash
 pnpm install
+pnpm bootstrap   # .env from .env.example, local file:local.db with the schema
 pnpm dev:policingice
 ```
 

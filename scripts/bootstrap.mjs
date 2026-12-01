@@ -15,9 +15,7 @@ for (const app of readdirSync(apps)) {
   }
 }
 
-execFileSync("pnpm", ["-F", "@repo/commuting-clawders", "db:push"], {
-  cwd: root,
-  stdio: "inherit",
-});
-
-console.log("  ✓ commuting-clawders' local database is up to date");
+for (const app of ["commuting-clawders", "policingice"]) {
+  execFileSync("pnpm", ["-F", `@repo/${app}`, "db:push"], { cwd: root, stdio: "inherit" });
+  console.log(`  ✓ apps/${app}: local database is up to date`);
+}

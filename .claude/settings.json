@@ -15,20 +15,11 @@
       "Bash(pnpm bootstrap:*)"
     ],
     "deny": [
-      "Bash(*policingice*db:push*)",
-      "Bash(*policingice*db:studio*)",
-      "Bash(*policingice*with-env*)",
-      "Bash(*policingice/scripts/*)",
-      "Bash(*drizzle-kit*)",
-      "Bash(*tsx scripts/*)",
-      "Bash(pnpm db:push*)",
-      "Bash(pnpm run db:push*)",
-      "Bash(pnpm db:studio*)",
-      "Bash(pnpm run db:studio*)",
-      "Bash(pnpm with-env*)",
-      "Bash(pnpm run with-env*)",
       "Bash(*push-remote*)",
       "Bash(*push:remote*)",
+      "Bash(*with-env-remote*)",
+      "Bash(*ALLOW_REMOTE_DATABASE*)",
+      "Bash(*.env.production*)",
       "Read(.env)",
       "Read(.env.*)",
       "Read(!.env.example)"
