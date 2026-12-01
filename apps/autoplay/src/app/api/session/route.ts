@@ -1,15 +1,15 @@
 import { NextResponse, connection } from "next/server";
 
-import type { SessionPayload } from "@/lib/api-contract";
-import { auth, getSession } from "@/lib/auth";
+import type { SessionPayload } from "#/lib/api-contract.ts";
+import { auth, getSession } from "#/lib/auth.ts";
 import {
   env,
   googleConfigured,
   googleOpenToAll,
   missingEnvKeys,
   recordingConfigured,
-} from "@/lib/env";
-import { ensureSources, isOwnerHandle, listChannels } from "@/lib/lineup";
+} from "#/lib/env.ts";
+import { ensureSources, isOwnerHandle, listChannels } from "#/lib/lineup.ts";
 
 const googleFor = (owner: boolean) => {
   if (!googleConfigured) {

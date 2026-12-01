@@ -6,10 +6,10 @@ import {
   fetchFeedPage,
   fetchPersonalizedTrends,
   searchTrendPosts,
-} from "@/lib/x-api";
-import type { FeedPage, FeedPost } from "@/lib/x-api";
-import { bestOf } from "./types";
-import type { AccessOf, SourceContext, Item } from "./types";
+} from "#/lib/x-api.ts";
+import type { FeedPage, FeedPost } from "#/lib/x-api.ts";
+import { bestOf } from "./types.ts";
+import type { AccessOf, SourceContext, Item } from "./types.ts";
 
 const USD_PER_TIMELINE_POST = 0.005;
 const USD_PER_OWN_POST = 0.001;

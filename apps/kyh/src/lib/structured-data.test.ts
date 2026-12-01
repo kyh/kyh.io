@@ -2,10 +2,14 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
 
-import { THEMES } from "@/themes";
-import { absoluteUrl, siteConfig } from "./config";
-import { siteVideoFor } from "./page-metadata";
-import { buildStructuredData, buildVideoObject, serializeStructuredData } from "./structured-data";
+import { THEMES } from "#/themes/index.ts";
+import { absoluteUrl, siteConfig } from "./config.ts";
+import { siteVideoFor } from "./page-metadata.ts";
+import {
+  buildStructuredData,
+  buildVideoObject,
+  serializeStructuredData,
+} from "./structured-data.ts";
 
 const [person, organization, website] = buildStructuredData()["@graph"];
 

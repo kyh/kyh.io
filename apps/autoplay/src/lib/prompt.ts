@@ -1,4 +1,4 @@
-import { today } from "@/lib/day";
+import { today } from "#/lib/day.ts";
 
 const URL_PATTERN = /https?:\/\/\S+/gu;
 const MENTION_PATTERN = /@\w+/gu;

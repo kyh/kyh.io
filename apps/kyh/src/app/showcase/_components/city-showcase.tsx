@@ -4,13 +4,13 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Hourglass, RotateCcw } from "lucide-react";
 import { MotionConfig } from "motion/react";
 
-import type { CityProject } from "./city/draw-landmarks";
-import type { CityCallbacks } from "./city/engine";
-import type { Setting } from "./city/town-theme";
-import { DEFAULT_THEME } from "@/themes";
-import type { Appearance } from "@/themes/store";
-import { currentAppearance, subscribeToTheme } from "@/themes/store";
-import { Pin, PinList } from "./city-pins";
+import type { CityProject } from "./city/draw-landmarks.ts";
+import type { CityCallbacks } from "./city/engine.ts";
+import type { Setting } from "./city/town-theme.ts";
+import { DEFAULT_THEME } from "#/themes/index.ts";
+import type { Appearance } from "#/themes/store.ts";
+import { currentAppearance, subscribeToTheme } from "#/themes/store.ts";
+import { Pin, PinList } from "./city-pins.tsx";
 
 type City = Awaited<ReturnType<typeof loadCity>>;
 
@@ -23,7 +23,7 @@ interface CityMount extends CityCallbacks {
 }
 
 const loadCity = async (host: HTMLElement, mount: CityMount) => {
-  const { createCity } = await import("./city/engine");
+  const { createCity } = await import("./city/engine.ts");
 
   return createCity(host, { ...mount, shared: true });
 };

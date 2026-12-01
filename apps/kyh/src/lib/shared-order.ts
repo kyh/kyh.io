@@ -1,6 +1,6 @@
 import type { JsonRecord, JsonValue } from "@vibedgames/multiplayer";
 
-import { asRecord, isText } from "@/lib/wire";
+import { asRecord, isText } from "#/lib/wire.ts";
 
 export const REORDER = "reorder";
 

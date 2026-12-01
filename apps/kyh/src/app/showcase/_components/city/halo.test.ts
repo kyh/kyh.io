@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { haloBand } from "./halo";
+import { haloBand } from "./halo.ts";
 
 test("the halo is brightest on the lot's edge and fades out at both rims", () => {
   const lot = { d: 2, w: 4, x: 2, z: 3 };

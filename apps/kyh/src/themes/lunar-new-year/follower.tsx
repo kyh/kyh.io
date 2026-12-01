@@ -1,13 +1,13 @@
 "use client";
 
-import { useSvgId } from "@/lib/svg-id";
-import { filled, stroked } from "../follower/ink";
-import { Solid } from "../follower/shaded";
-import { Stage } from "../follower/stage";
-import { ShadeDots } from "../piece";
-import { dragon } from "./dragon";
-import { LEGS, SEGMENTS, segmentAt } from "./dragon-body";
-import { LOCKS, TUFTS } from "./dragon-pose";
+import { useSvgId } from "#/lib/svg-id.ts";
+import { filled, stroked } from "../follower/ink.ts";
+import { Solid } from "../follower/shaded.tsx";
+import { Stage } from "../follower/stage.tsx";
+import { ShadeDots } from "../piece.tsx";
+import { dragon } from "./dragon.ts";
+import { LEGS, SEGMENTS, segmentAt } from "./dragon-body.ts";
+import { LOCKS, TUFTS } from "./dragon-pose.ts";
 
 const Leg = ({ index, at }: { index: number; at: "front" | "back" }) => (
   <>

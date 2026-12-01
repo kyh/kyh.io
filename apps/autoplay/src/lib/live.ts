@@ -1,15 +1,15 @@
 import { and, eq, gte } from "drizzle-orm";
 
-import { db } from "@/db/drizzle-client";
-import { airedItem, liveSession } from "@/db/drizzle-schema";
-import { dayStart, today } from "@/lib/day";
-import { buildOpeningPrompt, buildSegmentPrompt, pickFormat } from "@/lib/prompt";
-import { DAILY_READ_BUDGET_USD, databaseReads, memoryReads } from "@/lib/reads";
-import type { Reads } from "@/lib/reads";
-import { SOURCE_KIND_NAMES } from "@/lib/source-kinds";
-import { pickCandidate } from "@/lib/sources";
-import type { SourceAccess } from "@/lib/sources/types";
-import type { LivePayload } from "@/lib/api-contract";
+import { db } from "#/db/drizzle-client.ts";
+import { airedItem, liveSession } from "#/db/drizzle-schema.ts";
+import { dayStart, today } from "#/lib/day.ts";
+import { buildOpeningPrompt, buildSegmentPrompt, pickFormat } from "#/lib/prompt.ts";
+import { DAILY_READ_BUDGET_USD, databaseReads, memoryReads } from "#/lib/reads.ts";
+import type { Reads } from "#/lib/reads.ts";
+import { SOURCE_KIND_NAMES } from "#/lib/source-kinds.ts";
+import { pickCandidate } from "#/lib/sources/index.ts";
+import type { SourceAccess } from "#/lib/sources/types.ts";
+import type { LivePayload } from "#/lib/api-contract.ts";
 
 const LIST_USD_PER_SECOND = 0.08;
 const PROMO_USD_PER_SECOND = 0.02;

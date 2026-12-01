@@ -1,8 +1,15 @@
 import type { Object3D } from "three";
 import { Vector3 } from "three";
 
-import type { Pour, createHoneyDrops } from "./honey-drops";
-import { DIPPER_AXIS, DIPPER_TIP, HONEY_LEVEL, JAR_RADIUS, LIP_TOP, MOUTH_RADIUS } from "./models";
+import type { Pour, createHoneyDrops } from "./honey-drops.ts";
+import {
+  DIPPER_AXIS,
+  DIPPER_TIP,
+  HONEY_LEVEL,
+  JAR_RADIUS,
+  LIP_TOP,
+  MOUTH_RADIUS,
+} from "./models.ts";
 
 const CLEAR_OF_RIM = LIP_TOP + 0.2;
 const CARRY_HEIGHT = CLEAR_OF_RIM + 0.15;

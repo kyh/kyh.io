@@ -84,9 +84,9 @@ const {
   memoryAiredStore,
   memorySessionStore,
   usdPerSecond,
-} = await import("./live");
+} = await import("./live.ts");
 
-const { DAILY_READ_BUDGET_USD, memoryReads } = await import("./reads");
+const { DAILY_READ_BUDGET_USD, memoryReads } = await import("./reads.ts");
 
 const access = { kind: "rss" as const, url: `${origin}/feed.xml` };
 

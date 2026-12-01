@@ -1,5 +1,5 @@
-import type { ChannelSummary } from "@/lib/api-contract";
-import { OWNER_SOURCE_ID } from "@/lib/source-kinds";
+import type { ChannelSummary } from "#/lib/api-contract.ts";
+import { OWNER_SOURCE_ID } from "#/lib/source-kinds.ts";
 
 /**
  * "live" means a frame has reached the screen — not that the session is up.

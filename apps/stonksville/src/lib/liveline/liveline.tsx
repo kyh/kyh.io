@@ -10,9 +10,9 @@ import type {
   ThemeMode,
   WindowOption,
   WindowStyle,
-} from "./types";
-import { resolveTheme, resolveSeriesPalettes, SERIES_COLORS } from "./theme";
-import { useLivelineEngine } from "./use-liveline-engine";
+} from "./types.ts";
+import { resolveTheme, resolveSeriesPalettes, SERIES_COLORS } from "./theme.ts";
+import { useLivelineEngine } from "./use-liveline-engine.ts";
 
 type ChartMode = "line" | "candle";
 

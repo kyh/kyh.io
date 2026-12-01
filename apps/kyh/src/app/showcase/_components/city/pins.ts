@@ -2,8 +2,8 @@ import { Vector3 } from "three";
 
 import type { Camera } from "three";
 
-import type { Placed } from "./draw-landmarks";
-import { clamp } from "./ease";
+import type { Placed } from "./draw-landmarks.ts";
+import { clamp } from "./ease.ts";
 
 const PIN_LIFT = 0.3;
 

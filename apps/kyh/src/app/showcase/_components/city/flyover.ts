@@ -1,9 +1,9 @@
-import type { CityCamera } from "./camera";
-import type { Placed } from "./draw-landmarks";
-import { framing } from "./camera";
-import { approach, clamp } from "./ease";
-import { viewAt } from "./sketch";
-import { createTour } from "./tour";
+import type { CityCamera } from "./camera.ts";
+import type { Placed } from "./draw-landmarks.ts";
+import { framing } from "./camera.ts";
+import { approach, clamp } from "./ease.ts";
+import { viewAt } from "./sketch.ts";
+import { createTour } from "./tour.ts";
 
 export const createFlyover = (placed: readonly Placed[], camera: CityCamera) => {
   const { view } = camera;

@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { PageContainer } from "components/page-container";
-import { Sidebar } from "features/trend/sidebar";
-import { useGetStatesDailyData } from "hooks/use-get-states-daily-data";
-import { useGetUSDailyData } from "hooks/use-get-us-daily-data";
+import { PageContainer } from "#/components/page-container.tsx";
+import { Sidebar } from "#/features/trend/sidebar.tsx";
+import { useGetStatesDailyData } from "#/hooks/use-get-states-daily-data.ts";
+import { useGetUSDailyData } from "#/hooks/use-get-us-daily-data.ts";
 
-import { isSelection } from "./data-filter";
-import type { Selection } from "./data-filter";
-import { Featured } from "./featured";
+import { isSelection } from "./data-filter.tsx";
+import type { Selection } from "./data-filter.tsx";
+import { Featured } from "./featured.tsx";
 
 import "./trend-page.css";
 

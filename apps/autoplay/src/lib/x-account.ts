@@ -1,9 +1,9 @@
 import { and, eq } from "drizzle-orm";
 
-import { db } from "@/db/drizzle-client";
-import { account } from "@/db/drizzle-schema";
-import { env } from "@/lib/env";
-import { refreshXToken } from "@/lib/x-api";
+import { db } from "#/db/drizzle-client.ts";
+import { account } from "#/db/drizzle-schema.ts";
+import { env } from "#/lib/env.ts";
+import { refreshXToken } from "#/lib/x-api.ts";
 
 const EXPIRY_MARGIN_MS = 60_000;
 

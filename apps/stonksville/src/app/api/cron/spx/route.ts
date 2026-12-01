@@ -1,4 +1,4 @@
-import { fetchSpxCsv, hasBlobStore, storeCsv } from "@/lib/spx-source";
+import { fetchSpxCsv, hasBlobStore, storeCsv } from "#/lib/spx-source.ts";
 
 /**
  * Daily refresh (see `vercel.json`): re-pull the history from Yahoo and

@@ -1,5 +1,5 @@
-import { formatCount, formatDuration } from "@/lib/format";
-import type { Standing, Totals } from "@/lib/standings";
+import { formatCount, formatDuration } from "#/lib/format.ts";
+import type { Standing, Totals } from "#/lib/standings.ts";
 
 export const Leaderboard = ({ standings, totals }: { standings: Standing[]; totals: Totals }) => {
   if (standings.length === 0) {

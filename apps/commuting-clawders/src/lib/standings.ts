@@ -1,10 +1,10 @@
 import { and, count, countDistinct, desc, eq, gt, sql } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 
-import { db } from "@/db/client";
-import { run } from "@/db/schema";
+import { db } from "#/db/client.ts";
+import { run } from "#/db/schema.ts";
 
-import type { Run } from "./runs";
+import type { Run } from "./runs.ts";
 
 const LEADERBOARD_SIZE = 100;
 

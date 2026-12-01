@@ -3,21 +3,21 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GeistSans } from "geist/font/sans";
 
-import { Dock } from "@/components/dock";
-import { Multiplayer } from "@/components/multiplayer/cursors";
-import { Providers } from "@/components/providers";
-import { ThemeScript } from "@/themes/theme-script";
-import { ThemeCorners } from "@/themes/corners";
-import { ThemeDrift } from "@/themes/drift";
-import { ThemeFollower } from "@/themes/follower";
-import { ThemeGarland } from "@/themes/garland";
-import { ThemeSky } from "@/themes/sky";
-import { siteConfig } from "@/lib/config";
-import { JsonLd, VideoJsonLd } from "@/components/json-ld";
-import { ogVideoOf } from "@/lib/page-metadata";
-import { todaysVideo } from "@/lib/todays-video";
+import { Dock } from "#/components/dock.tsx";
+import { Multiplayer } from "#/components/multiplayer/cursors.tsx";
+import { Providers } from "#/components/providers.tsx";
+import { ThemeScript } from "#/themes/theme-script.tsx";
+import { ThemeCorners } from "#/themes/corners.tsx";
+import { ThemeDrift } from "#/themes/drift.tsx";
+import { ThemeFollower } from "#/themes/follower/index.tsx";
+import { ThemeGarland } from "#/themes/garland.tsx";
+import { ThemeSky } from "#/themes/sky.tsx";
+import { siteConfig } from "#/lib/config.ts";
+import { JsonLd, VideoJsonLd } from "#/components/json-ld.tsx";
+import { ogVideoOf } from "#/lib/page-metadata.ts";
+import { todaysVideo } from "#/lib/todays-video.ts";
 
-import "@/styles/global.css";
+import "#/styles/global.css";
 
 /**
  * The defaults every route starts from (a 404 keeps them whole): today's clip

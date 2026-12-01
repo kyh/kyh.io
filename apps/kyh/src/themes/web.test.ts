@@ -11,7 +11,7 @@ import {
   WEB_PATH,
   WEB_SIZE,
   webPath,
-} from "./web";
+} from "./web.ts";
 
 const legsIn = (gait: 0 | 1) => spiderLegs(gait).split("M").length - 1;
 

@@ -1,11 +1,15 @@
 {
   "extends": "@kyh/tsconfig/dom.json",
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
     "jsx": "preserve",
-    "paths": {
-      "@/*": ["./src/*"]
-    },
-    "plugins": [{ "name": "next" }],
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
     "module": "esnext"
   },
   "include": ["next.config.ts", "src", "src/app/.well-known/**/*.ts", ".next/types/**/*.ts"],

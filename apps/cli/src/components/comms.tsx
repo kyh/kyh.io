@@ -1,9 +1,9 @@
 import { Box, Text } from "ink";
 
-import type { ContactLink } from "../data/content";
-import { color } from "../lib/theme";
-import { pad } from "../lib/utils";
-import { Panel } from "./panel";
+import type { ContactLink } from "../data/content.ts";
+import { color } from "../lib/theme.ts";
+import { pad } from "../lib/utils.ts";
+import { Panel } from "./panel.tsx";
 
 interface CommsProps {
   links: ContactLink[];

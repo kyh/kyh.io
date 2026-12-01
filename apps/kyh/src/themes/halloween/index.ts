@@ -1,8 +1,8 @@
-import type { Art } from "../art";
-import type { Theme } from "../theme";
-import { ellipse, point } from "../art";
-import { span } from "../calendar";
-import { namedConfetti } from "../theme";
+import type { Art } from "../art.ts";
+import type { Theme } from "../theme.ts";
+import { ellipse, point } from "../art.ts";
+import { span } from "../calendar.ts";
+import { namedConfetti } from "../theme.ts";
 
 const batWing = (side: -1 | 1) => {
   const at = (x: number, y: number) => point(12 + side * x, y);

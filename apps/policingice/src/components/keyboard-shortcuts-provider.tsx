@@ -14,8 +14,8 @@ import {
 import { Dialog } from "@base-ui/react/dialog";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Moon, Sun } from "lucide-react";
 
-import { useTheme } from "@/components/theme";
-import { useIsHydrated } from "@/lib/use-hydrated";
+import { useTheme } from "#/components/theme.tsx";
+import { useIsHydrated } from "#/lib/use-hydrated.ts";
 
 type EmblaApi = ReturnType<typeof useEmblaCarousel>[1];
 

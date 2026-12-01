@@ -1,7 +1,7 @@
 import { Circle, Line, Rect } from "react-konva";
 
-import type { MatrixBounds } from "@/lib/layouts";
-import type { GridType, QuadrantColors, ThemeType } from "@/lib/types";
+import type { MatrixBounds } from "#/lib/layouts/index.ts";
+import type { GridType, QuadrantColors, ThemeType } from "#/lib/types.ts";
 
 interface QuadrantGridProps {
   canvasWidth: number;

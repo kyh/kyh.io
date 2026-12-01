@@ -1,5 +1,5 @@
-import type { CityPlan } from "./plan";
-import { advance, drawOf, seedOf } from "@/lib/random";
+import type { CityPlan } from "./plan.ts";
+import { advance, drawOf, seedOf } from "#/lib/random.ts";
 
 /** Seconds in one step of the town. */
 export const TICK = 1 / 20;

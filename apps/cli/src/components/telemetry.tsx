@@ -1,7 +1,7 @@
 import { Box } from "ink";
 
-import { Hedron } from "./hedron";
-import { Panel } from "./panel";
+import { Hedron } from "./hedron.tsx";
+import { Panel } from "./panel.tsx";
 
 interface TelemetryProps {
   innerWidth: number;

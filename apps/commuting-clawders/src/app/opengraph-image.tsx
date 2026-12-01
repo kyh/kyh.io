@@ -4,8 +4,8 @@ import path from "node:path";
 import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 
-import { formatCount } from "@/lib/format";
-import { standings } from "@/lib/standings";
+import { formatCount } from "#/lib/format.ts";
+import { standings } from "#/lib/standings.ts";
 
 export const alt = "Commuting Clawders: Keep Clawd running";
 export const contentType = "image/png";

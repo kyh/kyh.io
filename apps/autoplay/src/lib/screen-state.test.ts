@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { PUBLIC_CHANNEL } from "./api-contract";
-import type { ChannelSummary } from "./api-contract";
-import { screenState, surfaceOf } from "./screen-state";
+import { PUBLIC_CHANNEL } from "./api-contract.ts";
+import type { ChannelSummary } from "./api-contract.ts";
+import { screenState, surfaceOf } from "./screen-state.ts";
 
 const ownerLive: ChannelSummary = { ...PUBLIC_CHANNEL, mode: "live" };
 const own: ChannelSummary = { kind: "rss", label: "Feed", mode: "live", number: 2, sourceId: "s1" };

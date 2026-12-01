@@ -1,9 +1,9 @@
-import type { Part } from "../follower/creature";
-import type { Mat3, Vec3 } from "../follower/solid";
-import type { Point } from "../follower/walk";
-import type { Dragon } from "./dragon";
-import { round } from "../art";
-import { chainAbout } from "../follower/chain";
+import type { Part } from "../follower/creature.ts";
+import type { Mat3, Vec3 } from "../follower/solid.ts";
+import type { Point } from "../follower/walk.ts";
+import type { Dragon } from "./dragon.ts";
+import { round } from "../art.ts";
+import { chainAbout } from "../follower/chain.ts";
 import {
   add,
   apply,
@@ -25,8 +25,8 @@ import {
   toScreen,
   TOWARD_CAMERA,
   yawOf,
-} from "../follower/solid";
-import { trailAt } from "./dragon-trail";
+} from "../follower/solid.ts";
+import { trailAt } from "./dragon-trail.ts";
 
 /** How many segments its body's cut into, and how many rings each spans. */
 export const SEGMENTS = 12;

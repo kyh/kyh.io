@@ -1,12 +1,12 @@
 import { eq } from "drizzle-orm";
 
-import { db } from "../src/db/drizzle-client";
-import { user } from "../src/db/drizzle-schema";
+import { db } from "../src/db/drizzle-client.ts";
+import { user } from "../src/db/drizzle-schema.ts";
 
 const [email] = process.argv.slice(2);
 
 if (!email) {
-  console.log("Usage: npx tsx scripts/delete-admin.ts <email>");
+  console.log("Usage: node scripts/delete-admin.ts <email>");
   process.exit(1);
 }
 

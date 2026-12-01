@@ -1,5 +1,5 @@
-import type { DrawLandmark } from "./landmark";
-import type { Point2, Sketch, Vec3 } from "./sketch";
+import type { DrawLandmark } from "./landmark.ts";
+import type { Point2, Sketch, Vec3 } from "./sketch.ts";
 import {
   bench,
   board,
@@ -12,10 +12,10 @@ import {
   rooftop,
   tree,
   windows,
-} from "./draw-kit";
-import { bounds } from "./landmark";
-import { monument, PLAZA, plaza } from "./landmarks-large";
-import { paint, WALLS } from "./palette";
+} from "./draw-kit.ts";
+import { bounds } from "./landmark.ts";
+import { monument, PLAZA, plaza } from "./landmarks-large.ts";
+import { paint, WALLS } from "./palette.ts";
 import {
   ball,
   box,
@@ -31,7 +31,7 @@ import {
   round,
   roundTriangles,
   solid,
-} from "./sketch";
+} from "./sketch.ts";
 
 const GLASS_RING = paint("top", "glass", "glassDim");
 const METAL = paint("metal", "metal", "metalDark");

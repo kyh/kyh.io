@@ -1,6 +1,6 @@
-import { ProsePage } from "@/components/prose-page";
-import { privacyContent } from "@/lib/page-content";
-import { todaysPageMetadata } from "@/lib/todays-video";
+import { ProsePage } from "#/components/prose-page.tsx";
+import { privacyContent } from "#/lib/page-content.ts";
+import { todaysPageMetadata } from "#/lib/todays-video.ts";
 
 export const generateMetadata = async () => await todaysPageMetadata(privacyContent);
 

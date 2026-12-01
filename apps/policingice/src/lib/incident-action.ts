@@ -5,14 +5,14 @@ import { embed } from "ai";
 import { desc, eq, sql } from "drizzle-orm";
 import { z } from "zod";
 
-import { client, db } from "@/db/drizzle-client";
-import { incidents, videos, votes } from "@/db/drizzle-schema";
+import { client, db } from "#/db/drizzle-client.ts";
+import { incidents, videos, votes } from "#/db/drizzle-schema.ts";
 
-import type { VoteType } from "@/db/drizzle-schema";
+import type { VoteType } from "#/db/drizzle-schema.ts";
 
-import { getSession } from "@/lib/auth";
-import { getIncidents as getCachedIncidents } from "@/lib/incident-query";
-import { detectPlatform, resolveVideoUrl } from "@/lib/video-utils";
+import { getSession } from "#/lib/auth.ts";
+import { getIncidents as getCachedIncidents } from "#/lib/incident-query.ts";
+import { detectPlatform, resolveVideoUrl } from "#/lib/video-utils.ts";
 
 const vectorRowSchema = z.object({
   created_at: z.number().nullable(),

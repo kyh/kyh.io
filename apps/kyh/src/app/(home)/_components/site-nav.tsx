@@ -1,7 +1,7 @@
 import NextLink from "next/link";
 
-import { ProseText } from "@/components/prose-text";
-import { agentRoutes, siteRoutes } from "@/lib/config";
+import { ProseText } from "#/components/prose-text.tsx";
+import { agentRoutes, siteRoutes } from "#/lib/config.ts";
 
 const otherPages = siteRoutes.filter((route) => route.path !== "/");
 

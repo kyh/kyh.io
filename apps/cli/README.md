@@ -31,7 +31,7 @@ pnpm install
 pnpm dev:cli
 ```
 
-`dev` runs `src/` directly under `tsx watch` (the root devDependency; Node can't run Ink's JSX). It needs a real TTY.
+`dev` (`scripts/dev.ts`) rebuilds `src/` with esbuild's watch mode and restarts the built `dist/index.js` after each build (Node runs no JSX). It needs a real TTY.
 
 ## Distribution
 

@@ -1,5 +1,5 @@
-import type { LabelDefinition, LayoutConfig } from "./types";
-import { layouts } from "./configs";
+import type { LabelDefinition, LayoutConfig } from "./types.ts";
+import { layouts } from "./configs.ts";
 
 const layoutMap = new Map<string, LayoutConfig>(layouts.map((layout) => [layout.id, layout]));
 

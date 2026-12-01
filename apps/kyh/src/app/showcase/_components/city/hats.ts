@@ -1,7 +1,7 @@
-import type { Token } from "./palette";
-import type { Placed, Vec3 } from "./sketch";
-import { BLACK, paint, RED, WHITE } from "./palette";
-import { face, rotate } from "./sketch";
+import type { Token } from "./palette.ts";
+import type { Placed, Vec3 } from "./sketch.ts";
+import { BLACK, paint, RED, WHITE } from "./palette.ts";
+import { face, rotate } from "./sketch.ts";
 
 /** A hat's frame, its brim on `base`, scaled by `size` and leaning back (toward -x) by `lean`. */
 export const wearing = (pen: Placed, base: Vec3, size: number, lean: number) =>

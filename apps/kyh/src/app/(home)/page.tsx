@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
 
-import { ScrambleText } from "@/components/animate-text";
-import { Logo } from "@/components/icons";
-import { Link } from "@/components/link";
-import { Section, SectionHeading, Separator, SubHeading } from "@/components/section";
-import { siteConfig } from "@/lib/config";
-import { todaysPageMetadata } from "@/lib/todays-video";
-import { getPublicAssetUrl } from "@/lib/public-assets";
-import { ThemeHat } from "@/themes/hat";
-import { HAT_PICTURES } from "@/themes/hat-pictures";
-import { ConnectList } from "./_components/connect-list";
-import { FigureCanvas } from "./_components/figure-canvas";
-import { SideQuests } from "./_components/side-quests";
-import { SiteNav } from "./_components/site-nav";
-import { TimeCounter } from "./_components/time-counter";
-import { ViewAsMenu } from "./_components/view-as-menu";
-import { WorkList } from "./_components/work-list";
+import { ScrambleText } from "#/components/animate-text.tsx";
+import { Logo } from "#/components/icons.tsx";
+import { Link } from "#/components/link.tsx";
+import { Section, SectionHeading, Separator, SubHeading } from "#/components/section.tsx";
+import { siteConfig } from "#/lib/config.ts";
+import { todaysPageMetadata } from "#/lib/todays-video.ts";
+import { getPublicAssetUrl } from "#/lib/public-assets.ts";
+import { ThemeHat } from "#/themes/hat.tsx";
+import { HAT_PICTURES } from "#/themes/hat-pictures.ts";
+import { ConnectList } from "./_components/connect-list.tsx";
+import { FigureCanvas } from "./_components/figure-canvas.tsx";
+import { SideQuests } from "./_components/side-quests.tsx";
+import { SiteNav } from "./_components/site-nav.tsx";
+import { TimeCounter } from "./_components/time-counter.tsx";
+import { ViewAsMenu } from "./_components/view-as-menu.tsx";
+import { WorkList } from "./_components/work-list.tsx";
 
 export const generateMetadata = async () =>
   ({

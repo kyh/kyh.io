@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import type { Ground } from "./carry";
-import { createBoats, SAILBOATS } from "./boats";
-import { inland } from "./plan";
+import type { Ground } from "./carry.ts";
+import { createBoats, SAILBOATS } from "./boats.ts";
+import { inland } from "./plan.ts";
 
 const ground: Ground = { surfaceAt: () => 0, view: [0.5, 0.7, 0.5] };
 

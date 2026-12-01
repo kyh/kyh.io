@@ -1,13 +1,14 @@
 {
   "extends": "@kyh/tsconfig/base.json",
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
     "lib": ["ESNext"],
     "types": ["node"],
     "target": "ESNext",
     "jsx": "react-jsx",
-    "moduleResolution": "bundler",
-    "verbatimModuleSyntax": true
+    "moduleResolution": "bundler"
   },
-  "include": ["src"],
+  "include": ["src", "scripts"],
   "exclude": ["node_modules", "dist"]
 }

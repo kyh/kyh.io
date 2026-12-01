@@ -1,5 +1,5 @@
-import { formatDate } from "@/lib/format";
-import { siteDescription, siteName, siteUrl } from "@/lib/site";
+import { formatDate } from "#/lib/format.ts";
+import { siteDescription, siteName, siteUrl } from "#/lib/site.ts";
 
 /** What an incident page's metadata reads: never its footage. */
 export interface IncidentSummary {

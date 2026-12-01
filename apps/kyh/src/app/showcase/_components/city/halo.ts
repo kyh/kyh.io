@@ -1,8 +1,8 @@
 import { BufferGeometry, DoubleSide, Float32BufferAttribute, Mesh, MeshBasicMaterial } from "three";
 
-import type { Time } from "./palette";
-import type { Rect } from "./plan";
-import { PALETTE } from "./palette";
+import type { Time } from "./palette.ts";
+import type { Rect } from "./plan.ts";
+import { PALETTE } from "./palette.ts";
 
 const INSIDE = 0.36;
 const OUTSIDE = 0.2;

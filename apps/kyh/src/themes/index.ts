@@ -1,13 +1,13 @@
-import type { Theme } from "./theme";
-import { dayKey } from "./calendar";
-import { theme as christmas } from "./christmas";
-import { theme as classic } from "./classic";
-import { theme as easter } from "./easter";
-import { theme as halloween } from "./halloween";
-import { theme as lunarNewYear } from "./lunar-new-year";
-import { theme as stPatricks } from "./st-patricks";
-import { theme as thanksgiving } from "./thanksgiving";
-import { theme as valentines } from "./valentines";
+import type { Theme } from "./theme.ts";
+import { dayKey } from "./calendar.ts";
+import { theme as christmas } from "./christmas/index.ts";
+import { theme as classic } from "./classic/index.ts";
+import { theme as easter } from "./easter/index.ts";
+import { theme as halloween } from "./halloween/index.ts";
+import { theme as lunarNewYear } from "./lunar-new-year/index.ts";
+import { theme as stPatricks } from "./st-patricks/index.ts";
+import { theme as thanksgiving } from "./thanksgiving/index.ts";
+import { theme as valentines } from "./valentines/index.ts";
 
 /** In calendar order; where two overlap, the one listed first runs. */
 export const THEMES = [

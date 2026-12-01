@@ -4,9 +4,9 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import type { VideoPlatform } from "@/db/drizzle-schema";
-import { useKeyboardShortcuts } from "./keyboard-shortcuts-provider";
-import { VideoEmbed } from "./video-embed";
+import type { VideoPlatform } from "#/db/drizzle-schema.ts";
+import { useKeyboardShortcuts } from "./keyboard-shortcuts-provider.tsx";
+import { VideoEmbed } from "./video-embed.tsx";
 import { cn } from "cn";
 
 interface Video {

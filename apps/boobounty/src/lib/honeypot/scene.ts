@@ -26,11 +26,11 @@ import {
   WebGLRenderer,
 } from "three";
 
-import { createDipper } from "./dipper";
-import { createHalftone } from "./halftone";
-import { createHoneyDrops } from "./honey-drops";
-import { JAR_RADIUS, createHoneypot } from "./models";
-import { createSticker } from "./sticker";
+import { createDipper } from "./dipper.ts";
+import { createHalftone } from "./halftone.ts";
+import { createHoneyDrops } from "./honey-drops.ts";
+import { JAR_RADIUS, createHoneypot } from "./models.ts";
+import { createSticker } from "./sticker.ts";
 
 const BACKGROUND = "#fcf3cf";
 const TARGET = new Vector3(0, 1, 0);

@@ -1,4 +1,4 @@
-import type { LivelinePalette, ChartLayout, OrderbookData } from "../types";
+import type { LivelinePalette, ChartLayout, OrderbookData } from "../types.ts";
 
 type Rgb = [number, number, number];
 

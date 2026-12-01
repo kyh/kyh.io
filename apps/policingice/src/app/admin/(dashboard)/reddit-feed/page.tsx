@@ -1,6 +1,6 @@
-import { getFeedPosts } from "@/lib/admin-action";
+import { getFeedPosts } from "#/lib/admin-action.ts";
 
-import { RedditFeedClient } from "./reddit-feed-client";
+import { RedditFeedClient } from "./reddit-feed-client.tsx";
 
 const RedditFeedPage = async () => {
   const { posts, existingUrls } = await getFeedPosts();

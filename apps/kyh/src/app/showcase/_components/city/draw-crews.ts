@@ -1,9 +1,9 @@
-import type { Rect } from "./plan";
-import type { Sketch, Vec3 } from "./sketch";
-import { CURB_TOP } from "./draw-blocks";
-import { FLOOR } from "./draw-kit";
-import { paint } from "./palette";
-import { ball, box, createSketch, line, part } from "./sketch";
+import type { Rect } from "./plan.ts";
+import type { Sketch, Vec3 } from "./sketch.ts";
+import { CURB_TOP } from "./draw-blocks.ts";
+import { FLOOR } from "./draw-kit.ts";
+import { paint } from "./palette.ts";
+import { ball, box, createSketch, line, part } from "./sketch.ts";
 
 /** How much larger than life the trucks are drawn, so they read from the whole island's distance. */
 export const TRUCK_SCALE = 1.6;

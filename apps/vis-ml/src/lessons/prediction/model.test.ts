@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { salaryData } from "./data";
-import { fitLeastSquares, makeFirstGuess, meanAbsoluteError, predict } from "./model";
+import { salaryData } from "./data.ts";
+import { fitLeastSquares, makeFirstGuess, meanAbsoluteError, predict } from "./model.ts";
 
 test("predicts from weight and bias", () => {
   assert.equal(predict({ weight: 2500, bias: 35_000 }, 4), 45_000);

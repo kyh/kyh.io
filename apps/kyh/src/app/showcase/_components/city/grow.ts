@@ -2,11 +2,11 @@ import type { Material, WebGLProgramParametersWithUniforms } from "three";
 import { Float32BufferAttribute, InstancedBufferAttribute, Vector3 } from "three";
 import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
 
-import type { Built } from "./render";
-import { isMesh } from "./render";
-import { CURB_TOP } from "./draw-blocks";
-import { FLOOR } from "./draw-kit";
-import { RISE } from "./schedule";
+import type { Built } from "./render.ts";
+import { isMesh } from "./render.ts";
+import { CURB_TOP } from "./draw-blocks.ts";
+import { FLOOR } from "./draw-kit.ts";
+import { RISE } from "./schedule.ts";
 
 /** When the thing at a place in town starts going up (s, on the build clock). */
 export type StartAt = (x: number, z: number) => number;

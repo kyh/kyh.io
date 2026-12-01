@@ -11,10 +11,10 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 
-import { useSvgId } from "@/lib/svg-id";
-import type { HatPictures } from "./hat-pictures";
-import type { Crown } from "./follower/wear";
-import type { Perch } from "./perch";
+import { useSvgId } from "#/lib/svg-id.ts";
+import type { HatPictures } from "./hat-pictures.ts";
+import type { Crown } from "./follower/wear.ts";
+import type { Perch } from "./perch.ts";
 import {
   carryHat,
   crownOf,
@@ -22,10 +22,10 @@ import {
   putHatOn,
   setHatGrabber,
   subscribeToHat,
-} from "./follower/wear";
-import { HOME, LANDING_MS, landing, leanFor, perchFor } from "./perch";
-import { ShadeDots } from "./piece";
-import { useTheme } from "./store";
+} from "./follower/wear.ts";
+import { HOME, LANDING_MS, landing, leanFor, perchFor } from "./perch.ts";
+import { ShadeDots } from "./piece.tsx";
+import { useTheme } from "./store.ts";
 
 const SCALE = 0.32;
 const TILT = 20;

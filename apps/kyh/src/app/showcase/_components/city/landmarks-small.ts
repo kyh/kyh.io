@@ -1,7 +1,7 @@
-import type { Footprint } from "./draw-kit";
-import type { DrawLandmark, Site } from "./landmark";
-import type { Point2, Sketch, Vec3 } from "./sketch";
-import { slab, tower } from "./draw-blocks";
+import type { Footprint } from "./draw-kit.ts";
+import type { DrawLandmark, Site } from "./landmark.ts";
+import type { Point2, Sketch, Vec3 } from "./sketch.ts";
+import { slab, tower } from "./draw-blocks.ts";
 import {
   billboard,
   board,
@@ -18,12 +18,12 @@ import {
   storefront,
   tree,
   windows,
-} from "./draw-kit";
-import { bounds } from "./landmark";
-import { PLAZA, plaza } from "./landmarks-large";
-import { ACCENTS, paint, ROOF_GRAY, ROOFS, WALLS } from "./palette";
-import { createRandom, hashString } from "@/lib/random";
-import { ball, box, ellipse, extrude, face, gable, line, part, round } from "./sketch";
+} from "./draw-kit.ts";
+import { bounds } from "./landmark.ts";
+import { PLAZA, plaza } from "./landmarks-large.ts";
+import { ACCENTS, paint, ROOF_GRAY, ROOFS, WALLS } from "./palette.ts";
+import { createRandom, hashString } from "#/lib/random.ts";
+import { ball, box, ellipse, extrude, face, gable, line, part, round } from "./sketch.ts";
 
 const METAL = paint("metal", "metal", "metalDark");
 

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import type { Stop } from "./tour";
-import { createTour, orderStops } from "./tour";
+import type { Stop } from "./tour.ts";
+import { createTour, orderStops } from "./tour.ts";
 
 const STOPS: Stop[] = [
   { slug: "far-left", x: 20, z: 30 },

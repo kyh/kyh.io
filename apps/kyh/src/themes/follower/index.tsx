@@ -4,9 +4,9 @@ import { useReducedMotion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 
-import { lastPointer, subscribeToPointer } from "@/lib/pointer";
-import { FOLLOWERS } from "../followers";
-import { useTheme } from "../store";
+import { lastPointer, subscribeToPointer } from "#/lib/pointer.ts";
+import { FOLLOWERS } from "../followers.ts";
+import { useTheme } from "../store.ts";
 
 const usePointerSeen = () => {
   const [seen, setSeen] = useState(false);

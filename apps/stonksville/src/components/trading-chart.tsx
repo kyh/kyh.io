@@ -1,15 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { LivelinePoint } from "@/lib/liveline/types";
-import { Liveline } from "@/lib/liveline/liveline";
-import { getDpr } from "@/lib/liveline/canvas/dpr";
-import { lerp } from "@/lib/liveline/math/lerp";
+import type { LivelinePoint } from "#/lib/liveline/types.ts";
+import { Liveline } from "#/lib/liveline/liveline.tsx";
+import { getDpr } from "#/lib/liveline/canvas/dpr.ts";
+import { lerp } from "#/lib/liveline/math/lerp.ts";
 
 import { textBalloons } from "balloons-js";
 
-import { fireConfetti } from "@/lib/confetti";
-import { ReplayEngine } from "@/lib/price-engine";
+import { fireConfetti } from "#/lib/confetti.ts";
+import { ReplayEngine } from "#/lib/price-engine.ts";
 import {
   DEFAULT_BET,
   GRID_CELL_SECONDS,
@@ -21,10 +21,10 @@ import {
   placeBlock,
   priceToLevel,
   updateBlocks,
-} from "@/lib/game-state";
-import type { Block } from "@/lib/game-state";
-import { findBarIndex, formatTradingDate, loadSpxHistory } from "@/lib/spx-data";
-import type { DailyBar } from "@/lib/spx-data";
+} from "#/lib/game-state.ts";
+import type { Block } from "#/lib/game-state.ts";
+import { findBarIndex, formatTradingDate, loadSpxHistory } from "#/lib/spx-data.ts";
+import type { DailyBar } from "#/lib/spx-data.ts";
 
 const CHART_WINDOW = 60;
 const FUTURE_RATIO_MOBILE = 0.5;

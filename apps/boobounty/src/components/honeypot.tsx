@@ -5,7 +5,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 type Status = "loading" | "ready" | "failed";
 
-const loadScene = async () => await import("@/lib/honeypot/scene");
+const loadScene = async () => await import("#/lib/honeypot/scene.ts");
 
 interface HoneypotProps {
   /** Someone picked the dipper up, or put it down. */

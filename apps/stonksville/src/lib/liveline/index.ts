@@ -1,10 +1,10 @@
-export { Liveline } from "./liveline";
+export { Liveline } from "./liveline.tsx";
 
-export { LivelineTransition } from "./liveline-transition";
+export { LivelineTransition } from "./liveline-transition.tsx";
 
-export type { CandlePoint } from "./types";
+export type { CandlePoint } from "./types.ts";
 
-export type { LivelineTransitionProps } from "./liveline-transition";
+export type { LivelineTransitionProps } from "./liveline-transition.tsx";
 
 export type {
   LivelineProps,
@@ -20,4 +20,4 @@ export type {
   DegenOptions,
   WindowStyle,
   BadgeVariant,
-} from "./types";
+} from "./types.ts";

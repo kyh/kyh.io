@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { readDrop } from "./net";
+import { readDrop } from "./net.ts";
 
 test("a drop off the wire is read only when it's well formed", () => {
   const from = { x: 1, y: 0.9, z: 3 };

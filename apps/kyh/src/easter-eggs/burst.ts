@@ -1,5 +1,5 @@
-import type { ConfettiSide } from "@/themes/theme";
-import { DEFAULT_THEME, themeOf } from "@/themes";
+import type { ConfettiSide } from "#/themes/theme.ts";
+import { DEFAULT_THEME, themeOf } from "#/themes/index.ts";
 
 /** Eggs per find; the avatar pops once for each that lands. */
 export const EGGS_PER_FIND = 5;

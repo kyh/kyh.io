@@ -1,5 +1,5 @@
-import { todaysPageMetadata } from "@/lib/todays-video";
-import { RSVPReader } from "./_components/rsvp-reader";
+import { todaysPageMetadata } from "#/lib/todays-video.ts";
+import { RSVPReader } from "./_components/rsvp-reader.tsx";
 
 export const generateMetadata = async () =>
   await todaysPageMetadata({

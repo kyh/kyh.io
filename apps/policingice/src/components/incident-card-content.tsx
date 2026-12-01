@@ -4,9 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { ExternalLink, Pin } from "lucide-react";
 
-import type { VideoPlatform } from "@/db/drizzle-schema";
-import { formatDate } from "@/lib/format";
-import { VideoCarousel } from "./video-carousel";
+import type { VideoPlatform } from "#/db/drizzle-schema.ts";
+import { formatDate } from "#/lib/format.ts";
+import { VideoCarousel } from "./video-carousel.tsx";
 import { cn } from "cn";
 
 interface Video {

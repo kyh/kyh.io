@@ -1,6 +1,6 @@
-import { agentRoutes, siteConfig } from "@/lib/config";
-import { workHistory } from "@/lib/data";
-import { social } from "@/lib/social";
+import { agentRoutes, siteConfig } from "#/lib/config.ts";
+import { workHistory } from "#/lib/data.ts";
+import { social } from "#/lib/social.ts";
 
 /**
  * A tiny content model for the prose pages (`/about`, `/contact`, `/privacy`,

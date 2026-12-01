@@ -3,6 +3,9 @@
   "version": "0.6.0",
   "private": true,
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "scripts": {
     "build": "tsc --noEmit && vite build",
     "dev": "vite",

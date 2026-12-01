@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Anton, Fraunces, IBM_Plex_Mono, UnifrakturMaguntia } from "next/font/google";
 import type { ReactNode } from "react";
 
-import { siteConfig } from "@/lib/site";
+import { siteConfig } from "#/lib/site.ts";
 
 import "./globals.css";
 

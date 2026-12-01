@@ -9,18 +9,18 @@ import type {
   SessionPayload,
   removeSourceRequestSchema,
   reorderSourcesRequestSchema,
-} from "@/lib/api-contract";
+} from "#/lib/api-contract.ts";
 import {
   addSourceRequestSchema,
   channelsPayloadSchema,
   jsonRequest,
   requestJson,
-} from "@/lib/api-contract";
-import { authClient } from "@/lib/auth-client";
-import { GOOGLE_SOURCES, SOURCE_KIND_NAMES } from "@/lib/source-kinds";
-import type { SourceKind } from "@/lib/source-kinds";
-import { Glyph } from "@/components/glyph";
-import { WindowDialog } from "@/components/window-dialog";
+} from "#/lib/api-contract.ts";
+import { authClient } from "#/lib/auth-client.ts";
+import { GOOGLE_SOURCES, SOURCE_KIND_NAMES } from "#/lib/source-kinds.ts";
+import type { SourceKind } from "#/lib/source-kinds.ts";
+import { Glyph } from "#/components/glyph.tsx";
+import { WindowDialog } from "#/components/window-dialog.tsx";
 
 interface SourcesDialogProps {
   channels: ChannelSummary[];

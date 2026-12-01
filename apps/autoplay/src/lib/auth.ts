@@ -1,15 +1,15 @@
 import { cache } from "react";
-import { headers } from "next/headers";
+import { headers } from "next/headers.js";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { APIError } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import { eq } from "drizzle-orm";
 
-import { db } from "@/db/drizzle-client";
-import { user as userTable } from "@/db/drizzle-schema";
-import { env } from "@/lib/env";
-import { claimInviteCode, inviteFromCookie, validateInviteCode } from "@/lib/invite";
+import { db } from "#/db/drizzle-client.ts";
+import { user as userTable } from "#/db/drizzle-schema.ts";
+import { env } from "#/lib/env.ts";
+import { claimInviteCode, inviteFromCookie, validateInviteCode } from "#/lib/invite.ts";
 
 const vercelBaseUrl = () => {
   if (env.VERCEL_ENV === "production") {

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import type { Lot, PlanEntry } from "./plan";
-import { CENTER, inland, planCity, withinReach } from "./plan";
+import type { Lot, PlanEntry } from "./plan.ts";
+import { CENTER, inland, planCity, withinReach } from "./plan.ts";
 
 const overlaps = (a: Lot, b: Lot) =>
   a.x < b.x + b.w && b.x < a.x + a.w && a.z < b.z + b.d && b.z < a.z + a.d;

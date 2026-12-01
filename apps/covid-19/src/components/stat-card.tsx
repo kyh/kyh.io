@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { Card } from "components/card";
-import { Loader } from "components/loader";
+import { Card } from "#/components/card.tsx";
+import { Loader } from "#/components/loader.tsx";
 
 interface PointProps {
   label: string;

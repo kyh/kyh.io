@@ -1,10 +1,10 @@
-import type { Token } from "./palette";
-import type { Placed, Vec3 } from "./sketch";
-import { lantern } from "./decor-props";
-import { heart } from "./draw-kit";
-import { bunnyEar, santaHat, topHat, wearing, witchHat } from "./hats";
-import { paint, RED } from "./palette";
-import { ballTriangles, createSketch, extrudeTriangles, face, headedTo, placed } from "./sketch";
+import type { Token } from "./palette.ts";
+import type { Placed, Vec3 } from "./sketch.ts";
+import { lantern } from "./decor-props.ts";
+import { heart } from "./draw-kit.ts";
+import { bunnyEar, santaHat, topHat, wearing, witchHat } from "./hats.ts";
+import { paint, RED } from "./palette.ts";
+import { ballTriangles, createSketch, extrudeTriangles, face, headedTo, placed } from "./sketch.ts";
 
 const HULL_R = 0.62;
 const HULL_RX = 2.6;

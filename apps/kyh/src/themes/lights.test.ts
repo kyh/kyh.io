@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { bulbsOf, COLORS, HOOK, PER_SPAN, PHASES, SAG, SPAN, wirePath } from "./lights";
+import { bulbsOf, COLORS, HOOK, PER_SPAN, PHASES, SAG, SPAN, wirePath } from "./lights.ts";
 
 test("bulbs hang on the wire, between its hooks and its lowest dip", () => {
   const bulbs = bulbsOf(4);

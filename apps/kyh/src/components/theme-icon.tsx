@@ -1,10 +1,10 @@
 import { motion } from "motion/react";
 
-import { iconAttrs } from "@/components/icons";
-import { useSvgId } from "@/lib/svg-id";
-import { themeOf } from "@/themes";
-import { PieceIcon } from "@/themes/piece";
-import type { Appearance } from "@/themes/store";
+import { iconAttrs } from "#/components/icons.tsx";
+import { useSvgId } from "#/lib/svg-id.ts";
+import { themeOf } from "#/themes/index.ts";
+import { PieceIcon } from "#/themes/piece.tsx";
+import type { Appearance } from "#/themes/store.ts";
 
 const SunMoon = ({ isLight }: { isLight: boolean }) => {
   const mask = useSvgId("moon-mask");

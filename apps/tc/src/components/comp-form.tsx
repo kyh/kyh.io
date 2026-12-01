@@ -9,11 +9,11 @@ import {
 } from "@headlessui/react";
 import { NumericFormat } from "react-number-format";
 
-import type { CompHooksType } from "@/lib/comp";
-import { CompModal } from "@/components/comp-modal";
-import { FormField } from "@/components/form-field";
-import { useModal } from "@/components/modal";
-import { currencyInputFormatProps, staticInputFormatProps } from "@/lib/form-props";
+import type { CompHooksType } from "#/lib/comp.ts";
+import { CompModal } from "#/components/comp-modal.tsx";
+import { FormField } from "#/components/form-field.tsx";
+import { useModal } from "#/components/modal.tsx";
+import { currencyInputFormatProps, staticInputFormatProps } from "#/lib/form-props.ts";
 import { cn } from "cn";
 
 interface Props {

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { trendKeyword, trendQuery } from "./x-api";
+import { trendKeyword, trendQuery } from "./x-api.ts";
 
 describe("trendKeyword", () => {
   it("takes the subject out of a headline-style trend", () => {

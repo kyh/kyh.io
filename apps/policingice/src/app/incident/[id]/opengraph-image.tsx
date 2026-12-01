@@ -1,10 +1,10 @@
 import { ImageResponse } from "next/og";
 
-import { INCIDENT_CARD_SIZE, IncidentCard } from "@/lib/incident-card";
+import { INCIDENT_CARD_SIZE, IncidentCard } from "#/lib/incident-card.tsx";
 
-import { getIncident, parseId } from "./get-incident";
+import { getIncident, parseId } from "./get-incident.ts";
 
-export { INCIDENT_CARD_ALT as alt, INCIDENT_CARD_SIZE as size } from "@/lib/incident-card";
+export { INCIDENT_CARD_ALT as alt, INCIDENT_CARD_SIZE as size } from "#/lib/incident-card.tsx";
 
 export const contentType = "image/png";
 

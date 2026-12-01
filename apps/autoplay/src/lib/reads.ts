@@ -1,9 +1,9 @@
 import { and, eq, gte, lt, sql } from "drizzle-orm";
 import type { z } from "zod";
 
-import type { db } from "@/db/drizzle-client";
-import { sourceCache, sourceRead } from "@/db/drizzle-schema";
-import type { SourceKind } from "@/lib/source-kinds";
+import type { db } from "#/db/drizzle-client.ts";
+import { sourceCache, sourceRead } from "#/db/drizzle-schema.ts";
+import type { SourceKind } from "#/lib/source-kinds.ts";
 
 /** What a day of reads may cost, per kind; undefined is free, and only X bills. */
 export const DAILY_READ_BUDGET_USD = {

@@ -1,6 +1,6 @@
-import { LeadPhoto } from "@/components/lead-photo";
-import { Standfirst } from "@/components/standfirst";
-import { siteConfig } from "@/lib/site";
+import { LeadPhoto } from "#/components/lead-photo.tsx";
+import { Standfirst } from "#/components/standfirst.tsx";
+import { siteConfig } from "#/lib/site.ts";
 
 const STEPS = [
   {

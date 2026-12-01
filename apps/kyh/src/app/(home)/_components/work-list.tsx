@@ -1,7 +1,7 @@
 import Image from "next/image";
 
-import type { WorkType } from "@/lib/data";
-import { workHistory } from "@/lib/data";
+import type { WorkType } from "#/lib/data.ts";
+import { workHistory } from "#/lib/data.ts";
 
 const Work = ({ work }: { work: WorkType }) => (
   <a href={work.link} target="_blank" rel="noopener noreferrer" className="list-row">

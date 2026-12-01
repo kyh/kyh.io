@@ -13,15 +13,15 @@ import { usePathname } from "next/navigation";
 import { FixedRate } from "@vibedgames/multiplayer";
 
 import type { JsonValue } from "@vibedgames/multiplayer";
-import type { PlayerMap, Visitor } from "@/lib/player";
-import type { Said } from "@/lib/chat";
-import type { SiteRoom } from "@/lib/site-room";
-import { SHOW_MS } from "@/lib/chat";
-import { listenForChat } from "@/lib/chat-input";
-import { readViewport, toPage } from "@/lib/page-point";
-import { lastPointer, pointerLifted, subscribeToPointer } from "@/lib/pointer";
-import { readSharedOrder } from "@/lib/shared-order";
-import { createSiteRoom } from "@/lib/site-room";
+import type { PlayerMap, Visitor } from "#/lib/player.ts";
+import type { Said } from "#/lib/chat.ts";
+import type { SiteRoom } from "#/lib/site-room.ts";
+import { SHOW_MS } from "#/lib/chat.ts";
+import { listenForChat } from "#/lib/chat-input.ts";
+import { readViewport, toPage } from "#/lib/page-point.ts";
+import { lastPointer, pointerLifted, subscribeToPointer } from "#/lib/pointer.ts";
+import { readSharedOrder } from "#/lib/shared-order.ts";
+import { createSiteRoom } from "#/lib/site-room.ts";
 
 const SEND_RATE = 15;
 

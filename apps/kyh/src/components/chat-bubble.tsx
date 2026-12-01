@@ -1,5 +1,5 @@
-import type { Line } from "@/lib/chat";
-import { gradientOf } from "@/lib/color";
+import type { Line } from "#/lib/chat.ts";
+import { gradientOf } from "#/lib/color.ts";
 
 /** A chat bubble's look, shared by the site's cursors and the town's pointers. */
 export const CHAT_BUBBLE_CLASS =

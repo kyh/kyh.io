@@ -5,12 +5,12 @@ import { memo, useCallback, useRef, useState } from "react";
 import { Menu } from "@base-ui/react/menu";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-import { ThemeIcon } from "@/components/theme-icon";
-import type { ThemeId } from "@/themes";
-import { THEMES } from "@/themes";
-import { point } from "@/themes/art";
-import { chooseTheme, useAppearance } from "@/themes/store";
-import type { Mode } from "@/themes/theme";
+import { ThemeIcon } from "#/components/theme-icon.tsx";
+import type { ThemeId } from "#/themes/index.ts";
+import { THEMES } from "#/themes/index.ts";
+import { point } from "#/themes/art.ts";
+import { chooseTheme, useAppearance } from "#/themes/store.ts";
+import type { Mode } from "#/themes/theme.ts";
 
 const SIZE = 196;
 const CENTER = SIZE / 2;

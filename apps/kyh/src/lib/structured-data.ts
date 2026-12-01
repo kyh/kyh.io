@@ -1,7 +1,7 @@
-import { absoluteUrl, siteConfig } from "@/lib/config";
-import { workHistory } from "@/lib/data";
-import type { SiteVideo } from "@/lib/page-metadata";
-import { social } from "@/lib/social";
+import { absoluteUrl, siteConfig } from "#/lib/config.ts";
+import { workHistory } from "#/lib/data.ts";
+import type { SiteVideo } from "#/lib/page-metadata.ts";
+import { social } from "#/lib/social.ts";
 
 const PERSON_ID = `${siteConfig.url}/#person`;
 const ORGANIZATION_ID = `${siteConfig.url}/#organization`;

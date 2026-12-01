@@ -1,14 +1,21 @@
-import type { Random } from "@/lib/random";
-import { createRandom } from "@/lib/random";
-import type { Chain, Stuff } from "../follower/chain";
-import type { Creature } from "../follower/creature";
-import type { Emotes } from "../follower/emote";
-import type { Spring } from "../follower/solid";
-import type { Point } from "../follower/walk";
-import type { Stacking } from "./dragon-pose";
-import type { Swim, Course } from "./dragon-swim";
-import { flickChain, stepChain } from "../follower/chain";
-import { createEmotes, PETTED_S, reached, say, sayWithHeart, stepEmotes } from "../follower/emote";
+import type { Random } from "#/lib/random.ts";
+import { createRandom } from "#/lib/random.ts";
+import type { Chain, Stuff } from "../follower/chain.ts";
+import type { Creature } from "../follower/creature.ts";
+import type { Emotes } from "../follower/emote.ts";
+import type { Spring } from "../follower/solid.ts";
+import type { Point } from "../follower/walk.ts";
+import type { Stacking } from "./dragon-pose.ts";
+import type { Swim, Course } from "./dragon-swim.ts";
+import { flickChain, stepChain } from "../follower/chain.ts";
+import {
+  createEmotes,
+  PETTED_S,
+  reached,
+  say,
+  sayWithHeart,
+  stepEmotes,
+} from "../follower/emote.ts";
 import {
   headingOf,
   PITCH,
@@ -17,8 +24,8 @@ import {
   stepAngle,
   stepSpring,
   toScreen,
-} from "../follower/solid";
-import { REACH } from "./dragon-body";
+} from "../follower/solid.ts";
+import { REACH } from "./dragon-body.ts";
 import {
   dragonPose,
   hangsOf,
@@ -28,9 +35,9 @@ import {
   stackingOf,
   tailHangOf,
   TUFTS,
-} from "./dragon-pose";
-import { createSwim, MOST_TURN, STEP, stepSwim, topOf, wrap } from "./dragon-swim";
-import { trailAt } from "./dragon-trail";
+} from "./dragon-pose.ts";
+import { createSwim, MOST_TURN, STEP, stepSwim, topOf, wrap } from "./dragon-swim.ts";
+import { trailAt } from "./dragon-trail.ts";
 
 /** A moment's business, circling or held: a snap at the pearl, a shake of its mane, a puff of smoke, a look round, a tight curl over its own body. */
 type Act = "none" | "snap" | "shake" | "puff" | "gaze" | "curl";

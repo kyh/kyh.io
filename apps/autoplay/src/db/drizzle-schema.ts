@@ -8,7 +8,7 @@ import {
   uniqueIndex,
 } from "drizzle-orm/sqlite-core";
 
-import { SOURCE_KINDS } from "@/lib/source-kinds";
+import { SOURCE_KINDS } from "#/lib/source-kinds.ts";
 
 export const user = sqliteTable("user", {
   createdAt: integer("created_at", { mode: "timestamp" }).notNull(),

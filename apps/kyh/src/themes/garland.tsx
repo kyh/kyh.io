@@ -3,10 +3,10 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-import type { Bulb } from "./lights";
-import { themeOf } from "./index";
-import { bulbsOf, HOOK, PHASES, SAG, SPAN, SPANS, wirePath } from "./lights";
-import { useTheme } from "./store";
+import type { Bulb } from "./lights.ts";
+import { themeOf } from "./index.ts";
+import { bulbsOf, HOOK, PHASES, SAG, SPAN, SPANS, wirePath } from "./lights.ts";
+import { useTheme } from "./store.ts";
 
 const WIRE = wirePath();
 const BULBS = bulbsOf();

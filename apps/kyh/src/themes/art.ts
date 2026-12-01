@@ -1,4 +1,4 @@
-import type { Token } from "@/app/showcase/_components/city/palette";
+import type { Token } from "#/app/showcase/_components/city/palette.ts";
 
 export interface Layer {
   d: string;

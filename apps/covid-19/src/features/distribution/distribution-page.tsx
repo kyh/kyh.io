@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
-import { Icon } from "components/icon";
-import { Loader } from "components/loader";
-import { Map } from "components/map";
-import type { GetValue } from "components/map";
-import { PageContainer } from "components/page-container";
-import { StatCard } from "components/stat-card";
+import { Icon } from "#/components/icon.tsx";
+import { Loader } from "#/components/loader.tsx";
+import { Map } from "#/components/map.tsx";
+import type { GetValue } from "#/components/map.tsx";
+import { PageContainer } from "#/components/page-container.tsx";
+import { StatCard } from "#/components/stat-card.tsx";
 import { sum } from "d3";
-import { useGetStatesDailyData } from "hooks/use-get-states-daily-data";
-import { formatDate, formatNumber } from "utils/formatter";
+import { useGetStatesDailyData } from "#/hooks/use-get-states-daily-data.ts";
+import { formatDate, formatNumber } from "#/utils/formatter.ts";
 
 const US_POPULATION = 400_376_491;
 

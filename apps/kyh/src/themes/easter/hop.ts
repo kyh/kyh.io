@@ -1,4 +1,4 @@
-import { smooth } from "../follower/solid";
+import { smooth } from "../follower/solid.ts";
 
 /** A spot on the ground. */
 export interface Spot {

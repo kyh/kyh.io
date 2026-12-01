@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import { cachedPick, fetchJson, plainText } from "./types";
-import type { AccessOf, Item, SourceContext } from "./types";
+import { cachedPick, fetchJson, plainText } from "./types.ts";
+import type { AccessOf, Item, SourceContext } from "./types.ts";
 
 const YT_BASE = "https://www.googleapis.com/youtube/v3";
 const MAX_CHANNELS = 20;

@@ -4,8 +4,8 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { CSSProperties } from "react";
 
-import { env } from "@/lib/env";
-import { siteConfig } from "@/lib/site-config";
+import { env } from "#/lib/env.ts";
+import { siteConfig } from "#/lib/site-config.ts";
 
 export const alt = `Autoplay — ${siteConfig.description}`;
 export const size = { height: 630, width: 1200 };

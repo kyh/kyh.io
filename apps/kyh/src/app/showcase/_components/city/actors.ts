@@ -12,8 +12,8 @@ import {
   Vector3,
 } from "three";
 
-import type { Scheme, Token } from "./palette";
-import { shade } from "./palette";
+import type { Scheme, Token } from "./palette.ts";
+import { shade } from "./palette.ts";
 
 const CAR_TOKENS: Token[] = [
   "white",

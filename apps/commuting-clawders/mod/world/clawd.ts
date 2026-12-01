@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { JUMP_SECONDS } from "../hooks/game";
-import { toon } from "./toon";
+import { JUMP_SECONDS } from "../hooks/game.ts";
+import { toon } from "./toon.ts";
 
 const CLAY = 0xd9_77_57;
 const BODY = { depth: 0.72, height: 0.78, width: 1.25 };

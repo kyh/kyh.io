@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-import type { CacheStore, SpendStore } from "@/lib/reads";
-import { sourceKindSchema } from "@/lib/source-kinds";
-import type { SourceKind } from "@/lib/source-kinds";
+import type { CacheStore, SpendStore } from "#/lib/reads.ts";
+import { sourceKindSchema } from "#/lib/source-kinds.ts";
+import type { SourceKind } from "#/lib/source-kinds.ts";
 
 /** One thing a source can turn into a program. A schema, since items come back out of the shared cache as data. */
 export const itemSchema = z.object({

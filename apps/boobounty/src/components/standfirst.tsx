@@ -6,8 +6,8 @@ import type { ReactNode } from "react";
 import { useState } from "react";
 import { preload } from "react-dom";
 
-import { halftone } from "@/lib/print";
-import { siteConfig } from "@/lib/site";
+import { halftone } from "#/lib/print.ts";
+import { siteConfig } from "#/lib/site.ts";
 
 const AGENTS = "Taiwanese 7s";
 const SUBREDDIT = "r/agi";

@@ -2,10 +2,10 @@ import { Fragment } from "react";
 
 import NextLink from "next/link";
 
-import { ScrambleText } from "@/components/animate-text";
-import { ProseText } from "@/components/prose-text";
-import { Section, SectionHeading, Separator, SubHeading } from "@/components/section";
-import type { ContentLink, PageContent } from "@/lib/page-content";
+import { ScrambleText } from "#/components/animate-text.tsx";
+import { ProseText } from "#/components/prose-text.tsx";
+import { Section, SectionHeading, Separator, SubHeading } from "#/components/section.tsx";
+import type { ContentLink, PageContent } from "#/lib/page-content.ts";
 
 const LinkRow = ({ link }: { link: ContentLink }) => {
   const isInternal = link.href.startsWith("/");

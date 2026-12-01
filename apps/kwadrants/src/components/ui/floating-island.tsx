@@ -16,10 +16,10 @@ import {
 } from "lucide-react";
 import { animate, motion, useMotionValue } from "motion/react";
 
-import type { GridType, LayoutType, QuadrantColors } from "@/lib/types";
-import { DEFAULT_TAG_COLOR, STORAGE_KEY, TAG_COLORS } from "@/lib/constants";
-import { useKwadrant } from "@/lib/kwadrant-context";
-import { getAllLayouts } from "@/lib/layouts";
+import type { GridType, LayoutType, QuadrantColors } from "#/lib/types.ts";
+import { DEFAULT_TAG_COLOR, STORAGE_KEY, TAG_COLORS } from "#/lib/constants.ts";
+import { useKwadrant } from "#/lib/kwadrant-context.tsx";
+import { getAllLayouts } from "#/lib/layouts/index.ts";
 import { cn } from "cn";
 
 type IslandMode =

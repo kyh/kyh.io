@@ -1,7 +1,7 @@
-import type { Art } from "../art";
-import type { Theme } from "../theme";
-import { circle, EGG } from "../art";
-import { around, easterSunday } from "../calendar";
+import type { Art } from "../art.ts";
+import type { Theme } from "../theme.ts";
+import { circle, EGG } from "../art.ts";
+import { around, easterSunday } from "../calendar.ts";
 
 const PAINTED_EGG = {
   layers: [

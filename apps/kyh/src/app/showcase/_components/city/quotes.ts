@@ -1,4 +1,4 @@
-import type { ProjectKind } from "./draw-landmarks";
+import type { ProjectKind } from "./draw-landmarks.ts";
 
 const BY_SLUG = new Map<string, readonly string[]>([
   ["ai-canvas", ["Sketched it, AI finished it.", "My whiteboard has ideas now."]],

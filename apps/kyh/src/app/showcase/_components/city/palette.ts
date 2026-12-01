@@ -1,5 +1,5 @@
-import type { ListedTheme } from "@/themes";
-import type { Town } from "./town-theme";
+import type { ListedTheme } from "#/themes/index.ts";
+import type { Town } from "./town-theme.ts";
 
 export const PALETTE = {
   accentBlue: { day: "#4f78c4", night: "#7aa5ff" },

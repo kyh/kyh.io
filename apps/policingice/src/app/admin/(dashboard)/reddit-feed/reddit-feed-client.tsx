@@ -4,9 +4,9 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { RefreshCw } from "lucide-react";
 
-import { toast } from "@/components/toast";
-import { createFromFeed } from "@/lib/admin-action";
-import { formatDate } from "@/lib/format";
+import { toast } from "#/components/toast.tsx";
+import { createFromFeed } from "#/lib/admin-action.ts";
+import { formatDate } from "#/lib/format.ts";
 import { cn } from "cn";
 
 interface FeedPost {

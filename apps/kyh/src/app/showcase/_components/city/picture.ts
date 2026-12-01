@@ -1,6 +1,6 @@
-import type { Time, Token } from "./palette";
-import type { Placed, Sketch, Vec3, Weight } from "./sketch";
-import { PALETTE, SHADE } from "./palette";
+import type { Time, Token } from "./palette.ts";
+import type { Placed, Sketch, Vec3, Weight } from "./sketch.ts";
+import { PALETTE, SHADE } from "./palette.ts";
 import {
   ballTriangles,
   createSketch,
@@ -10,7 +10,7 @@ import {
   roundTriangles,
   solid,
   VIEW,
-} from "./sketch";
+} from "./sketch.ts";
 
 const WEIGHTS: Record<Weight, number> = { bold: 1.6, fine: 1, hair: 0.6 };
 const SCALE = 100;

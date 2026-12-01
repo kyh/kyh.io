@@ -1,4 +1,4 @@
-import { createView } from "./view";
+import { createView } from "./view.ts";
 
 export interface Run {
   isActive: boolean;

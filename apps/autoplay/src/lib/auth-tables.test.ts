@@ -3,8 +3,8 @@ import { describe, it } from "node:test";
 import { getAuthTables } from "better-auth/db";
 import { getColumns, is, Table } from "drizzle-orm";
 
-import * as drizzleSchema from "@/db/drizzle-schema";
-import { auth } from "./auth";
+import * as drizzleSchema from "#/db/drizzle-schema.ts";
+import { auth } from "./auth.ts";
 
 assert.ok(auth !== undefined, "auth is undefined — the test script must supply X + DB env");
 

@@ -1,10 +1,10 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
-import type { Kind, Thing } from "../hooks/game";
-import { RAMP_LENGTH, TRAIN_LENGTH } from "../hooks/game";
-import { chevrons } from "./textures";
-import { toon } from "./toon";
+import type { Kind, Thing } from "../hooks/game.ts";
+import { RAMP_LENGTH, TRAIN_LENGTH } from "../hooks/game.ts";
+import { chevrons } from "./textures.ts";
+import { toon } from "./toon.ts";
 
 export const UNIT = 3.4;
 export const LANE_WIDTH = 2.7;

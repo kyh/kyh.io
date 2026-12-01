@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-import type { SessionPayload } from "@/lib/api-contract";
-import { PUBLIC_CHANNEL, requestJson, sessionPayloadSchema } from "@/lib/api-contract";
-import { Tv } from "@/components/tv";
+import type { SessionPayload } from "#/lib/api-contract.ts";
+import { PUBLIC_CHANNEL, requestJson, sessionPayloadSchema } from "#/lib/api-contract.ts";
+import { Tv } from "#/components/tv.tsx";
 
 const OFFLINE_SESSION: SessionPayload = {
   channels: [PUBLIC_CHANNEL],

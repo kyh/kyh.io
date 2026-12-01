@@ -1,17 +1,17 @@
 import { and, asc, eq, isNull, max } from "drizzle-orm";
 import { z } from "zod";
 
-import { db } from "@/db/drizzle-client";
-import { account, source } from "@/db/drizzle-schema";
-import { env } from "@/lib/env";
-import { googleAccessToken } from "@/lib/grants";
-import { GOOGLE_SOURCES, OWNER_SOURCE_ID } from "@/lib/source-kinds";
-import type { SourceKind } from "@/lib/source-kinds";
-import { fetchFeed } from "@/lib/sources/rss";
-import type { SourceAccess } from "@/lib/sources/types";
-import { freshXAccount } from "@/lib/x-account";
-import type { ChannelSummary } from "@/lib/api-contract";
-import type { BudgetViewer } from "@/lib/live";
+import { db } from "#/db/drizzle-client.ts";
+import { account, source } from "#/db/drizzle-schema.ts";
+import { env } from "#/lib/env.ts";
+import { googleAccessToken } from "#/lib/grants.ts";
+import { GOOGLE_SOURCES, OWNER_SOURCE_ID } from "#/lib/source-kinds.ts";
+import type { SourceKind } from "#/lib/source-kinds.ts";
+import { fetchFeed } from "#/lib/sources/rss.ts";
+import type { SourceAccess } from "#/lib/sources/types.ts";
+import { freshXAccount } from "#/lib/x-account.ts";
+import type { ChannelSummary } from "#/lib/api-contract.ts";
+import type { BudgetViewer } from "#/lib/live.ts";
 
 /** The signed-in user, as much of it as the lineup needs. Null for a visitor. */
 export type Viewer = { user: { id: string; username?: string | null } } | null;

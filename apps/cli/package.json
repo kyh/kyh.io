@@ -14,8 +14,8 @@
     "access": "public"
   },
   "scripts": {
-    "build": "esbuild src/index.tsx --bundle --platform=node --format=esm --target=node22 --packages=external --outfile=dist/index.js --banner:js='#!/usr/bin/env node'",
-    "dev": "tsx watch src/index.tsx",
+    "build": "node scripts/build.ts",
+    "dev": "node scripts/dev.ts",
     "clean": "rm -rf dist node_modules",
     "typecheck": "tsc --noEmit"
   },

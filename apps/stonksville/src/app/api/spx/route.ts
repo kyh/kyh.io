@@ -1,6 +1,6 @@
 import { connection } from "next/server";
 
-import { fetchSpxCsv, hasBlobStore, readStoredCsv, storeCsv } from "@/lib/spx-source";
+import { fetchSpxCsv, hasBlobStore, readStoredCsv, storeCsv } from "#/lib/spx-source.ts";
 
 const CACHE_HEADERS = {
   "cache-control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",

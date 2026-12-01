@@ -1,6 +1,6 @@
-import type { FacePaths, Mood } from "./face";
-import { point } from "../art";
-import { createMood, facePaths, stepMood } from "./face";
+import type { FacePaths, Mood } from "./face.ts";
+import { point } from "../art.ts";
+import { createMood, facePaths, stepMood } from "./face.ts";
 
 interface Point {
   x: number;

@@ -9,10 +9,10 @@ import {
   createLineFn,
   createScales,
   createTooltipEvents,
-} from "utils/chart-utils";
-import type { ChartSvg, Margin } from "utils/chart-utils";
-import type { CountKey, Day } from "utils/daily";
-import { formatNumber } from "utils/formatter";
+} from "#/utils/chart-utils.ts";
+import type { ChartSvg, Margin } from "#/utils/chart-utils.ts";
+import type { CountKey, Day } from "#/utils/daily.ts";
+import { formatNumber } from "#/utils/formatter.ts";
 
 import "./line-chart.css";
 

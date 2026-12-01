@@ -1,8 +1,8 @@
-import { lanterns } from "@/app/showcase/_components/city/blimp";
-import { lanternGate } from "@/app/showcase/_components/city/decor-giants";
-import { GROUND, lantern, lanternPost } from "@/app/showcase/_components/city/decor-props";
-import { placed as placedIn } from "@/app/showcase/_components/city/sketch";
-import type { Town } from "@/app/showcase/_components/city/town-theme";
+import { lanterns } from "#/app/showcase/_components/city/blimp.ts";
+import { lanternGate } from "#/app/showcase/_components/city/decor-giants.ts";
+import { GROUND, lantern, lanternPost } from "#/app/showcase/_components/city/decor-props.ts";
+import { placed as placedIn } from "#/app/showcase/_components/city/sketch.ts";
+import type { Town } from "#/app/showcase/_components/city/town-theme.ts";
 
 export const town: Town = {
   blimp: {

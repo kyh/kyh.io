@@ -1,6 +1,7 @@
 {
   "extends": "@kyh/tsconfig/dom.json",
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
     "types": [],
     "tsBuildInfoFile": "${configDir}/.cache/world.tsbuildinfo.json"
   },

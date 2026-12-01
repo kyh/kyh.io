@@ -1,7 +1,7 @@
-import type { ProjectAppItem } from "@/components/project-app-group";
-import { projects } from "@/lib/data";
-import type { SortableTile } from "./side-quests-grid";
-import { SideQuestsGrid } from "./side-quests-grid";
+import type { ProjectAppItem } from "#/components/project-app-group.tsx";
+import { projects } from "#/lib/data.ts";
+import type { SortableTile } from "./side-quests-grid.tsx";
+import { SideQuestsGrid } from "./side-quests-grid.tsx";
 
 const projectsAndVentures = projects.filter((p) => p.type === "project" || p.type === "venture");
 

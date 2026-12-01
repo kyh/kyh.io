@@ -1,4 +1,4 @@
-import Index from "./components/Index";
+import Index from "./components/Index.tsx";
 
 const App = () => <Index />;
 

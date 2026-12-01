@@ -1,15 +1,20 @@
-import type { Bounds, DrawLandmark } from "./landmark";
-import type { CityPlan, Lot, LotSize } from "./plan";
-import type { Sketch } from "./sketch";
-import { CURB_TOP } from "./draw-blocks";
-import { drawFounding, drawUiCapsule, drawVibedgames, drawYoursSincerely } from "./landmarks-large";
+import type { Bounds, DrawLandmark } from "./landmark.ts";
+import type { CityPlan, Lot, LotSize } from "./plan.ts";
+import type { Sketch } from "./sketch.ts";
+import { CURB_TOP } from "./draw-blocks.ts";
+import {
+  drawFounding,
+  drawUiCapsule,
+  drawVibedgames,
+  drawYoursSincerely,
+} from "./landmarks-large.ts";
 import {
   drawClawders,
   drawDataembed,
   drawEdgestories,
   drawInit,
   drawInteligir,
-} from "./landmarks-outskirts";
+} from "./landmarks-outskirts.ts";
 import {
   drawAutoplay,
   drawBank,
@@ -22,10 +27,10 @@ import {
   drawStonksville,
   drawTemplateHouse,
   drawWatchHouse,
-} from "./landmarks-small";
-import { hashString } from "@/lib/random";
-import { createSketch } from "./sketch";
-import { finish } from "./steps";
+} from "./landmarks-small.ts";
+import { hashString } from "#/lib/random.ts";
+import { createSketch } from "./sketch.ts";
+import { finish } from "./steps.ts";
 
 export type ProjectKind = "venture" | "project" | "mini-app" | "template";
 

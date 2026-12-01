@@ -1,4 +1,4 @@
-import { AutoplayApp } from "@/components/autoplay-app";
+import { AutoplayApp } from "#/components/autoplay-app.tsx";
 
 const Page = () => <AutoplayApp />;
 

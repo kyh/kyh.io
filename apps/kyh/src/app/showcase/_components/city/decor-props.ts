@@ -1,11 +1,11 @@
-import type { Random } from "@/lib/random";
-import type { HouseSpec } from "./draw-blocks";
-import type { Paint, Token } from "./palette";
-import type { Spot } from "./open-spots";
-import type { Placed, Sketch, Vec3 } from "./sketch";
-import { CURB_TOP, eavesOf } from "./draw-blocks";
-import { BLACK, GOLD, GREEN, paint, RED, WHITE } from "./palette";
-import { ball, box, line, placed, round } from "./sketch";
+import type { Random } from "#/lib/random.ts";
+import type { HouseSpec } from "./draw-blocks.ts";
+import type { Paint, Token } from "./palette.ts";
+import type { Spot } from "./open-spots.ts";
+import type { Placed, Sketch, Vec3 } from "./sketch.ts";
+import { CURB_TOP, eavesOf } from "./draw-blocks.ts";
+import { BLACK, GOLD, GREEN, paint, RED, WHITE } from "./palette.ts";
+import { ball, box, line, placed, round } from "./sketch.ts";
 
 /** Where a decoration stands: on the block, a hair above the lawns and paving. */
 export const GROUND = CURB_TOP + 0.012;

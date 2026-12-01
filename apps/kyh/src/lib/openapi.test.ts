@@ -3,15 +3,15 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 
-import { absoluteUrl, agentRoutes, siteConfig } from "./config";
+import { absoluteUrl, agentRoutes, siteConfig } from "./config.ts";
 import {
   API_CATALOG_PATH,
   OPENAPI_PATH,
   buildApiCatalog,
   buildOpenApiDocument,
   discoveryLinks,
-} from "./openapi";
-import type { OpenApiDocument } from "./openapi";
+} from "./openapi.ts";
+import type { OpenApiDocument } from "./openapi.ts";
 
 const appDir = path.join(import.meta.dirname, "..", "app");
 

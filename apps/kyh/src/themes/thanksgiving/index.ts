@@ -1,8 +1,8 @@
-import type { Token } from "@/app/showcase/_components/city/palette";
-import type { Theme } from "../theme";
-import { around, nthWeekday } from "../calendar";
-import { namedConfetti } from "../theme";
-import type { Art } from "../art";
+import type { Token } from "#/app/showcase/_components/city/palette.ts";
+import type { Theme } from "../theme.ts";
+import { around, nthWeekday } from "../calendar.ts";
+import { namedConfetti } from "../theme.ts";
+import type { Art } from "../art.ts";
 
 const MAPLE_OUTLINE =
   "M12 2l1.6 4.2 2.8-1.4-.6 4.2 4-1.4-1.2 3.2 3.4 1.6-4.4 2 .8 2.2-5.2-1-.4 2.8h-1.6l-.4-2.8-5.2 1 .8-2.2-4.4-2 3.4-1.6-1.2-3.2 4 1.4-.6-4.2 2.8 1.4Z";

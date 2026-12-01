@@ -1,7 +1,7 @@
-import type { Pose } from "./traffic";
-import type { Spot } from "./net";
-import type { Vec3 } from "./sketch";
-import { clamp } from "./ease";
+import type { Pose } from "./traffic.ts";
+import type { Spot } from "./net.ts";
+import type { Vec3 } from "./sketch.ts";
+import { clamp } from "./ease.ts";
 
 /** How far above what's under it something held, or dropped by someone who left, falls from. */
 export const LIFT = 0.9;

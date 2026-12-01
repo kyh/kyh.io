@@ -9,16 +9,16 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { MoreHorizontal, Search, X } from "lucide-react";
 
-import { IncidentCardContent } from "@/components/incident-card-content";
-import { useConfirmDelete } from "@/components/confirm-delete";
-import { IncidentModal } from "@/components/incident-modal";
+import { IncidentCardContent } from "#/components/incident-card-content.tsx";
+import { useConfirmDelete } from "#/components/confirm-delete.tsx";
+import { IncidentModal } from "#/components/incident-modal.tsx";
 import {
   KeyboardShortcutsProvider,
   useKeyboardShortcuts,
-} from "@/components/keyboard-shortcuts-provider";
-import { toast } from "@/components/toast";
-import { authClient } from "@/lib/auth-client";
-import { formString } from "@/lib/form-utils";
+} from "#/components/keyboard-shortcuts-provider.tsx";
+import { toast } from "#/components/toast.tsx";
+import { authClient } from "#/lib/auth-client.ts";
+import { formString } from "#/lib/form-utils.ts";
 import {
   addVideoToIncident,
   createIncident,
@@ -31,7 +31,7 @@ import {
   submitVote,
   togglePinIncident,
   updateIncidentDetails,
-} from "@/lib/incident-action";
+} from "#/lib/incident-action.ts";
 
 type Incident = Awaited<ReturnType<typeof getIncidents>>["incidents"][0];
 

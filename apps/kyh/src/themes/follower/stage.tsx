@@ -4,10 +4,10 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useEffect, useRef } from "react";
 
-import { lastPointer, pointerLifted, subscribeToPointer } from "@/lib/pointer";
-import type { Creature, Part } from "./creature";
-import type { Crown } from "./wear";
-import { INK, townColor } from "../piece";
+import { lastPointer, pointerLifted, subscribeToPointer } from "#/lib/pointer.ts";
+import type { Creature, Part } from "./creature.ts";
+import type { Crown } from "./wear.ts";
+import { INK, townColor } from "../piece.tsx";
 import {
   canGrabHat,
   carriedHat,
@@ -18,7 +18,7 @@ import {
   setCrown,
   subscribeToHat,
   takeHatOff,
-} from "./wear";
+} from "./wear.ts";
 
 const FADE_MS = 300;
 const POP_MS = 220;

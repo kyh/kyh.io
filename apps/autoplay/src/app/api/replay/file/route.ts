@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-import type { ReplayFilePayload } from "@/lib/api-contract";
-import { replayFileRequestSchema } from "@/lib/api-contract";
-import { getSession } from "@/lib/auth";
-import { isOwnerHandle, resolveSource } from "@/lib/lineup";
-import { sessionFile } from "@/lib/recordings";
-import { errorResponse, readBody } from "@/lib/route";
+import type { ReplayFilePayload } from "#/lib/api-contract.ts";
+import { replayFileRequestSchema } from "#/lib/api-contract.ts";
+import { getSession } from "#/lib/auth.ts";
+import { isOwnerHandle, resolveSource } from "#/lib/lineup.ts";
+import { sessionFile } from "#/lib/recordings.ts";
+import { errorResponse, readBody } from "#/lib/route.ts";
 
 /** A long session is a few hundred megabytes fetched and put back. */
 export const maxDuration = 300;

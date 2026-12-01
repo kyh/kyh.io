@@ -2,15 +2,15 @@
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
-import type { RecordedSession, RecordingChunk } from "@/lib/api-contract";
+import type { RecordedSession, RecordingChunk } from "#/lib/api-contract.ts";
 import {
   jsonRequest,
   replayFilePayloadSchema,
   replayPayloadSchema,
   requestJson,
-} from "@/lib/api-contract";
-import type { ReplayState } from "@/lib/screen-state";
-import { TvVideo, playQuietly, useVideoPlayback } from "@/components/tv-video";
+} from "#/lib/api-contract.ts";
+import type { ReplayState } from "#/lib/screen-state.ts";
+import { TvVideo, playQuietly, useVideoPlayback } from "#/components/tv-video.tsx";
 
 const MIME_TYPE = 'video/webm;codecs="vp8,opus"';
 const VIDEO_ONLY_MIME_TYPE = 'video/webm;codecs="vp8"';

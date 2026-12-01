@@ -1,5 +1,5 @@
-import { social } from "@/lib/social";
-import { getPublicFaviconUrl } from "@/lib/public-assets";
+import { social } from "#/lib/social.ts";
+import { getPublicFaviconUrl } from "#/lib/public-assets.ts";
 
 export interface ProjectType {
   slug: string;

@@ -1,19 +1,19 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import type { CityProject } from "./draw-landmarks";
-import { projects } from "@/lib/data";
-import type { ThemeId } from "@/themes";
-import { THEMES } from "@/themes";
-import { TOWNS } from "@/themes/towns";
-import { drawBlimp } from "./blimp";
-import { houseCells, parkOf, plazaOf } from "./draw-blocks";
-import { planEntries } from "./draw-landmarks";
-import { planCity } from "./plan";
-import { openSpots } from "./open-spots";
-import { decorSteps } from "./town-theme";
-import { createSketch, FLANK_ON, viewAt } from "./sketch";
-import { finish } from "./steps";
+import type { CityProject } from "./draw-landmarks.ts";
+import { projects } from "#/lib/data.ts";
+import type { ThemeId } from "#/themes/index.ts";
+import { THEMES } from "#/themes/index.ts";
+import { TOWNS } from "#/themes/towns.ts";
+import { drawBlimp } from "./blimp.ts";
+import { houseCells, parkOf, plazaOf } from "./draw-blocks.ts";
+import { planEntries } from "./draw-landmarks.ts";
+import { planCity } from "./plan.ts";
+import { openSpots } from "./open-spots.ts";
+import { decorSteps } from "./town-theme.ts";
+import { createSketch, FLANK_ON, viewAt } from "./sketch.ts";
+import { finish } from "./steps.ts";
 
 const cityProjects: CityProject[] = projects.map((project) => ({
   description: project.description,

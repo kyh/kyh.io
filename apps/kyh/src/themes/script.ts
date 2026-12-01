@@ -1,5 +1,5 @@
-import { BAR_SELECTOR, barColor, CHROMA_PROPERTY, HUE_PROPERTY, MODE_KEY } from "./paint";
-import { DEFAULT_THEME, THEMES, windowIn } from "./index";
+import { BAR_SELECTOR, barColor, CHROMA_PROPERTY, HUE_PROPERTY, MODE_KEY } from "./paint.ts";
+import { DEFAULT_THEME, THEMES, windowIn } from "./index.ts";
 
 const FIRST_YEAR = 2026;
 const LAST_YEAR = 2036;

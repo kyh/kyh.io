@@ -1,9 +1,9 @@
 import type Konva from "konva";
 import { useEffect, useRef, useState } from "react";
 
-import { KwadrantProvider, useKwadrant } from "@/lib/kwadrant-context";
-import { KwadrantCanvas } from "./canvas/kwadrant-canvas";
-import { FloatingIsland } from "./ui/floating-island";
+import { KwadrantProvider, useKwadrant } from "#/lib/kwadrant-context.tsx";
+import { KwadrantCanvas } from "./canvas/kwadrant-canvas.tsx";
+import { FloatingIsland } from "./ui/floating-island.tsx";
 import { cn } from "cn";
 
 const KwadrantApp = () => {

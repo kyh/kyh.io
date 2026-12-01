@@ -1,11 +1,11 @@
-import type { Point } from "../follower/chain";
-import type { Part, Pose } from "../follower/creature";
-import type { Ellipse, Mat3, Vec3 } from "../follower/solid";
-import type { Turkey } from "./turkey";
-import { round } from "../art";
-import { chainAbout, chainPath } from "../follower/chain";
-import { footIn, groundSpeedOf, legTo } from "../follower/feet";
-import { landedOf, tiltOf } from "../follower/hatted";
+import type { Point } from "../follower/chain.ts";
+import type { Part, Pose } from "../follower/creature.ts";
+import type { Ellipse, Mat3, Vec3 } from "../follower/solid.ts";
+import type { Turkey } from "./turkey.ts";
+import { round } from "../art.ts";
+import { chainAbout, chainPath } from "../follower/chain.ts";
+import { footIn, groundSpeedOf, legTo } from "../follower/feet.ts";
+import { landedOf, tiltOf } from "../follower/hatted.ts";
 import {
   add,
   apply,
@@ -35,7 +35,7 @@ import {
   toScreen,
   TOWARD_CAMERA,
   yawOf,
-} from "../follower/solid";
+} from "../follower/solid.ts";
 
 /**
  * How big it's drawn, to its own pixels: about the ghost's height. Its walk is

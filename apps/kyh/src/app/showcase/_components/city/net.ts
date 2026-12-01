@@ -1,12 +1,12 @@
 import type { JsonRecord, JsonValue } from "@vibedgames/multiplayer";
 import { FixedRate, Interpolator, lerp, MultiplayerClient } from "@vibedgames/multiplayer";
 
-import type { Chat } from "@/lib/chat";
-import { draftState, readChat, sayState } from "@/lib/chat";
-import { lookOf, ownColorName } from "@/lib/color";
-import { PARTY, PARTY_HOST } from "@/lib/party";
-import { parseActorKey } from "./world";
-import { asFinite, asRecord, isText } from "@/lib/wire";
+import type { Chat } from "#/lib/chat.ts";
+import { draftState, readChat, sayState } from "#/lib/chat.ts";
+import { lookOf, ownColorName } from "#/lib/color.ts";
+import { PARTY, PARTY_HOST } from "#/lib/party.ts";
+import { parseActorKey } from "./world.ts";
+import { asFinite, asRecord, isText } from "#/lib/wire.ts";
 
 const SNAPSHOT_EVERY = 8000;
 const HOLD_TTL = 12_000;

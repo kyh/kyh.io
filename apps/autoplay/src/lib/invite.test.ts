@@ -8,7 +8,7 @@ import {
   inviteFromCookie,
   isWellFormedInviteCode,
   normalizeInviteCode,
-} from "./invite";
+} from "./invite.ts";
 
 describe("invite codes", () => {
   it("are six letters or digits, whatever case they were typed in", () => {

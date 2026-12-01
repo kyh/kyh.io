@@ -1,4 +1,4 @@
-import { point } from "./art";
+import { point } from "./art.ts";
 
 /** The web's box: the corner at the origin, out to here along each edge. */
 export const WEB_SIZE = 168;

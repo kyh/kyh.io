@@ -1,5 +1,5 @@
-import { ScrambleText } from "@/components/animate-text";
-import { HashIcon } from "@/components/icons";
+import { ScrambleText } from "#/components/animate-text.tsx";
+import { HashIcon } from "#/components/icons.tsx";
 
 export const SectionHeading = ({ children, id }: { children: string; id?: string }) => (
   <div className="group -ml-5 flex items-center gap-2">

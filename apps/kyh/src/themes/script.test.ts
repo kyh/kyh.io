@@ -4,12 +4,12 @@ import path from "node:path";
 import test from "node:test";
 import vm from "node:vm";
 
-import { dateOf, dayOf } from "./calendar";
-import type { Page } from "./paint";
-import { barColor, paintTheme } from "./paint";
-import { themeOf, themeOn } from "./index";
-import { themeScript } from "./script";
-import type { Mode } from "./theme";
+import { dateOf, dayOf } from "./calendar.ts";
+import type { Page } from "./paint.ts";
+import { barColor, paintTheme } from "./paint.ts";
+import { themeOf, themeOn } from "./index.ts";
+import { themeScript } from "./script.ts";
+import type { Mode } from "./theme.ts";
 
 const fakePage = () => {
   const properties = new Map<string, string>();

@@ -1,11 +1,19 @@
-import type { Random } from "@/lib/random";
-import type { Token } from "./palette";
-import type { Point2, Sketch, Vec3 } from "./sketch";
-import { GROUND, lantern, PUMPKIN, present, STEM } from "./decor-props";
-import { BASIN } from "./draw-blocks";
-import { cutout, heart } from "./draw-kit";
-import { BLACK, GOLD, GREEN, paint, RED, WHITE } from "./palette";
-import { ballTriangles, boxTriangles, extrude, FLANK_ON, headedTo, placed, rotate } from "./sketch";
+import type { Random } from "#/lib/random.ts";
+import type { Token } from "./palette.ts";
+import type { Point2, Sketch, Vec3 } from "./sketch.ts";
+import { GROUND, lantern, PUMPKIN, present, STEM } from "./decor-props.ts";
+import { BASIN } from "./draw-blocks.ts";
+import { cutout, heart } from "./draw-kit.ts";
+import { BLACK, GOLD, GREEN, paint, RED, WHITE } from "./palette.ts";
+import {
+  ballTriangles,
+  boxTriangles,
+  extrude,
+  FLANK_ON,
+  headedTo,
+  placed,
+  rotate,
+} from "./sketch.ts";
 
 const BLUE = paint("accentBlue");
 

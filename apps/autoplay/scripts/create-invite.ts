@@ -1,9 +1,9 @@
 import { parseArgs } from "node:util";
 import { asc, eq } from "drizzle-orm";
 
-import { db } from "@/db/drizzle-client";
-import { inviteCode, user } from "@/db/drizzle-schema";
-import { generateInviteCode, isWellFormedInviteCode, normalizeInviteCode } from "@/lib/invite";
+import { db } from "#/db/drizzle-client.ts";
+import { inviteCode, user } from "#/db/drizzle-schema.ts";
+import { generateInviteCode, isWellFormedInviteCode, normalizeInviteCode } from "#/lib/invite.ts";
 
 const MAX_BATCH = 100;
 

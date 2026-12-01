@@ -1,13 +1,13 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
-import type { Game } from "../hooks/game";
-import { RUNNER_D } from "../hooks/game";
-import { createClawd } from "./clawd";
-import { LANE_WIDTH, ROOF_Y, UNIT, createProps } from "./props";
-import { ballast, facade, wall } from "./textures";
-import { toon } from "./toon";
-import { createVfx } from "./vfx";
+import type { Game } from "../hooks/game.ts";
+import { RUNNER_D } from "../hooks/game.ts";
+import { createClawd } from "./clawd.ts";
+import { LANE_WIDTH, ROOF_Y, UNIT, createProps } from "./props.ts";
+import { ballast, facade, wall } from "./textures.ts";
+import { toon } from "./toon.ts";
+import { createVfx } from "./vfx.ts";
 
 const PERIOD = 176;
 const BEHIND = 20;

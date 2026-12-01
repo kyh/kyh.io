@@ -1,14 +1,21 @@
-import type { Random } from "@/lib/random";
-import { createRandom } from "@/lib/random";
-import type { Chain, Stuff } from "../follower/chain";
-import type { Creature } from "../follower/creature";
-import type { Emotes } from "../follower/emote";
-import type { Spring } from "../follower/solid";
-import type { Gait, Point, Walker } from "../follower/walk";
-import type { Hopper, Spot } from "./hop";
-import type { Jiggle } from "./jiggle";
-import { createChain, flickChain, stepChain } from "../follower/chain";
-import { createEmotes, PETTED_S, reached, say, sayWithHeart, stepEmotes } from "../follower/emote";
+import type { Random } from "#/lib/random.ts";
+import { createRandom } from "#/lib/random.ts";
+import type { Chain, Stuff } from "../follower/chain.ts";
+import type { Creature } from "../follower/creature.ts";
+import type { Emotes } from "../follower/emote.ts";
+import type { Spring } from "../follower/solid.ts";
+import type { Gait, Point, Walker } from "../follower/walk.ts";
+import type { Hopper, Spot } from "./hop.ts";
+import type { Jiggle } from "./jiggle.ts";
+import { createChain, flickChain, stepChain } from "../follower/chain.ts";
+import {
+  createEmotes,
+  PETTED_S,
+  reached,
+  say,
+  sayWithHeart,
+  stepEmotes,
+} from "../follower/emote.ts";
 import {
   faceGoal,
   headingOf,
@@ -17,8 +24,8 @@ import {
   springAt,
   stepAngle,
   stepSpring,
-} from "../follower/solid";
-import { createWalker, isOnWalker, spotOf, turnBack } from "../follower/walk";
+} from "../follower/solid.ts";
+import { createWalker, isOnWalker, spotOf, turnBack } from "../follower/walk.ts";
 import {
   ACT_S,
   BINKY_BEATS,
@@ -29,7 +36,7 @@ import {
   SIZE,
   THUMP_BEATS,
   thumpAt,
-} from "./bunny-pose";
+} from "./bunny-pose.ts";
 import {
   createHopper,
   isAirborne,
@@ -39,9 +46,9 @@ import {
   SET_OFF,
   stepHopper,
   wrap,
-} from "./hop";
-import { jiggleAt, stepJiggle } from "./jiggle";
-import { stiffen } from "./stiffen";
+} from "./hop.ts";
+import { jiggleAt, stepJiggle } from "./jiggle.ts";
+import { stiffen } from "./stiffen.ts";
 
 const GAIT: Gait = { accel: 0, behind: 54, below: 28, stride: 0, top: 0 };
 const SIN = Math.sin(PITCH);

@@ -16,9 +16,9 @@ import {
   Sleeping,
   World,
 } from "matter-js";
-import { discoverEgg } from "@/easter-eggs/store";
-import { tiltGravity } from "@/lib/tilt";
-import { useAppearance } from "@/themes/store";
+import { discoverEgg } from "#/easter-eggs/store.ts";
+import { tiltGravity } from "#/lib/tilt.ts";
+import { useAppearance } from "#/themes/store.ts";
 
 const getRenderProps = (isLight: boolean) => ({
   fillStyle: "transparent",

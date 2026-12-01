@@ -1,7 +1,7 @@
 import { NumericFormat } from "react-number-format";
 
-import type { BaseDataType } from "@/lib/comp";
-import { currencyTextFormatProps } from "@/lib/form-props";
+import type { BaseDataType } from "#/lib/comp.ts";
+import { currencyTextFormatProps } from "#/lib/form-props.ts";
 
 interface Props {
   data: BaseDataType;

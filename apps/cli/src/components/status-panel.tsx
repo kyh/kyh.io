@@ -1,9 +1,9 @@
 import { Box, Text } from "ink";
 
-import { profile } from "../data/content";
-import { color } from "../lib/theme";
-import { Panel } from "./panel";
-import { Waves } from "./waves";
+import { profile } from "../data/content.ts";
+import { color } from "../lib/theme.ts";
+import { Panel } from "./panel.tsx";
+import { Waves } from "./waves.tsx";
 
 interface StatusPanelProps {
   uptime: string;

@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-import { acceptsMarkdown } from "@/lib/content-negotiation";
-import { discoveryLinks } from "@/lib/openapi";
+import { acceptsMarkdown } from "#/lib/content-negotiation.ts";
+import { discoveryLinks } from "#/lib/openapi.ts";
 
 export const middleware = (req: NextRequest) => {
   if (acceptsMarkdown(req.headers.get("accept"))) {

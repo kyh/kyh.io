@@ -5,10 +5,10 @@ import { Field } from "@base-ui/react/field";
 import { Form } from "@base-ui/react/form";
 import { useRouter } from "next/navigation";
 
-import { toast } from "@/components/toast";
-import { formString } from "@/lib/form-utils";
-import { isValidVideoUrl } from "@/lib/video-utils";
-import { bulkCreateIncidents } from "@/lib/admin-action";
+import { toast } from "#/components/toast.tsx";
+import { formString } from "#/lib/form-utils.ts";
+import { isValidVideoUrl } from "#/lib/video-utils.ts";
+import { bulkCreateIncidents } from "#/lib/admin-action.ts";
 
 const AdminCreate = () => {
   const router = useRouter();

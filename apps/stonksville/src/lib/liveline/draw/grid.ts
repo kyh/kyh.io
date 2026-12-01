@@ -1,5 +1,5 @@
-import type { LivelinePalette, ChartLayout } from "../types";
-import { lerp } from "../math/lerp";
+import type { LivelinePalette, ChartLayout } from "../types.ts";
+import { lerp } from "../math/lerp.ts";
 
 const pickInterval = (valRange: number, pxPerUnit: number, minGap: number, prev: number) => {
   if (prev > 0) {

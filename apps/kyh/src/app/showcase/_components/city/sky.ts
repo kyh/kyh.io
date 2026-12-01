@@ -1,6 +1,6 @@
-import type { Point2, Sketch, Triangle, Vec3 } from "./sketch";
-import { santaHat, wearing, witchHat } from "./hats";
-import { BLACK, paint, RED, WHITE } from "./palette";
+import type { Point2, Sketch, Triangle, Vec3 } from "./sketch.ts";
+import { santaHat, wearing, witchHat } from "./hats.ts";
+import { BLACK, paint, RED, WHITE } from "./palette.ts";
 import {
   ballTriangles,
   box,
@@ -15,7 +15,7 @@ import {
   placed,
   rotate,
   solid,
-} from "./sketch";
+} from "./sketch.ts";
 
 const STRIPES = [
   paint("accentRed", "accentRed", "accentRed"),

@@ -1,13 +1,13 @@
 "use client";
 
-import type { Token } from "@/app/showcase/_components/city/palette";
-import { useSvgId } from "@/lib/svg-id";
-import { filled, stroked } from "../follower/ink";
-import { Solid } from "../follower/shaded";
-import { Stage } from "../follower/stage";
-import { ShadeDots } from "../piece";
-import { turkey } from "./turkey";
-import { FEATHERS, SIZE } from "./turkey-pose";
+import type { Token } from "#/app/showcase/_components/city/palette.ts";
+import { useSvgId } from "#/lib/svg-id.ts";
+import { filled, stroked } from "../follower/ink.ts";
+import { Solid } from "../follower/shaded.tsx";
+import { Stage } from "../follower/stage.tsx";
+import { ShadeDots } from "../piece.tsx";
+import { turkey } from "./turkey.ts";
+import { FEATHERS, SIZE } from "./turkey-pose.ts";
 
 const ink = (width: number) => width / SIZE;
 const HAT_REACH = 16;

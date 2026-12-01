@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { DEFAULT_THEME } from "@/themes";
-import type { Scheme, Token } from "./palette";
+import { DEFAULT_THEME } from "#/themes/index.ts";
+import type { Scheme, Token } from "./palette.ts";
 import {
   colorIn,
   dominant,
@@ -13,8 +13,8 @@ import {
   oklab,
   PALETTE,
   shade,
-} from "./palette";
-import { schemeOf } from "./town-theme";
+} from "./palette.ts";
+import { schemeOf } from "./town-theme.ts";
 
 const DAY: Scheme = schemeOf({ theme: DEFAULT_THEME, time: "day" });
 const NIGHT: Scheme = schemeOf({ theme: DEFAULT_THEME, time: "night" });

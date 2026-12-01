@@ -6,7 +6,7 @@ import {
   incidentJsonLd,
   incidentTitle,
   serializeJsonLd,
-} from "./incident-seo";
+} from "./incident-seo.ts";
 
 const incident = {
   createdAt: new Date("2026-01-06T12:00:00Z"),

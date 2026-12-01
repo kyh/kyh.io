@@ -1,10 +1,10 @@
 import { useSyncExternalStore } from "react";
 
-import { dayKey } from "./calendar";
-import { BAR_SELECTOR, MODE_KEY, paintTheme } from "./paint";
-import type { ThemeId } from "./index";
-import type { Mode } from "./theme";
-import { DEFAULT_THEME, themeOf, themeOn } from "./index";
+import { dayKey } from "./calendar.ts";
+import { BAR_SELECTOR, MODE_KEY, paintTheme } from "./paint.ts";
+import type { ThemeId } from "./index.ts";
+import type { Mode } from "./theme.ts";
+import { DEFAULT_THEME, themeOf, themeOn } from "./index.ts";
 
 /** The theme in play and the light or dark it shows in. */
 export interface Appearance {

@@ -1,5 +1,5 @@
-import { createRandom } from "@/lib/random";
-import { point, round } from "./art";
+import { createRandom } from "#/lib/random.ts";
+import { point, round } from "./art.ts";
 
 /** One scallop of the string, wide, in px. */
 export const SPAN = 88;

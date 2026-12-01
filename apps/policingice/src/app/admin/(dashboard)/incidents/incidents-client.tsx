@@ -5,12 +5,12 @@ import { Dialog } from "@base-ui/react/dialog";
 import { Form } from "@base-ui/react/form";
 import { useRouter } from "next/navigation";
 
-import type { VideoPlatform } from "@/db/drizzle-schema";
-import { useConfirmDelete } from "@/components/confirm-delete";
-import { toast } from "@/components/toast";
-import { VideoCarousel } from "@/components/video-carousel";
-import { formString } from "@/lib/form-utils";
-import { formatDate } from "@/lib/format";
+import type { VideoPlatform } from "#/db/drizzle-schema.ts";
+import { useConfirmDelete } from "#/components/confirm-delete.tsx";
+import { toast } from "#/components/toast.tsx";
+import { VideoCarousel } from "#/components/video-carousel.tsx";
+import { formString } from "#/lib/form-utils.ts";
+import { formatDate } from "#/lib/format.ts";
 import {
   addVideo,
   adminDeleteIncident,
@@ -19,9 +19,9 @@ import {
   toggleIncidentStatus,
   updateIncident,
   updateVideo,
-} from "@/lib/admin-action";
+} from "#/lib/admin-action.ts";
 
-import type { getAllIncidents } from "@/lib/admin-action";
+import type { getAllIncidents } from "#/lib/admin-action.ts";
 
 type Incident = Awaited<ReturnType<typeof getAllIncidents>>[0];
 

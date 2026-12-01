@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { absoluteUrl, agentRoutes, siteConfig, siteRoutes } from "./config";
+import { absoluteUrl, agentRoutes, siteConfig, siteRoutes } from "./config.ts";
 
 test("canonical origin is the host production actually serves", () => {
   assert.equal(siteConfig.url, "https://www.kyh.io");

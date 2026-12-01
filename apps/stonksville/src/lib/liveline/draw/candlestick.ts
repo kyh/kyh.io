@@ -1,7 +1,7 @@
-import type { ChartLayout, LivelinePalette, CandlePoint } from "../types";
-import { parseColorRgb } from "../theme";
+import type { ChartLayout, LivelinePalette, CandlePoint } from "../types.ts";
+import { parseColorRgb } from "../theme.ts";
 
-export type { CandlePoint } from "../types";
+export type { CandlePoint } from "../types.ts";
 
 const BULL = "#22c55e";
 const BEAR = "#ef4444";

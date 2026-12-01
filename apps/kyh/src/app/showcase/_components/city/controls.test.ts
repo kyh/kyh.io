@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { createPresses, createSpotlight, IDLE_MS, isHover, keyMove } from "./controls";
+import { createPresses, createSpotlight, IDLE_MS, isHover, keyMove } from "./controls.ts";
 
 const spotlight = (options: { still?: boolean } = {}) => {
   const tours: boolean[] = [];

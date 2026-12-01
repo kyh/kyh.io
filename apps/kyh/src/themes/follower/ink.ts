@@ -1,5 +1,5 @@
-import type { Token } from "@/app/showcase/_components/city/palette";
-import { INK, townColor } from "../piece";
+import type { Token } from "#/app/showcase/_components/city/palette.ts";
+import { INK, townColor } from "../piece.tsx";
 
 /** A flat face in a palette color, and its ink round it this wide (none at 0). */
 export const filled = (token: Token, ink = 0) =>

@@ -1,6 +1,6 @@
 import type { WebGLProgramParametersWithUniforms } from "three";
 
-import type { Time } from "./palette";
+import type { Time } from "./palette.ts";
 
 const DOT = 2;
 

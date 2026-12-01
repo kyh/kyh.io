@@ -1,6 +1,6 @@
 import { embed } from "ai";
 
-const { client, db } = await import("../src/db/drizzle-client");
+const { client, db } = await import("../src/db/drizzle-client.ts");
 
 const generateEmbedding = async (text: string) => {
   const { embedding } = await embed({

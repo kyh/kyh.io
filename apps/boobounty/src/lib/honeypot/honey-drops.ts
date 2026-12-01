@@ -9,7 +9,7 @@ import {
   Vector3,
 } from "three";
 
-import { HONEY_LEVEL, honeyMaterial, thinHoneyMaterial } from "./models";
+import { HONEY_LEVEL, honeyMaterial, thinHoneyMaterial } from "./models.ts";
 
 const GRAVITY = 14;
 const BEAD = 0.045;

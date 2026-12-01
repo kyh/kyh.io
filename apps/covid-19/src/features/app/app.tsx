@@ -1,10 +1,10 @@
-import { Footer } from "components/footer";
-import { Navigation } from "components/navigation";
-import { AboutPage } from "features/about/about-page";
-import { ComparePage } from "features/compare/compare-page";
-import { DistributionPage } from "features/distribution/distribution-page";
-import { NotFoundPage } from "features/not-found/not-found-page";
-import { TrendPage } from "features/trend/trend-page";
+import { Footer } from "#/components/footer.tsx";
+import { Navigation } from "#/components/navigation.tsx";
+import { AboutPage } from "#/features/about/about-page.tsx";
+import { ComparePage } from "#/features/compare/compare-page.tsx";
+import { DistributionPage } from "#/features/distribution/distribution-page.tsx";
+import { NotFoundPage } from "#/features/not-found/not-found-page.tsx";
+import { TrendPage } from "#/features/trend/trend-page.tsx";
 import {
   createBrowserRouter,
   createRoutesFromElements,

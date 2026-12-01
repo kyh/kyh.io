@@ -1,9 +1,9 @@
 import { Box, Text } from "ink";
 
-import type { Item } from "../data/content";
-import { color } from "../lib/theme";
-import { hostFromUrl, pad, truncate } from "../lib/utils";
-import { Panel } from "./panel";
+import type { Item } from "../data/content.ts";
+import { color } from "../lib/theme.ts";
+import { hostFromUrl, pad, truncate } from "../lib/utils.ts";
+import { Panel } from "./panel.tsx";
 
 interface Section {
   label: string;

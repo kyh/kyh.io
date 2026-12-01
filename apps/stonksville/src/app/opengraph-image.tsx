@@ -4,8 +4,8 @@ import path from "node:path";
 import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 
-import { ogImage } from "@/lib/og-video";
-import { siteConfig } from "@/lib/site-config";
+import { ogImage } from "#/lib/og-video.ts";
+import { siteConfig } from "#/lib/site-config.ts";
 
 export const { alt } = ogImage;
 export const size = { height: ogImage.height, width: ogImage.width };

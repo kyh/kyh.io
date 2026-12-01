@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { createIntro } from "./intro";
+import { createIntro } from "./intro.ts";
 
 const run = (intro: ReturnType<typeof createIntro>, frames: number, elapsed = 1 / 60) => {
   const steps = [];

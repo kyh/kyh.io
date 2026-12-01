@@ -11,28 +11,28 @@ import type {
   DegenOptions,
   BadgeVariant,
   CandlePoint,
-} from "./types";
-import { lerp } from "./math/lerp";
-import { computeRange } from "./math/range";
-import { detectMomentum } from "./math/momentum";
-import { interpolateAtTime } from "./math/interpolate";
-import { getDpr, applyDpr } from "./canvas/dpr";
+} from "./types.ts";
+import { lerp } from "./math/lerp.ts";
+import { computeRange } from "./math/range.ts";
+import { detectMomentum } from "./math/momentum.ts";
+import { interpolateAtTime } from "./math/interpolate.ts";
+import { getDpr, applyDpr } from "./canvas/dpr.ts";
 import {
   drawFrame,
   drawCandleFrame,
   drawMultiFrame,
   FADE_EDGE_WIDTH,
   createShakeState,
-} from "./draw";
-import type { ArrowState, MultiSeriesEntry, ShakeState } from "./draw";
-import { drawLoading } from "./draw/loading";
-import { drawEmpty } from "./draw/empty";
-import type { GridState } from "./draw/grid";
-import type { TimeAxisState } from "./draw/time-axis";
-import { createOrderbookState } from "./draw/orderbook";
-import type { OrderbookState } from "./draw/orderbook";
-import { createParticleState } from "./draw/particles";
-import type { ParticleState } from "./draw/particles";
+} from "./draw/index.ts";
+import type { ArrowState, MultiSeriesEntry, ShakeState } from "./draw/index.ts";
+import { drawLoading } from "./draw/loading.ts";
+import { drawEmpty } from "./draw/empty.ts";
+import type { GridState } from "./draw/grid.ts";
+import type { TimeAxisState } from "./draw/time-axis.ts";
+import { createOrderbookState } from "./draw/orderbook.ts";
+import type { OrderbookState } from "./draw/orderbook.ts";
+import { createParticleState } from "./draw/particles.ts";
+import type { ParticleState } from "./draw/particles.ts";
 import {
   badgeSvgPath,
   badgePillOnly,
@@ -41,7 +41,7 @@ import {
   BADGE_TAIL_LEN,
   BADGE_TAIL_SPREAD,
   BADGE_LINE_H,
-} from "./draw/badge";
+} from "./draw/badge.ts";
 
 interface SeriesInput {
   id: string;

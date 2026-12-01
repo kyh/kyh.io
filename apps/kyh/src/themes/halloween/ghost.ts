@@ -1,9 +1,9 @@
-import type { Creature } from "../follower/creature";
-import type { Emotes } from "../follower/emote";
-import type { Ghost } from "./sheet";
-import { createEmotes, say, stepEmotes } from "../follower/emote";
-import { startle } from "./face";
-import { createGhost, ghostPaths, HEAD, stepGhost } from "./sheet";
+import type { Creature } from "../follower/creature.ts";
+import type { Emotes } from "../follower/emote.ts";
+import type { Ghost } from "./sheet.ts";
+import { createEmotes, say, stepEmotes } from "../follower/emote.ts";
+import { startle } from "./face.ts";
+import { createGhost, ghostPaths, HEAD, stepGhost } from "./sheet.ts";
 
 interface Haunt {
   ghost: Ghost;

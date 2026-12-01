@@ -2,9 +2,9 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import type { z } from "zod";
 
-import type { ErrorPayload } from "@/lib/api-contract";
-import { getSession } from "@/lib/auth";
-import { isOwnerHandle } from "@/lib/lineup";
+import type { ErrorPayload } from "#/lib/api-contract.ts";
+import { getSession } from "#/lib/auth.ts";
+import { isOwnerHandle } from "#/lib/lineup.ts";
 
 export type Session = NonNullable<Awaited<ReturnType<typeof getSession>>>;
 

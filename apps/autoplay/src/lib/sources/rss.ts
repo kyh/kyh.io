@@ -1,8 +1,8 @@
 import { XMLParser } from "fast-xml-parser";
 import { z } from "zod";
 
-import { cachedPick, plainText, recencyScore } from "./types";
-import type { AccessOf, Item, SourceContext } from "./types";
+import { cachedPick, plainText, recencyScore } from "./types.ts";
+import type { AccessOf, Item, SourceContext } from "./types.ts";
 
 const FETCH_TIMEOUT_MS = 10_000;
 const MAX_ENTRIES = 30;

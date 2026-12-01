@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-import { siteConfig } from "@/lib/config";
-import type { ThemeId } from "@/themes";
-import { DEFAULT_THEME, themeOf } from "@/themes";
+import { siteConfig } from "#/lib/config.ts";
+import type { ThemeId } from "#/themes/index.ts";
+import { DEFAULT_THEME, themeOf } from "#/themes/index.ts";
 
 /**
  * The site's clip, every page's `og:video`: the showcase's opening as it

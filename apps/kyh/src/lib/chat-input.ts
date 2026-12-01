@@ -1,5 +1,5 @@
-import { editDraft } from "@/lib/chat";
-import { discoverEgg } from "@/easter-eggs/store";
+import { editDraft } from "#/lib/chat.ts";
+import { discoverEgg } from "#/easter-eggs/store.ts";
 
 interface ChatInputOptions {
   /** Whether a key does something else on this page, so it doesn't start a draft. */

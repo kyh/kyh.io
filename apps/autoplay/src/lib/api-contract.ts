@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { OWNER_SOURCE_ID, sourceKindSchema } from "@/lib/source-kinds";
+import { OWNER_SOURCE_ID, sourceKindSchema } from "#/lib/source-kinds.ts";
 
 /** The model every channel streams through: what the client opens, and the only endpoint the proxy admits. */
 export const DIRECTOR_MODEL = "minimax/h3-max/director";

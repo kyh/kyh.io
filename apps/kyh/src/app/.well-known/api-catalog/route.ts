@@ -1,4 +1,4 @@
-import { buildApiCatalog } from "@/lib/openapi";
+import { buildApiCatalog } from "#/lib/openapi.ts";
 
 export const GET = () =>
   Response.json(buildApiCatalog(), {

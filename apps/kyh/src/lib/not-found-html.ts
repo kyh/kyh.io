@@ -1,6 +1,6 @@
-import type { SiteRoute } from "@/lib/config";
-import { absoluteUrl, agentRoutes, siteConfig, siteRoutes } from "@/lib/config";
-import type { SiteVideo } from "@/lib/page-metadata";
+import type { SiteRoute } from "#/lib/config.ts";
+import { absoluteUrl, agentRoutes, siteConfig, siteRoutes } from "#/lib/config.ts";
+import type { SiteVideo } from "#/lib/page-metadata.ts";
 
 const escapeHtml = (value: string) =>
   value

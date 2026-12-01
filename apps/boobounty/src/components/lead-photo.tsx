@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { Honeypot } from "@/components/honeypot";
+import { Honeypot } from "#/components/honeypot.tsx";
 
 const CAPTIONS = {
   after: "Pictured: the honeypot, moments after it worked.",

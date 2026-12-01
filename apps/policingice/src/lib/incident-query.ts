@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 
-import { db } from "@/db/drizzle-client";
+import { db } from "#/db/drizzle-client.ts";
 
 export const getIncidents = async (data: { offset?: number; limit?: number }) => {
   "use cache";

@@ -1,9 +1,9 @@
 import { Box, Text } from "ink";
 
-import { callsign, name, profile } from "../data/content";
-import { color } from "../lib/theme";
-import { wrapText } from "../lib/utils";
-import { Panel } from "./panel";
+import { callsign, name, profile } from "../data/content.ts";
+import { color } from "../lib/theme.ts";
+import { wrapText } from "../lib/utils.ts";
+import { Panel } from "./panel.tsx";
 
 interface IdentityProps {
   hero: string;

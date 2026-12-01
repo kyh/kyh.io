@@ -4,11 +4,11 @@ import { useReducedMotion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-import type { Mover } from "./fireworks";
-import { PALETTE } from "@/app/showcase/_components/city/palette";
-import { COLORS, createShow, glowOf, stepShow } from "./fireworks";
-import { themeOf } from "./index";
-import { useTheme } from "./store";
+import type { Mover } from "./fireworks.ts";
+import { PALETTE } from "#/app/showcase/_components/city/palette.ts";
+import { COLORS, createShow, glowOf, stepShow } from "./fireworks.ts";
+import { themeOf } from "./index.ts";
+import { useTheme } from "./store.ts";
 
 const COLOR_TOKENS = [
   "festiveRed",

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { burstOf, EGGS_PER_FIND, stepConfetto, throwConfetti } from "./burst";
+import { burstOf, EGGS_PER_FIND, stepConfetto, throwConfetti } from "./burst.ts";
 
 const seeded = (seed: number) => {
   let state = seed;

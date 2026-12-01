@@ -1,11 +1,11 @@
-import type { Chain, Hang, Point } from "../follower/chain";
-import type { Part, Pose } from "../follower/creature";
-import type { Ellipse, Ellipsoid, Mat3, Vec3 } from "../follower/solid";
-import type { Act, Bunny } from "./bunny";
-import type { Footing } from "./hop";
-import { round } from "../art";
-import { chainAbout, hangOf } from "../follower/chain";
-import { legTo } from "../follower/feet";
+import type { Chain, Hang, Point } from "../follower/chain.ts";
+import type { Part, Pose } from "../follower/creature.ts";
+import type { Ellipse, Ellipsoid, Mat3, Vec3 } from "../follower/solid.ts";
+import type { Act, Bunny } from "./bunny.ts";
+import type { Footing } from "./hop.ts";
+import { round } from "../art.ts";
+import { chainAbout, hangOf } from "../follower/chain.ts";
+import { legTo } from "../follower/feet.ts";
 import {
   add,
   apply,
@@ -31,8 +31,8 @@ import {
   toScreen,
   TOWARD_CAMERA,
   yawOf,
-} from "../follower/solid";
-import { FORE_REACH, feetOf, HIND_LIFT, HIND_REST, placeOf, SHOULDER } from "./hop";
+} from "../follower/solid.ts";
+import { FORE_REACH, feetOf, HIND_LIFT, HIND_REST, placeOf, SHOULDER } from "./hop.ts";
 
 /**
  * How big it's drawn, to its own pixels: about the ghost's size on the screen.

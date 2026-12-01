@@ -4,9 +4,9 @@ import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 
-import { newGame, step } from "../hooks/game";
-import { createHud } from "./hud";
-import { createScene } from "./scene";
+import { newGame, step } from "../hooks/game.ts";
+import { createHud } from "./hud.ts";
+import { createScene } from "./scene.ts";
 
 export interface Frame {
   width: number;

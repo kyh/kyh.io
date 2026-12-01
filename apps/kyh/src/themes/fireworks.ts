@@ -1,5 +1,5 @@
-import type { Random } from "@/lib/random";
-import { createRandom } from "@/lib/random";
+import type { Random } from "#/lib/random.ts";
+import { createRandom } from "#/lib/random.ts";
 
 /** Seconds between launches, at least and at most. */
 export const WAIT = [0.9, 2.2] as const;

@@ -12,7 +12,7 @@ import {
   timeFormat,
 } from "d3";
 import type { NumberValue, ScaleLinear, ScaleTime, Selection } from "d3";
-import type { CountKey, Day } from "utils/daily";
+import type { CountKey, Day } from "#/utils/daily.ts";
 
 export interface Margin {
   bottom: number;

@@ -1,4 +1,4 @@
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig } from "#/lib/site-config.ts";
 
 /**
  * The TV as a short scene (`scripts/og-video/autoplay.html` at the repo root,

@@ -1,10 +1,10 @@
 import type { NextRequest } from "next/server";
 
-import { absoluteUrl } from "@/lib/config";
-import { prefersHtml } from "@/lib/content-negotiation";
-import { buildNotFoundMarkdown } from "@/lib/markdown";
-import { buildNotFoundHtml } from "@/lib/not-found-html";
-import { todaysVideo } from "@/lib/todays-video";
+import { absoluteUrl } from "#/lib/config.ts";
+import { prefersHtml } from "#/lib/content-negotiation.ts";
+import { buildNotFoundMarkdown } from "#/lib/markdown.ts";
+import { buildNotFoundHtml } from "#/lib/not-found-html.ts";
+import { todaysVideo } from "#/lib/todays-video.ts";
 
 const handle = async (req: NextRequest) => {
   const { pathname } = req.nextUrl;

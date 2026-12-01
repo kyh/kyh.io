@@ -1,6 +1,6 @@
-import type { HouseSpec } from "./draw-blocks";
-import type { CityPlan } from "./plan";
-import { doorstep, houseCells, parkOf, plazaOf } from "./draw-blocks";
+import type { HouseSpec } from "./draw-blocks.ts";
+import type { CityPlan } from "./plan.ts";
+import { doorstep, houseCells, parkOf, plazaOf } from "./draw-blocks.ts";
 
 export type Spot = readonly [x: number, z: number];
 

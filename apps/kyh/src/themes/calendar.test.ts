@@ -10,7 +10,7 @@ import {
   lunarNewYear,
   nthWeekday,
   span,
-} from "./calendar";
+} from "./calendar.ts";
 
 test("a day is yyyymmdd, and rolls over months and years", () => {
   assert.equal(dayKey(new Date(2026, 9, 28, 23, 59)), 20_261_028);

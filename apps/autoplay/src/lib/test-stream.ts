@@ -1,7 +1,7 @@
 "use client";
 
 import { z } from "zod";
-import type { LiveProgram } from "@/lib/api-contract";
+import type { LiveProgram } from "#/lib/api-contract.ts";
 
 /** One real session, recorded as it aired, stitched into a single file by scripts/stitch-test-stream.ts. */
 export const TEST_STREAM_PATH = "test/stream.webm";

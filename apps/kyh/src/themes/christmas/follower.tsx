@@ -1,14 +1,14 @@
 "use client";
 
-import type { Token } from "@/app/showcase/_components/city/palette";
-import { PALETTE } from "@/app/showcase/_components/city/palette";
-import { useSvgId } from "@/lib/svg-id";
-import { filled, stroked } from "../follower/ink";
-import { Solid } from "../follower/shaded";
-import { Stage } from "../follower/stage";
-import { INK, ShadeDots } from "../piece";
-import { penguin } from "./penguin";
-import { SIZE } from "./penguin-go";
+import type { Token } from "#/app/showcase/_components/city/palette.ts";
+import { PALETTE } from "#/app/showcase/_components/city/palette.ts";
+import { useSvgId } from "#/lib/svg-id.ts";
+import { filled, stroked } from "../follower/ink.ts";
+import { Solid } from "../follower/shaded.tsx";
+import { Stage } from "../follower/stage.tsx";
+import { INK, ShadeDots } from "../piece.tsx";
+import { penguin } from "./penguin.ts";
+import { SIZE } from "./penguin-go.ts";
 
 const tone = (day: Token, night: Token) =>
   `light-dark(${PALETTE[day].day}, ${PALETTE[night].night})`;

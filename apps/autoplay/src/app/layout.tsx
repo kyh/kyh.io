@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 
-import { ogVideo, serializedStructuredData } from "@/lib/og-video";
-import { siteConfig } from "@/lib/site-config";
+import { ogVideo, serializedStructuredData } from "#/lib/og-video.ts";
+import { siteConfig } from "#/lib/site-config.ts";
 
 import "./styles/globals.css";
 

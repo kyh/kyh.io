@@ -3,10 +3,10 @@
 import type { ReactElement } from "react";
 import { Component, lazy, Suspense, useMemo } from "react";
 
-import type { VideoPlatform } from "@/db/drizzle-schema";
-import { useTheme } from "@/components/theme";
-import { useIsHydrated } from "@/lib/use-hydrated";
-import { extractInstagramType, extractVideoId } from "@/lib/video-utils";
+import type { VideoPlatform } from "#/db/drizzle-schema.ts";
+import { useTheme } from "#/components/theme.tsx";
+import { useIsHydrated } from "#/lib/use-hydrated.ts";
+import { extractInstagramType, extractVideoId } from "#/lib/video-utils.ts";
 
 interface VideoEmbedProps {
   url: string;

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { cacheLife } from "next/cache";
 
-import { absoluteUrl, siteRoutes } from "@/lib/config";
+import { absoluteUrl, siteRoutes } from "#/lib/config.ts";
 
 // oxlint-disable-next-line require-await -- "use cache" only takes an async function
 const sitemap = async () => {

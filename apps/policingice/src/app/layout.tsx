@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/react";
 
-import { ThemeProvider } from "@/components/theme";
-import { Toaster } from "@/components/toast";
+import { ThemeProvider } from "#/components/theme.tsx";
+import { Toaster } from "#/components/toast.tsx";
 
-import { serializeJsonLd, siteJsonLd } from "@/lib/incident-seo";
-import { ogImage, siteDescription, siteName, siteUrl } from "@/lib/site";
+import { serializeJsonLd, siteJsonLd } from "#/lib/incident-seo.ts";
+import { ogImage, siteDescription, siteName, siteUrl } from "#/lib/site.ts";
 
 import "./styles/globals.css";
 

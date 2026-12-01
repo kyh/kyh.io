@@ -14,18 +14,24 @@ import {
 } from "react";
 import { AnimatePresence, animate, motion, useReducedMotion } from "motion/react";
 
-import { CURSOR_ARROW } from "@/components/cursor";
-import type { ThemeId } from "@/themes";
-import { themeOf } from "@/themes";
-import { PieceDefs, PieceLayers } from "@/themes/piece";
-import { currentTheme } from "@/themes/store";
-import { lastPointer } from "@/lib/pointer";
-import { useSvgId } from "@/lib/svg-id";
-import { GOLD, gradientOf, ownColorName, setOwnColorName, subscribeToOwnColor } from "@/lib/color";
-import type { SprayedEgg } from "./burst";
-import { burstOf } from "./burst";
-import { throwConfettiAt } from "./confetti";
-import { foundEggs, huntedEggs, progressOf, subscribeToEggs } from "./store";
+import { CURSOR_ARROW } from "#/components/cursor.tsx";
+import type { ThemeId } from "#/themes/index.ts";
+import { themeOf } from "#/themes/index.ts";
+import { PieceDefs, PieceLayers } from "#/themes/piece.tsx";
+import { currentTheme } from "#/themes/store.ts";
+import { lastPointer } from "#/lib/pointer.ts";
+import { useSvgId } from "#/lib/svg-id.ts";
+import {
+  GOLD,
+  gradientOf,
+  ownColorName,
+  setOwnColorName,
+  subscribeToOwnColor,
+} from "#/lib/color.ts";
+import type { SprayedEgg } from "./burst.ts";
+import { burstOf } from "./burst.ts";
+import { throwConfettiAt } from "./confetti.ts";
+import { foundEggs, huntedEggs, progressOf, subscribeToEggs } from "./store.ts";
 
 const hunt = () =>
   huntedEggs(

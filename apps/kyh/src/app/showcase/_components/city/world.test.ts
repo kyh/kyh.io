@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import type { CityProject } from "./draw-landmarks";
-import { projects } from "@/lib/data";
-import { planEntries } from "./draw-landmarks";
-import { planCity } from "./plan";
-import { TICK } from "./traffic";
-import { ENTERING, INSIDE, LEAVING, SAYING } from "./visitors";
-import { actorKey, createWorld, parseActorKey } from "./world";
+import type { CityProject } from "./draw-landmarks.ts";
+import { projects } from "#/lib/data.ts";
+import { planEntries } from "./draw-landmarks.ts";
+import { planCity } from "./plan.ts";
+import { TICK } from "./traffic.ts";
+import { ENTERING, INSIDE, LEAVING, SAYING } from "./visitors.ts";
+import { actorKey, createWorld, parseActorKey } from "./world.ts";
 
 const cityProjects: CityProject[] = projects.map((project) => ({
   description: project.description,

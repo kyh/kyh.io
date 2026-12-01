@@ -1,4 +1,4 @@
-import { createRandom, hashString } from "@/lib/random";
+import { createRandom, hashString } from "#/lib/random.ts";
 
 const GRID = 72;
 const PERIOD = 7;

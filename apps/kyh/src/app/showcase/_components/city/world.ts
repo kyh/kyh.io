@@ -1,6 +1,6 @@
-import type { CityPlan, Rect } from "./plan";
-import { createCrowd, createTraffic, roadGraph, sidewalkGraph, TICK } from "./traffic";
-import { createVisitors, doorsOf } from "./visitors";
+import type { CityPlan, Rect } from "./plan.ts";
+import { createCrowd, createTraffic, roadGraph, sidewalkGraph, TICK } from "./traffic.ts";
+import { createVisitors, doorsOf } from "./visitors.ts";
 
 // WARNING: bump on any change to stepping or packing; rooms are named by it and mixed versions desync.
 export const TOWN_VERSION = 1;

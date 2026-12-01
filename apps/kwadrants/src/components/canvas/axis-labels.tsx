@@ -1,7 +1,7 @@
 import { Text } from "react-konva";
 
-import type { LayoutConfig, MatrixBounds } from "@/lib/layouts";
-import type { LabelValues, ThemeType } from "@/lib/types";
+import type { LayoutConfig, MatrixBounds } from "#/lib/layouts/index.ts";
+import type { LabelValues, ThemeType } from "#/lib/types.ts";
 
 interface AxisLabelsProps {
   layout: LayoutConfig;

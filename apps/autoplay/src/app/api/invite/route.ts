@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-import { inviteRequestSchema } from "@/lib/api-contract";
+import { inviteRequestSchema } from "#/lib/api-contract.ts";
 import {
   INVITE_COOKIE,
   INVITE_COOKIE_MAX_AGE,
   inviteCookieValue,
   validateInviteCode,
-} from "@/lib/invite";
-import { errorResponse, readBody } from "@/lib/route";
+} from "#/lib/invite.ts";
+import { errorResponse, readBody } from "#/lib/route.ts";
 
 export const POST = async (request: NextRequest) => {
   const body = await readBody(request, inviteRequestSchema, "Expected { code: string }");
