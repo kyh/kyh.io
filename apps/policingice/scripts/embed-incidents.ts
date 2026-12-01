@@ -1,4 +1,3 @@
-#!/usr/bin/env npx tsx
 import { embed } from "ai";
 
 const { client, db } = await import("../src/db/drizzle-client");

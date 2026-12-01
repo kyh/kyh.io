@@ -1,6 +1,6 @@
-import { DIMENSIONS, bar } from "./grade";
-import type { Grade, Verdict } from "./grade";
-import type { Mark } from "./proof";
+import { DIMENSIONS, bar } from "./grade.ts";
+import type { Grade, Verdict } from "./grade.ts";
+import type { Mark } from "./proof.ts";
 
 export const MARK_LOOK: Readonly<Record<Mark, { sign: string; color?: string }>> = {
   fail: { color: "error", sign: "✗" },

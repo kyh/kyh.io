@@ -1,4 +1,3 @@
-#!/usr/bin/env npx tsx
 import { auth } from "../src/lib/auth";
 
 const [email, password, nameArg] = process.argv.slice(2);

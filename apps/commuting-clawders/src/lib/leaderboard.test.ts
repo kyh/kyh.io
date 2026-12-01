@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { formatDuration } from "./format";
-import { posterOf } from "./poster";
-import { runSchema } from "./runs";
+import { formatDuration } from "./format.ts";
+import { posterOf } from "./poster.ts";
+import { runSchema } from "./runs.ts";
 
 const run = { coins: 12, name: "kai", seconds: 90, tokens: 4200 };
 

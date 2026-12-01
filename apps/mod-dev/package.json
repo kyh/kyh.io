@@ -7,7 +7,7 @@
   "scripts": {
     "clean": "git clean -xdf .cache .turbo node_modules",
     "session": "claude --plugin-dir .",
-    "test": "tsx --test \"test/*.test.mts\"",
+    "test": "node --test \"test/*.test.mts\"",
     "test:mod": "claude plugin test .",
     "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.plugin.json",
     "validate": "claude plugin validate ."
@@ -16,7 +16,6 @@
     "@kyh/tsconfig": "workspace:^",
     "@repo/claude-code-types": "workspace:^",
     "@types/node": "catalog:",
-    "tsx": "catalog:",
     "typescript": "catalog:"
   }
 }

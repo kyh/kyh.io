@@ -1,7 +1,7 @@
-import { SYSTEM, parseGrade } from "./grade";
-import type { Grade } from "./grade";
-import { MAX_ROUNDS, lookedText, looksOf } from "./look";
-import type { Look } from "./look";
+import { SYSTEM, parseGrade } from "./grade.ts";
+import type { Grade } from "./grade.ts";
+import { MAX_ROUNDS, lookedText, looksOf } from "./look.ts";
+import type { Look } from "./look.ts";
 
 export type Answer = { text: string } | { error: string };
 

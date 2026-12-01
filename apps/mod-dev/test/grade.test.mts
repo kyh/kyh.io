@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { ledgerOf } from "../hooks/evidence";
-import type { Row } from "../hooks/evidence";
+import { ledgerOf } from "../hooks/evidence.ts";
+import type { Row } from "../hooks/evidence.ts";
 import {
   asksOf,
   fitPatch,
@@ -11,8 +11,8 @@ import {
   replyOf,
   scorecardOf,
   verdictOf,
-} from "../hooks/grade";
-import type { Grade } from "../hooks/grade";
+} from "../hooks/grade.ts";
+import type { Grade } from "../hooks/grade.ts";
 
 const ANSWER = `confidence: 6 | tests ran before the last two edits
 idiomatic: 8 | follows the commuting-clawders layout

@@ -39,7 +39,6 @@
     "postcss": "catalog:",
     "sharp": "^0.35.5",
     "tailwindcss": "catalog:",
-    "tsx": "catalog:",
     "typescript": "catalog:"
   },
   "engines": {

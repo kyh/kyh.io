@@ -8,9 +8,9 @@ import path from "node:path";
 import { buffer } from "node:stream/consumers";
 import { parseArgs } from "node:util";
 
-import { chromeArgs, chromePaths } from "./chrome";
-import { assetPath, contentType } from "./files";
-import { flipRows, frameSize, toCells } from "./frame";
+import { chromeArgs, chromePaths } from "./chrome.ts";
+import { assetPath, contentType } from "./files.ts";
+import { flipRows, frameSize, toCells } from "./frame.ts";
 
 type Mode = "image" | "cells";
 

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { scoreRows, statusLine, verdictChip, verdictLine } from "../hooks/board";
-import { parseGrade } from "../hooks/grade";
+import { scoreRows, statusLine, verdictChip, verdictLine } from "../hooks/board.ts";
+import { parseGrade } from "../hooks/grade.ts";
 
 const grade = parseGrade(`confidence: 8 | fresh
 idiomatic: 6 | foreign pattern

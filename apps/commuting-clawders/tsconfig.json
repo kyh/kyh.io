@@ -1,6 +1,7 @@
 {
   "extends": "@kyh/tsconfig/dom.json",
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
     "jsx": "preserve",
     "paths": {
       "@/*": ["./src/*"]

@@ -1,4 +1,4 @@
-import { commandsOf, positionals, splitRedirects, unwrap } from "./shell";
+import { commandsOf, positionals, splitRedirects, unwrap } from "./shell.ts";
 
 export type Kind = "static" | "test" | "build" | "e2e";
 
