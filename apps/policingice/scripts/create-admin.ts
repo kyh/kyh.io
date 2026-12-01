@@ -1,10 +1,10 @@
-import { auth } from "../src/lib/auth";
+import { auth } from "../src/lib/auth.ts";
 
 const [email, password, nameArg] = process.argv.slice(2);
 const name = nameArg || "Admin";
 
 if (!email || !password) {
-  console.log("Usage: npx tsx scripts/create-admin.ts <email> <password> [name]");
+  console.log("Usage: node scripts/create-admin.ts <email> <password> [name]");
   process.exit(1);
 }
 

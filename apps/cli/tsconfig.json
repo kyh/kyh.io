@@ -9,6 +9,6 @@
     "jsx": "react-jsx",
     "moduleResolution": "bundler"
   },
-  "include": ["src"],
+  "include": ["src", "scripts"],
   "exclude": ["node_modules", "dist"]
 }

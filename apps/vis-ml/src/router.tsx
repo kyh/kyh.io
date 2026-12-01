@@ -2,10 +2,11 @@ import { useEffect, useRef } from "react";
 import { Link, Outlet, ScrollRestoration, useLocation } from "react-router-dom";
 import type { RouteObject } from "react-router-dom";
 
-import { PageMetadata } from "./components/page-metadata";
-import { availableLessons, defaultLesson, lessonPath } from "./curriculum";
-import type { AvailableLesson } from "./curriculum";
-import { lessonPages } from "./lesson-registry";
+import { PageMetadata } from "./components/page-metadata.tsx";
+import type { AvailableLesson } from "./curriculum.ts";
+import { lessonPages } from "./lesson-registry.ts";
+import { routeTable } from "./route-table.ts";
+import type { Screen } from "./route-table.ts";
 
 const LessonRoute = ({
   lesson,
@@ -77,18 +78,16 @@ const RouteLayout = () => {
   );
 };
 
-const lessonRoutes: RouteObject[] = availableLessons.map((lesson) => ({
-  path: lessonPath(lesson.slug),
-  element: <LessonRoute lesson={lesson} canonicalPath={lessonPath(lesson.slug)} />,
-}));
+const screenElement = (screen: Screen) =>
+  screen.kind === "lesson" ? (
+    <LessonRoute lesson={screen.lesson} canonicalPath={screen.canonicalPath} />
+  ) : (
+    <NotFoundPage />
+  );
 
 export const routes: RouteObject[] = [
   {
     element: <RouteLayout />,
-    children: [
-      { path: "/", element: <LessonRoute lesson={defaultLesson} canonicalPath="/" /> },
-      ...lessonRoutes,
-      { path: "*", element: <NotFoundPage /> },
-    ],
+    children: routeTable.map(({ path, screen }) => ({ path, element: screenElement(screen) })),
   },
 ];

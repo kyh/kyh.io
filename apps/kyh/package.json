@@ -11,7 +11,7 @@
     "clean": "git clean -xdf .cache .next .turbo node_modules",
     "dev": "pnpm with-env next dev",
     "start": "pnpm with-env next start",
-    "test": "tsx --test --experimental-webstorage --localstorage-file=node_modules/.test-localstorage \"src/**/*.test.ts\"",
+    "test": "node --test --experimental-webstorage --localstorage-file=node_modules/.test-localstorage \"src/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "with-env": "dotenv -e .env --"
   },
