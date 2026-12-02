@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
 import { pointer, select } from "d3";
+// WARNING: d3's barrel is `sideEffects: false`; bundlers drop selection.transition() unless d3-transition is imported directly.
+import "d3-transition";
 import { format } from "date-fns";
 import {
   appendDefs,
