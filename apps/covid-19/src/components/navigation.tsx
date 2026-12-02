@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { NavLink } from "react-router-dom";
+import logoUrl from "#/assets/logo.svg";
 
 const Link = ({ to, children }: { to: string; children: ReactNode }) => (
   <NavLink
@@ -14,7 +15,7 @@ const Link = ({ to, children }: { to: string; children: ReactNode }) => (
   </NavLink>
 );
 
-const logo = <img className="h-8 w-8" src="/logo.svg" alt="Covid-19 Dashboard" />;
+const logo = <img className="h-8 w-8" src={logoUrl} alt="Covid-19 Dashboard" />;
 
 export const Navigation = () => (
   <nav className="mb-4 sm:mb-8">

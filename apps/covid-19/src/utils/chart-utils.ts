@@ -4,6 +4,7 @@ import {
   axisLeft,
   bisector,
   extent,
+  format,
   line,
   max,
   scaleLinear,
@@ -51,7 +52,9 @@ export const createScales = (
 
 const formatTick = timeFormat("%m/%d");
 
-export const createAxis = (width: number, x: TimeScale, y: CountScale) => {
+const formatCount = format("~s");
+
+export const createAxis = (width: number, x: TimeScale, y: CountScale, margin: Margin) => {
   const xAxis = axisBottom(x)
     .ticks(width / 80)
     .tickFormat((value: Date | NumberValue) =>
@@ -59,7 +62,9 @@ export const createAxis = (width: number, x: TimeScale, y: CountScale) => {
     )
     .tickSizeOuter(0);
 
-  const yAxis = axisLeft(y).tickSize(-width);
+  const yAxis = axisLeft(y)
+    .tickFormat(formatCount)
+    .tickSize(margin.left + margin.right - width);
 
   return { xAxis, yAxis };
 };
