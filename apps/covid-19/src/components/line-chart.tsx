@@ -33,7 +33,7 @@ const drawChart = (containerElement: HTMLElement, data: readonly Day[], dataKey:
   const width = sizeOf(containerElement.offsetWidth);
   const height = sizeOf(containerElement.offsetHeight);
   const { x, y } = createScales(data, dataKey, width, height, margin);
-  const { xAxis, yAxis } = createAxis(width, x, y);
+  const { xAxis, yAxis } = createAxis(width, x, y, margin);
   const { line, area } = createLineFn(dataKey, x, y);
   let svg: ChartSvg = select(containerElement).select<SVGSVGElement>(".chart");
 
