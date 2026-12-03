@@ -33,7 +33,10 @@ const Ring = ({ name }: { name: string }) => (
   <>
     <path data-part={name} style={{ ...stroked(4.8 + inked(2)), strokeLinecap: "butt" }} />
     <path data-part={name} style={{ ...stroked(4.8, "festiveRed"), strokeLinecap: "butt" }} />
-    <path data-part={name} style={STRIPES} />
+    <path
+      data-part={`${name}-stripes`}
+      style={{ ...stroked(4.8, "white"), strokeLinecap: "butt" }}
+    />
   </>
 );
 

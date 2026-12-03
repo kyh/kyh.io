@@ -19,7 +19,7 @@ import {
 } from "../follower/emote.ts";
 import { createFeet, groundSpeedOf, stepFeet } from "../follower/feet.ts";
 import { createHat, isEyeing, stepHat, wearHat } from "../follower/hatted.ts";
-import { faceGoal, smooth, springAt, stepSpring } from "../follower/solid.ts";
+import { faceGoal, smooth, springAt, stepSpring, stepWobble } from "../follower/solid.ts";
 import { createWalker, isOnWalker } from "../follower/walk.ts";
 import { createGo, isDown, SIZE, stepGo, WALK, WALK_TOP, wayOf } from "./penguin-go.ts";
 import { layerSidesOf, orderOf, penguinPose, scarfHangOf } from "./penguin-pose.ts";
@@ -60,6 +60,9 @@ interface Rig {
   doze: Spring;
   /** 0 to 1: looking up at the homepage hat carried near. */
   crane: Spring;
+  /** Its hat on its head, loose: tipped (radians, + back) and rolled off how its head sits, wobbling as it moves. */
+  hatPitch: Spring;
+  hatRoll: Spring;
 }
 
 export interface Penguin {
@@ -122,6 +125,9 @@ const STOOD_S = 0.8;
 const SHORT_TURN = 2.6;
 const TOWARD = Math.PI / 2;
 const EYE_REACH = 110;
+const HAT_WOBBLE = { damp: 6, stiff: 110 };
+const HAT_KEEP = 0.6;
+const HAT_MOST = 0.7;
 const IDLE: readonly Act[] = ["preen", "look", "look", "stretch", "jump"];
 
 const SCARF: Stuff = {
@@ -169,6 +175,8 @@ const createPenguin = (at: Point) => {
     rig: {
       beak: springAt(0),
       crane: springAt(0),
+      hatPitch: springAt(0),
+      hatRoll: springAt(0),
       doze: springAt(0),
       flippers: [springAt(0.15), springAt(0.15)],
       heading: springAt(heading),
@@ -443,6 +451,16 @@ const stepLimbs = (penguin: Penguin, seconds: number) => {
   }
 };
 
+const stepHatSway = (penguin: Penguin, seconds: number) => {
+  const { rig } = penguin;
+  const back = rig.nod.x + rig.pitch.x;
+  const rock = Math.sin(penguin.feet.phase * Math.PI * 2 - Math.PI * 0.1);
+  const roll = rock * 0.15 * rig.waddle.x * (1 - rig.slide.x);
+  const pitch = Math.max(-HAT_MOST, Math.min(HAT_MOST, -HAT_KEEP * back));
+  stepWobble(rig.hatPitch, pitch, HAT_WOBBLE, seconds);
+  stepWobble(rig.hatRoll, -HAT_KEEP * roll, HAT_WOBBLE, seconds);
+};
+
 const stepLayers = (penguin: Penguin) => {
   for (const [name, side] of Object.entries(layerSidesOf(penguin))) {
     const was = penguin.front[name];
@@ -526,6 +544,7 @@ const stepPenguin = (penguin: Penguin, pointer: Point, moved: Point, seconds: nu
   stepSpring(rig.waddle, stepping ? Math.max(going, 0.5) : 0, 8, seconds);
   stepBody(penguin, { dozing, held, pointer }, seconds);
   stepLimbs(penguin, seconds);
+  stepHatSway(penguin, seconds);
   stepLayers(penguin);
   stepScarf(penguin, seconds);
 };

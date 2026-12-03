@@ -48,6 +48,9 @@ const NECK: Vec3 = [1.4, 28.6, 0];
 const DOZE_SINK = 3;
 const SCARF_RADII = [9.6, 9.2] as const;
 const SCARF_SAMPLES = 48;
+const STRIPES = 12;
+const STRIPE_ARC = ((Math.PI * 2) / STRIPES) * 0.3;
+const STRIPE_SAMPLES = 4;
 const KNOT = 0.8;
 
 const SCARF_ENDS = [
@@ -212,6 +215,17 @@ const ringAt = (head: Head, t: number) => ({
   near: dot(head.direction([Math.cos(t), 0, Math.sin(t)]), TOWARD_CAMERA) - 0.02,
 });
 
+const stripesOf = (head: Head, way: 1 | -1) =>
+  Array.from({ length: STRIPES }, (_, stripe) => {
+    const from = (stripe / STRIPES) * Math.PI * 2;
+
+    const shown = Array.from({ length: STRIPE_SAMPLES + 1 }, (__, index) =>
+      ringAt(head, from + (index / STRIPE_SAMPLES) * STRIPE_ARC),
+    ).filter(({ near }) => near * way > 0);
+
+    return shown.length > 1 ? linePath(shown.map(({ at }) => at)) : "";
+  }).join("");
+
 const arcOf = (head: Head, way: 1 | -1) => {
   const ring = Array.from({ length: SCARF_SAMPLES }, (_, index) => {
     const point = ringAt(head, (index / SCARF_SAMPLES) * Math.PI * 2);
@@ -367,7 +381,8 @@ const HAT = {
   band: 7.4,
   cone: 6.2,
   pom: 2.4,
-  seat: [-0.6, 4.4, 0],
+  seat: [0.6, 4.4, 0],
+  sway: 3,
   thick: 2.8,
   tip: [-4.5, 14, 0],
 } as const satisfies Record<string, number | Vec3>;
@@ -375,10 +390,12 @@ const HAT = {
 const RING = 24;
 
 const hatOf = (penguin: Penguin, head: Head) => {
-  const tipped = pitchOf(HAT.back);
-  const turned = (local: Vec3) => head.direction(apply(tipped, local));
-  const seat = head.point(HAT.seat);
-  const local = (v: Vec3) => add(seat, turned(v));
+  const { hatPitch, hatRoll } = penguin.rig;
+  const sits = compose(pitchOf(HAT.back + hatPitch.x), rollOf(hatRoll.x));
+  const turned = (local: Vec3) => head.direction(apply(sits, local));
+  const local = (v: Vec3) => head.point(apply(sits, add(HAT.seat, v)));
+  const seat = local([0, 0, 0]);
+  const swing = (v: number) => Math.max(-1, Math.min(1, v / 4)) * HAT.sway;
 
   const ring = (radius: number, y: number) =>
     Array.from({ length: RING }, (_, index) => {
@@ -387,7 +404,7 @@ const hatOf = (penguin: Penguin, head: Head) => {
       return local([radius * Math.cos(angle), y, radius * Math.sin(angle)]);
     });
 
-  const tip = local(HAT.tip);
+  const tip = local(add(HAT.tip, [swing(hatPitch.v), 0, -swing(hatRoll.v)]));
   const at = toScreen(seat);
 
   return {
@@ -551,6 +568,8 @@ export const penguinPose = (penguin: Penguin) => {
     ["tail", { d: ellipsePath(ellipseOf(tail, tailAxes.map(frame.turn))) }],
     ["scarf", { d: arcOf(head, 1) }],
     ["scarf-back", { d: arcOf(head, -1) }],
+    ["scarf-stripes", { d: stripesOf(head, 1) }],
+    ["scarf-back-stripes", { d: stripesOf(head, -1) }],
     ["hat", { opacity: penguin.hat.worn ? 1 : 0, transform: hat.landed }],
     ["hat-cone", { d: hat.cone.whole }],
     ["hat-cone-lit", { d: hat.cone.lit }],
