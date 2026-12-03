@@ -67,7 +67,7 @@ const Honeypot = ({ onCarry }: HoneypotProps) => {
           alt="A halftone photo of a glass jar of honey with a wooden dipper"
           className="object-contain"
           fill
-          priority
+          loading="eager"
           src="/honeypot.png"
           unoptimized
         />
