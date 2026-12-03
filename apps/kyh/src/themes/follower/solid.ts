@@ -162,6 +162,26 @@ export const stepSpring = (spring: Spring, goal: number, rate: number, seconds: 
   spring.v = (spring.v - rate * pull * t) * decay;
 };
 
+/**
+ * Steps a loose spring `seconds` on toward `goal`: it overshoots and wobbles
+ * round it before it settles, as a hat does, `stiff` its pull and `damp` its
+ * drag. Stepped in small slices, so it holds steady at any frame rate.
+ */
+export const stepWobble = (
+  spring: Spring,
+  goal: number,
+  { damp, stiff }: { damp: number; stiff: number },
+  seconds: number,
+) => {
+  const slices = Math.ceil(Math.max(seconds, 0) / (1 / 120));
+  const dt = slices > 0 ? Math.min(seconds, 0.1) / slices : 0;
+
+  for (let slice = 0; slice < slices; slice += 1) {
+    spring.v += (stiff * (goal - spring.x) - damp * spring.v) * dt;
+    spring.x += spring.v * dt;
+  }
+};
+
 /** Steps an angle's spring toward `goal` the short way round. */
 export const stepAngle = (spring: Spring, goal: number, rate: number, seconds: number) => {
   const turn = Math.atan2(Math.sin(goal - spring.x), Math.cos(goal - spring.x));
