@@ -1,6 +1,6 @@
 import type { Token } from "#/app/showcase/_components/city/palette.ts";
 import type { Theme } from "../theme.ts";
-import { around, nthWeekday } from "../calendar.ts";
+import { around, dayOf, nthWeekday } from "../calendar.ts";
 import { namedConfetti } from "../theme.ts";
 import type { Art } from "../art.ts";
 
@@ -48,7 +48,12 @@ export const theme = {
     ...namedConfetti("orange", "gold"),
   ],
   corners: null,
-  days: (year) => around(nthWeekday(year, 11, 4, 4), 7, 4),
+  /** Ends by November 30th at the latest: December is Christmas's. */
+  days: (year) => {
+    const [from, to] = around(nthWeekday(year, 11, 4, 4), 7, 4);
+
+    return [from, Math.min(to, dayOf(year, 11, 30))] as const;
+  },
   drift: { kind: "leaves", pieces: [MAPLE_LEAF, RED_MAPLE_LEAF, OAK_LEAF, BIRCH_LEAF] },
   garland: null,
   glyph: MAPLE_GLYPH,

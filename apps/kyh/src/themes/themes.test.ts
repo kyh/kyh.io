@@ -20,8 +20,7 @@ test("the calendar picks each holiday's theme, and the default between them", ()
   assert.equal(on(2026, 11, 3), DEFAULT_THEME);
   assert.equal(on(2026, 11, 26), "thanksgiving");
   assert.equal(on(2026, 11, 30), "thanksgiving");
-  assert.equal(on(2026, 12, 4), DEFAULT_THEME);
-  assert.equal(on(2026, 12, 5), "christmas");
+  assert.equal(on(2026, 12, 1), "christmas");
   assert.equal(on(2026, 12, 31), "christmas");
 });
 
@@ -30,6 +29,17 @@ test("where two overlap, the one listed first runs", () => {
   assert.equal(on(2029, 2, 10), "valentines");
   assert.equal(on(2035, 3, 19), "stPatricks");
   assert.equal(on(2035, 3, 20), "easter");
+});
+
+test("Christmas runs all of December, even when Thanksgiving falls late", () => {
+  for (let year = 2024; year <= 2040; year += 1) {
+    for (let day = 1; day <= 31; day += 1) {
+      assert.equal(on(year, 12, day), "christmas", `${year}-12-${day}`);
+    }
+  }
+
+  assert.equal(on(2025, 11, 30), "thanksgiving");
+  assert.equal(on(2030, 11, 30), "thanksgiving");
 });
 
 test("each theme is whole: one id, its art, confetti, and only the default runs always, keeps the visitor's light or dark wears the sun or moon, and only it has nothing following the mouse", () => {
