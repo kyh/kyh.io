@@ -14,6 +14,7 @@ import {
   Render,
   Runner,
   Sleeping,
+  Vector,
   World,
 } from "matter-js";
 import { discoverEgg } from "#/easter-eggs/store.ts";
@@ -94,7 +95,7 @@ const createClickFigure = (isLight: boolean, clickX: number, clickY: number) => 
     }
   }
 
-  Body.setVelocity(body, { x: vx, y: vy });
+  Body.setVelocity(body, Vector.create(vx, vy));
 
   return { body, targetScale: Common.random(2.5, 4) };
 };
@@ -268,7 +269,7 @@ export const FigurePhysics = () => {
         }
 
         const bodies = Composite.allBodies(engineRef.current.world).filter((b) => !b.isStatic);
-        const clickedBodies = Query.point(bodies, { x, y });
+        const clickedBodies = Query.point(bodies, Vector.create(x, y));
 
         if (clickedBodies.length > 0) {
           return;

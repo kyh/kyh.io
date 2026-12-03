@@ -47,7 +47,10 @@ export const createCamera = (canvas: HTMLCanvasElement, onZoom: (zoom: number) =
 
   const place = () => {
     view.zoom = clamp(view.zoom, minZoom(), MAX_ZOOM);
-    [view.x, view.z] = withinReach(view.x, view.z, 4);
+    const [x, z] = withinReach(view.x, view.z, 4);
+
+    view.x = x;
+    view.z = z;
     const unit = PIXELS_PER_UNIT * view.zoom;
     camera.left = -size.width / 2 / unit;
     camera.right = size.width / 2 / unit;

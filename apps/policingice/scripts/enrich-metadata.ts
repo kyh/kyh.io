@@ -61,7 +61,7 @@ const MetadataSchema = z.object({
     .describe('City and state where incident occurred, e.g. "Minneapolis, MN"'),
 });
 
-type Incident = Awaited<ReturnType<typeof db.query.incidents.findMany>>[number] & {
+type Incident = typeof schema.incidents.$inferSelect & {
   videos: { url: string; platform: string }[];
 };
 

@@ -40,7 +40,15 @@ const ctx = await context({
 
 await ctx.watch();
 
-await Promise.race([once(process, "SIGINT"), once(process, "SIGTERM")]);
+const stop = new AbortController();
+
+for (const signal of ["SIGINT", "SIGTERM"] as const) {
+  process.once(signal, () => {
+    stop.abort();
+  });
+}
+
+await once(stop.signal, "abort");
 
 await ctx.dispose();
 

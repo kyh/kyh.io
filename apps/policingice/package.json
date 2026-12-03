@@ -18,12 +18,12 @@
     "with-env-remote": "ALLOW_REMOTE_DATABASE=1 dotenv -e .env.production.local --"
   },
   "dependencies": {
-    "@ai-sdk/xai": "^5.0.48",
+    "@ai-sdk/xai": "^5.0.54",
     "@base-ui/react": "catalog:",
     "@better-auth/drizzle-adapter": "catalog:",
     "@libsql/client": "catalog:",
     "@vercel/analytics": "catalog:",
-    "ai": "^7.0.179",
+    "ai": "^7.0.187",
     "better-auth": "catalog:",
     "cn": "catalog:",
     "drizzle-kit": "catalog:",
