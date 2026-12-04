@@ -105,7 +105,7 @@ export const searchIncidents = async (data: {
 
   const resultMap = new Map<
     number,
-    Awaited<ReturnType<typeof db.query.incidents.findMany>>[0] & {
+    typeof incidents.$inferSelect & {
       videos: (typeof videos.$inferSelect)[];
       _score: number;
     }
