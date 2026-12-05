@@ -86,7 +86,7 @@ const LEVEL_COLORS = Array.from({ length: DITHER_LEVELS }, (_, i) => {
   const q = i / (DITHER_LEVELS - 1);
   const lift = q ** 6 * 0.45;
 
-  return `#${toHex(TINT_R * q + lift)}${toHex(TINT_G * q + lift)}${toHex(TINT_B * q + lift)}`;
+  return `#${toHex(TINT_R * q + lift)}${toHex(TINT_G * q + lift)}${toHex(TINT_B * q + lift)}` as const;
 });
 
 type ProjectedVertex = [vx: number, vy: number, vz: number, sx: number, sy: number];
@@ -94,7 +94,7 @@ type ProjectedVertex = [vx: number, vy: number, vz: number, sx: number, sy: numb
 export interface Span {
   x: number;
   text: string;
-  color?: string;
+  color?: `#${string}` | undefined;
 }
 
 export interface Scanline {

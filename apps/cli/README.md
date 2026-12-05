@@ -1,6 +1,6 @@
 # CLI
 
-Personal CLI tool built with [Ink](https://github.com/vadimdemedes/ink) — a sci-fi
+Personal CLI tool built with [tui](https://tui-sdk.dev) — a sci-fi
 terminal dashboard (à la [edex-ui](https://github.com/GitSquared/edex-ui) /
 [dex-ui](https://github.com/seenaburns/dex-ui)) that presents projects, work,
 and contacts as a HUD of framed panels.
@@ -21,8 +21,8 @@ Keys: `↑↓`/`jk` navigate · `⏎` open · `C` comms · `Q`/`esc` quit.
 
 ## Stack
 
-- UI - [Ink](https://github.com/vadimdemedes/ink) + [React](https://react.dev/)
-- Build - [esbuild](https://esbuild.github.io/) bundles `src/` into one ESM file
+- UI - [tui](https://tui-sdk.dev): one `view(frame)` draws the whole screen from state each frame
+- Build - [esbuild](https://esbuild.github.io/) bundles `src/` into one ESM file for npm
 
 ## Development
 
@@ -31,10 +31,10 @@ pnpm install
 pnpm dev:cli
 ```
 
-`dev` (`scripts/dev.ts`) rebuilds `src/` with esbuild's watch mode and restarts the built `dist/index.js` after each build (Node runs no JSX). It needs a real TTY.
+`dev` is `node --watch src/index.ts`: Node runs the TypeScript, no build step. It needs a real TTY. `pnpm -F kyh test` drives the dashboard headlessly with tui's `createTestApp`.
 
 ## Distribution
 
-`npx kyh` installs a single pure-JS package that needs Node ≥ 22.
-`pnpm build` writes `dist/index.js`, and `ink` and `react` install as ordinary
-dependencies. Publishing happens from `apps/cli` via the repo `release` skill.
+`npx kyh` installs a single pure-JS package that needs Node ≥ 24.
+`pnpm build` writes `dist/index.js`, and `tui` (no dependencies of its own) installs
+as its one dependency. Publishing happens from `apps/cli` via the repo `release` skill.
