@@ -50,3 +50,4 @@ allowBuilds:
 minimumReleaseAge: 1440
 minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
+  - tui@0.2.0

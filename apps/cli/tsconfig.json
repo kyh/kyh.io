@@ -7,7 +7,6 @@
     "lib": ["ESNext"],
     "types": ["node"],
     "target": "ESNext",
-    "jsx": "react-jsx",
     "moduleResolution": "bundler"
   },
   "include": ["src", "scripts"],
