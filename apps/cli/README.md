@@ -22,7 +22,7 @@ Keys: `↑↓`/`jk` navigate · `⏎` open · `C` comms · `Q`/`esc` quit.
 ## Stack
 
 - UI - [tui](https://tui-sdk.dev): one `view(frame)` draws the whole screen from state each frame
-- Build - [esbuild](https://esbuild.github.io/) bundles `src/` into one ESM file for npm
+- Build - [scriptc](https://scriptc.dev) compiles `src/` to one native executable per platform; [esbuild](https://esbuild.github.io/) bundles the launcher and a JS fallback
 
 ## Development
 
@@ -35,6 +35,23 @@ pnpm dev:cli
 
 ## Distribution
 
-`npx kyh` installs a single pure-JS package that needs Node ≥ 24.
-`pnpm build` writes `dist/index.js`, and `tui` (no dependencies of its own) installs
-as its one dependency. Publishing happens from `apps/cli` via the repo `release` skill.
+`npx kyh` installs `kyh` and, of its optional dependencies, the one
+`@kyh/cli-<platform>` package npm picks for the machine: a native executable,
+so the dashboard needs no Node 24, starts in a few ms and runs in a few MB.
+
+- `pnpm build:native [platform…]` compiles `src/index.ts` with
+  [scriptc](https://scriptc.dev) into `dist/native/cli-<platform>/`, a
+  ready-to-publish package holding `bin/kyh`. The platforms are `darwin-arm64`,
+  `darwin-x64`, `linux-arm64`, `linux-x64` (static musl, so any distro) and
+  `win32-x64` (`scripts/platforms.ts`). scriptc links the other targets with
+  [zig](https://ziglang.org) 0.15 (`brew install zig`), so it needs zig on
+  PATH; `--host` builds only this machine's, with no zig. The compiler and its
+  runtime packs install once into `.cache/`, outside the workspace.
+- `pnpm build` stages `kyh` in `dist/npm/`: `bin/kyh.js` runs the native
+  binary and falls back to the JS bundle beside it (`bin/kyh-node.js`, Node ≥ 24) where none is installed.
+
+The source package is `private`; publishing happens from `dist/` via the repo
+`release` skill. `.github/workflows/cli-native.yml` cross-compiles every target
+on a pull request that touches `apps/cli`. scriptc compiles a subset of
+TypeScript: no default imports but JSON, no `Intl`, no dependency that needs a
+Node island.

@@ -1,0 +1,52 @@
+name: CLI native
+
+# Cross-compiles the kyh CLI for every platform it ships, on one Linux runner (scriptc links the
+# other targets with zig), so no macOS or Windows runner is ever billed. The release builds the
+# same way on the owner's machine (.claude/skills/release); this proves every target still builds.
+on:
+  pull_request:
+    paths:
+      - apps/cli/**
+      - pnpm-lock.yaml
+      - .github/workflows/cli-native.yml
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      TURBO_TELEMETRY_DISABLED: 1
+      ZIG_VERSION: 0.15.1
+    steps:
+      - uses: actions/checkout@v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/setup@v2.1.0
+        with:
+          cache: true
+
+      - name: Zig
+        run: |
+          curl -fsSL "https://ziglang.org/download/${ZIG_VERSION}/zig-x86_64-linux-${ZIG_VERSION}.tar.xz" | tar -xJ -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/zig-x86_64-linux-${ZIG_VERSION}" >> "$GITHUB_PATH"
+
+      - name: Build every platform
+        run: pnpm -F kyh build:native
+
+      - name: Smoke the Linux build
+        working-directory: apps/cli
+        run: |
+          file dist/native/*/bin/*
+          out=$(timeout 3 script -qec "stty cols 130 rows 48; dist/native/cli-linux-x64/bin/kyh" /dev/null < /dev/null || true)
+          grep -q "PERSONAL TERMINAL" <<< "$out"
+
+      - name: Pack
+        working-directory: apps/cli/dist/native
+        run: for dir in */; do (cd "$dir" && npm pack --pack-destination ..); done

@@ -18,7 +18,7 @@ Cut new npm versions of the publishable packages in this repo.
 - All are public (`publishConfig.access: "public"`).
 - `kyh` (the CLI) and `@kyh/skills` have a `build` script; `@kyh/tsconfig` publishes its files as-is — no build.
 - **skills** compiles `src/*.ts` to `dist/` with `tsc` (`prepack` runs it, so `pnpm publish` always ships a fresh build); `bin` is `dist/cli.js`.
-- **cli** is one pure-JS package: `pnpm build` (esbuild) bundles `src/` into `apps/cli/dist/index.js` with `ink` and `react` left as runtime `dependencies`, and `files` limits the tarball to `dist/` + `CHANGELOG.md`. It publishes from `apps/cli` like the others.
+- **cli** publishes six packages from `apps/cli/dist/`, never from `apps/cli` (its source manifest is `private`): `pnpm build:native` writes one `@kyh/cli-<platform>` per platform to `dist/native/cli-<platform>/` (scriptc, cross-linked with zig 0.15: `zig version` must answer, else `brew install zig`), and `pnpm build` stages `kyh` in `dist/npm/`, a launcher that names all five as `optionalDependencies` at the same version.
 - Many internal apps (`@repo/*`) consume `@kyh/tsconfig` via the workspace catalog. Rolling a new version out to **other repos'** catalogs is a separate concern — see the global `publish-and-sync-packages` skill. This skill is npm-only and does not touch downstream consumers.
 - Current branch: !`git -C "${CLAUDE_PROJECT_DIR}" rev-parse --abbrev-ref HEAD`
 - Working tree: !`git -C "${CLAUDE_PROJECT_DIR}" status --short`
@@ -55,7 +55,7 @@ Run in parallel:
 
 For each remaining unit, edit `version` in its `package.json`(s), keeping semver:
 
-- **cli**: `apps/cli/package.json`
+- **cli**: `apps/cli/package.json` (the platform packages take this version at build)
 - **skills**: `packages/skills/package.json`
 - **configs**: `packages/typescript/package.json`
 
@@ -80,6 +80,7 @@ Terse bullets — sacrifice grammar for concision. If unsure, show the proposed 
 - `pnpm install` from repo root — defensive; deps may be unlinked after a pull.
 - `cli` and `skills` have a `build` script — force a clean build:
   - `pnpm --filter <name> build`
+  - **cli** also: `pnpm -F kyh build:native` (all five platforms; a few minutes)
 - `configs` has no build — skip.
 
 ### 5. Publish
@@ -90,7 +91,7 @@ For each remaining unit, from each package's directory:
 pnpm publish --access public --no-git-checks
 ```
 
-- For **cli**, run `pnpm pack --dry-run` in `apps/cli` first: the tarball must hold only `dist/index.js`, `package.json`, `CHANGELOG.md`, `README.md` and `LICENSE`.
+- For **cli**, use `npm publish --access public` (the staged dirs are not workspace packages), platform packages first since `kyh` names them: each `apps/cli/dist/native/cli-*/`, then `apps/cli/dist/npm/`. `npm pack --dry-run` in `dist/npm` first: it must hold only `bin/kyh.js`, `bin/kyh-node.js`, `package.json`, `CHANGELOG.md`, `README.md` and `LICENSE`. Verify each `@kyh/cli-*` too in step 6.
 - `--no-git-checks` because we commit + tag _after_ publish, so we never tag a commit for a publish that failed.
 
 ### 6. Verify

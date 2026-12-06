@@ -1,5 +1,10 @@
 # kyh
 
+## Unreleased
+
+- Rebuilt on tui instead of Ink + React
+- Native binaries again, compiled with scriptc: `@kyh/cli-{darwin-arm64,darwin-x64,linux-arm64,linux-x64,win32-x64}`, picked by npm; linux builds are static musl, so the `-musl` packages are gone. Launcher falls back to the JS build (Node ≥ 24)
+
 ## 0.4.1 — 2026-10-29
 
 - projects: add Commuting Clawders and IdleBiz
