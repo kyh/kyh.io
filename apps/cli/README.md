@@ -44,7 +44,7 @@ so the dashboard needs no Node 24, starts in a few ms and runs in a few MB.
   ready-to-publish package holding `bin/kyh`. The platforms are `darwin-arm64`,
   `darwin-x64`, `linux-arm64`, `linux-x64` (static musl, so any distro) and
   `win32-x64` (`scripts/platforms.ts`). scriptc links the other targets with
-  [zig](https://ziglang.org) 0.14 (`brew install zig@0.14`; 0.15 breaks the musl link), so it needs zig on
+  [zig](https://ziglang.org) 0.16 (scriptc 0.5's runtime packs are built with it; other versions fail the musl or Windows link), so it needs zig on
   PATH; `--host` builds only this machine's, with no zig. The compiler and its
   runtime packs install once into `.cache/`, outside the workspace.
 - `pnpm build` stages `kyh` in `dist/npm/`: `bin/kyh.js` runs the native
