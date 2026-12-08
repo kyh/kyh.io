@@ -502,13 +502,18 @@ html[data-tint] {
 /* What's strung along the top of the page in a theme that has it
    (src/themes/garland.tsx): Christmas lights on a dipping wire, drawn as
    the theme's art is, in the showcase town's festive colors
-   (city/palette.ts). The bulbs twinkle in a few groups, each its own layer
-   dimming on opacity alone, so the twinkling costs the page nothing. Like
-   the webs they hang from the top of the page, not the screen, so they
-   scroll away with it, and pause once they have. */
+   (city/palette.ts): C9 bulbs in flat faces and ink, the side from the light
+   darker and dotted, a hot core where the filament is, a ribbed socket. Each
+   lit bulb spills a soft pool of its color onto the page behind everything.
+   The bulbs twinkle in a few groups, each its own layer dimming on opacity
+   alone, so the twinkling costs the page nothing: a lit bulb and its glow
+   fade out together over the same bulb unlit. Like the webs they hang from
+   the top of the page, not the screen, so they scroll away with it, and
+   pause once they have. */
 .theme-garland {
   --wire: #3d4943;
-  --cap: #a9b0b3;
+  --socket: #327447;
+  --glow: 0.45;
   --light-0: #d93a3a;
   --light-1: #3f8f55;
   --light-2: #e8b22e;
@@ -518,13 +523,13 @@ html[data-tint] {
   top: 0;
   right: 0;
   left: 0;
-  z-index: 5;
   overflow: hidden;
   pointer-events: none;
 
   [data-theme="dark"] & {
     --wire: #a9bab3;
-    --cap: #3a464c;
+    --socket: #2f6b42;
+    --glow: 1;
     --light-0: #ff5a52;
     --light-1: #4fae68;
     --light-2: #ffc94a;
@@ -535,6 +540,24 @@ html[data-tint] {
   @media (width < 40rem) {
     zoom: 0.75;
   }
+}
+
+.theme-garland-glow,
+.theme-garland-lights {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+}
+
+.theme-garland-glow {
+  bottom: 0;
+  z-index: -1;
+  opacity: var(--glow);
+}
+
+.theme-garland-lights {
+  z-index: 5;
 }
 
 .theme-garland-layer {
@@ -568,7 +591,8 @@ html[data-tint] {
   stroke-width: 1.2;
 }
 
-.light {
+.light,
+.light-glow-stop {
   --light: var(--light-0);
 
   &[data-color="1"] {
@@ -585,30 +609,54 @@ html[data-tint] {
   }
 }
 
-.light-bulb {
+.light-glow-stop {
+  stop-color: var(--light);
+}
+
+.light-lit {
   fill: var(--light);
 }
 
-/* The bulb's side turned from the light: its own color, darker. */
-.light-shade {
-  fill: color-mix(in oklch, var(--light) 78%, black);
+/* The bulb's side turned from the light: its own color, darker, dotted. */
+.light-lit-shade {
+  fill: color-mix(in oklch, var(--light) 80%, black);
+}
+
+/* Where the filament burns: the glass's color, nearly white. */
+.light-core {
+  fill: color-mix(in oklch, var(--light) 45%, white);
+}
+
+/* The same glass with the bulb off, dark and barely tinted. */
+.light-unlit {
+  fill: color-mix(in oklch, var(--light) 40%, #1c2420);
+}
+
+.light-unlit-shade {
+  fill: color-mix(in oklch, var(--light) 28%, #141a17);
 }
 
 .light-ink,
-.light-cap {
+.light-socket-ribs {
+  fill: none;
   stroke: var(--wire);
   stroke-width: 0.8;
+  stroke-linejoin: round;
 }
 
-.light-ink {
-  fill: none;
+.light-socket-ribs {
+  stroke-width: 0.6;
 }
 
-.light-cap {
-  fill: var(--cap);
+.light-socket {
+  fill: var(--socket);
 }
 
-/* Most of the time lit; now and then it dims and comes back. */
+.light-socket-shade {
+  fill: color-mix(in oklch, var(--socket) 75%, black);
+}
+
+/* Most of the time lit; now and then it goes out and comes back. */
 @keyframes light-twinkle {
   0%,
   55%,
@@ -616,7 +664,7 @@ html[data-tint] {
     opacity: 1;
   }
   75% {
-    opacity: 0.3;
+    opacity: 0.12;
   }
 }
 
