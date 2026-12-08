@@ -17,7 +17,7 @@ https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
 ## Applications
 
-One-click install for the core apps: [whatshouldiinstall.com](https://whatshouldiinstall.com/?apps=raycast,google-chrome,zed,claude,cleanshot,chatgpt,spotify,figma)
+One Homebrew command for the core apps: [whatshouldiinstall.com](https://whatshouldiinstall.com/?apps=raycast,google-chrome,zed,claude,cleanshot,chatgpt,spotify,figma)
 
 - Editors: Zed
 - Dev Tools: Claude, Codex, Android Studio, Xcode
