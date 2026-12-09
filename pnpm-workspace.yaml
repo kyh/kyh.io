@@ -5,7 +5,7 @@ packages:
 
 catalog:
   "@base-ui/react": ^1.9.0
-  "@better-auth/drizzle-adapter": ^1.7.29
+  "@better-auth/drizzle-adapter": ^1.7.30
   "@libsql/client": ^0.18.0
   "@tailwindcss/forms": ^0.5.11
   "@tailwindcss/postcss": ^4.3.5
@@ -17,13 +17,13 @@ catalog:
   "@vercel/analytics": ^2.0.1
   "@vercel/blob": ^2.9.0
   "@vitejs/plugin-react": ^6.3.1
-  better-auth: ^1.7.29
+  better-auth: ^1.7.30
   cn: ^0.5.2
   drizzle-kit: 1.0.0-rc.6
   drizzle-orm: 1.0.0-rc.6
-  lucide-react: ^1.86.0
-  motion: ^14.14.0
-  next: ^16.5.0
+  lucide-react: ^1.88.0
+  motion: ^15.0.1
+  next: ^16.5.1
   postcss: ^8.5.34
   react: ^19.3.1
   react-dom: ^19.3.1
@@ -49,4 +49,3 @@ allowBuilds:
 # satisfies the range, which a pinned or freshly bumped range always hits.
 minimumReleaseAge: 1440
 minimumReleaseAgeExcludePrune: true
-minimumReleaseAgeExclude:
