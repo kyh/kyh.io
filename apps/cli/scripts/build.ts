@@ -11,7 +11,9 @@ const packageRoot = path.resolve(import.meta.dirname, "..");
 const dist = path.join(packageRoot, "dist");
 const staged = path.join(dist, "npm");
 
-rmSync(dist, { force: true, recursive: true });
+for (const output of [staged, path.join(dist, "index.js"), path.join(dist, "launcher.js")]) {
+  rmSync(output, { force: true, recursive: true });
+}
 
 await build({
   bundle: true,
