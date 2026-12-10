@@ -31,6 +31,11 @@ export const profile = {
 
 export const projects: Item[] = [
   {
+    description: "A curated collection of components that spark joy",
+    title: "UICapsule",
+    url: "https://www.uicapsule.com",
+  },
+  {
     description: "A game studio for your agent",
     title: "Vibedgames",
     url: "https://www.vibedgames.com",
@@ -41,14 +46,10 @@ export const projects: Item[] = [
     url: "https://www.yourssincerely.org",
   },
   {
-    description: "A curated collection of components that spark joy",
-    title: "UICapsule",
-    url: "https://www.uicapsule.com",
-  },
-  {
-    description: "Initialize your technical team",
-    title: "Founding",
-    url: "https://www.founding.so",
+    description:
+      "Search the web like a database. Query and transform scattered web information into structured datasets",
+    title: "Dataembed",
+    url: "https://www.dataembed.com",
   },
   {
     description: "An artificially intelligent operating system",
@@ -56,15 +57,14 @@ export const projects: Item[] = [
     url: "https://www.inteligir.com",
   },
   {
-    description:
-      "Search the web like a database. Query and transform scattered web information into structured datasets",
-    title: "Dataembed",
-    url: "https://www.dataembed.com",
-  },
-  {
     description: "Research into the data between people",
     title: "Edgestories",
     url: "https://www.edgestories.com",
+  },
+  {
+    description: "Initialize your technical team",
+    title: "Founding",
+    url: "https://www.founding.so",
   },
   {
     description:

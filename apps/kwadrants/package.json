@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "cn": "catalog:",
-    "konva": "^10.12.0",
+    "konva": "^10.13.0",
     "lucide-react": "catalog:",
     "motion": "catalog:",
     "react": "catalog:",

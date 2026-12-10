@@ -14,6 +14,15 @@ export interface ProjectType {
 
 export const projects: ProjectType[] = [
   {
+    colors: ["#fe5c28"],
+    description: "A curated collection of components that spark joy",
+    favicon: getPublicFaviconUrl("uicapsule-c.png"),
+    slug: "uicapsule",
+    title: "UICapsule",
+    type: "project",
+    url: "https://www.uicapsule.com",
+  },
+  {
     colors: ["#c1272d", "#8e1b20", "#e2474c", "#5c1014"],
     description: "A game studio for your agent",
     favicon: getPublicFaviconUrl("vibedgames-c.png"),
@@ -32,22 +41,14 @@ export const projects: ProjectType[] = [
     url: "https://www.yourssincerely.org",
   },
   {
-    colors: ["#fe5c28"],
-    description: "A curated collection of components that spark joy",
-    favicon: getPublicFaviconUrl("uicapsule-c.png"),
-    slug: "uicapsule",
-    title: "UICapsule",
+    colors: ["#4b2e6b", "#6a3d9a", "#8e6bbf", "#b59ad8", "#5a3a7e", "#7d4fb0", "#3d2459"],
+    description:
+      "Search the web like a database. Query and transform scattered web information into structured datasets",
+    favicon: getPublicFaviconUrl("dataembed-1-c.png"),
+    slug: "dataembed",
+    title: "Dataembed",
     type: "project",
-    url: "https://www.uicapsule.com",
-  },
-  {
-    colors: ["#13778f"],
-    description: "Initialize your technical team",
-    favicon: getPublicFaviconUrl("founding-c.png"),
-    slug: "founding",
-    title: "Founding",
-    type: "venture",
-    url: "https://www.founding.so",
+    url: "https://www.dataembed.com",
   },
   {
     colors: ["#2b2d2e"],
@@ -59,16 +60,6 @@ export const projects: ProjectType[] = [
     url: "https://www.inteligir.com",
   },
   {
-    colors: ["#4b2e6b", "#6a3d9a", "#8e6bbf", "#b59ad8", "#5a3a7e", "#7d4fb0", "#3d2459"],
-    description:
-      "Search the web like a database. Query and transform scattered web information into structured datasets",
-    favicon: getPublicFaviconUrl("dataembed-1-c.png"),
-    slug: "dataembed",
-    title: "Dataembed",
-    type: "project",
-    url: "https://www.dataembed.com",
-  },
-  {
     colors: ["#58847b"],
     description: "Research into the data between people",
     favicon: getPublicFaviconUrl("edgestories-1-c.png"),
@@ -76,6 +67,15 @@ export const projects: ProjectType[] = [
     title: "Edgestories",
     type: "project",
     url: "https://www.edgestories.com",
+  },
+  {
+    colors: ["#13778f"],
+    description: "Initialize your technical team",
+    favicon: getPublicFaviconUrl("founding-c.png"),
+    slug: "founding",
+    title: "Founding",
+    type: "venture",
+    url: "https://www.founding.so",
   },
   {
     colors: ["#207e56"],
