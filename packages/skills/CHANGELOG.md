@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 — 2026-12-09
+
+- installer rewritten in TS, built to `dist/` (bin `dist/cli.js`); zod-parsed manifest + external-skills.json
+- drop own `pr`, `sync-conventions`, `update-all` (install prunes them)
+- sync emil dev pack (animate, ask-emil, find-animation-opportunities, improve-animations) + shadcn
+- all stable mattpocock engineering + productivity skills (implement-spec, pr, retro, wizard, to-questionnaire, wait-what, writing-for-agents)
+- cut sandbox x3, cloudflare-one x2, email-service, better-* x3, mattpocock code-review
+- CLAUDE.md: no prose comments (lint-enforced), no annotated return types
+
 ## 0.2.3 — 2026-11-11
 
 - CLAUDE.md: build features in, don't bolt on; propose the refactor first when clean needs one
