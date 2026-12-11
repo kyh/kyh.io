@@ -1,4 +1,4 @@
-import { absoluteUrl, personDescription, portfolioProfile, siteConfig } from "#/lib/config.ts";
+import { absoluteUrl, personDescription, siteConfig } from "#/lib/config.ts";
 import { workHistory } from "#/lib/data.ts";
 import type { SiteVideo } from "#/lib/page-metadata.ts";
 import { social } from "#/lib/social.ts";
@@ -94,7 +94,7 @@ export const buildStructuredData = () =>
         ],
         mainEntityOfPage: absoluteUrl("/about"),
         name: siteConfig.name,
-        sameAs: [...sameAs, portfolioProfile],
+        sameAs,
         url: siteConfig.url,
         worksFor: {
           "@type": "Organization",
