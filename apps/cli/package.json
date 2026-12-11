@@ -1,36 +1,27 @@
 {
   "name": "kyh",
   "version": "0.4.1",
+  "private": true,
   "description": "Personal CLI tool",
-  "bin": {
-    "kyh": "./dist/index.js"
-  },
-  "files": [
-    "dist",
-    "CHANGELOG.md"
-  ],
   "type": "module",
-  "publishConfig": {
-    "access": "public"
-  },
   "scripts": {
     "build": "node scripts/build.ts",
-    "dev": "node scripts/dev.ts",
+    "build:native": "node scripts/build-native.ts",
+    "dev": "node --watch src/index.ts",
+    "test": "node --test \"src/**/*.test.ts\"",
     "clean": "rm -rf dist node_modules",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "ink": "^8.0.0",
-    "react": "catalog:"
+    "tui": "^0.2.0"
   },
   "devDependencies": {
     "@kyh/tsconfig": "workspace:^",
     "@types/node": "catalog:",
-    "@types/react": "catalog:",
     "esbuild": "^0.28.2",
     "typescript": "catalog:"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   }
 }
