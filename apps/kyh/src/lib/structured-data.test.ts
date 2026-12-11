@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import test from "node:test";
 
 import { THEMES } from "#/themes/index.ts";
-import { absoluteUrl, siteConfig } from "./config.ts";
+import { absoluteUrl, personDescription, portfolioProfile, siteConfig } from "./config.ts";
 import { siteVideoFor } from "./page-metadata.ts";
 import {
   buildStructuredData,
@@ -30,8 +30,10 @@ test("declares the identity types an agent resolves against", () => {
 test("the Person node carries name, description, url and profiles", () => {
   assert.equal(person.name, siteConfig.name);
   assert.equal(person.url, siteConfig.url);
-  assert.ok(person.description.length > 20);
-  assert.equal(person.sameAs.length, 4);
+  assert.equal(person.description, personDescription);
+  assert.ok(person.description.length < 280);
+  assert.equal(person.sameAs.length, 5);
+  assert.ok(person.sameAs.includes(portfolioProfile));
   assert.equal(person.jobTitle, "Technical Staff");
   assert.equal(person.worksFor.name, "Sequoia Capital");
 });

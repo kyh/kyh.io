@@ -1,4 +1,4 @@
-import { absoluteUrl, siteConfig } from "#/lib/config.ts";
+import { absoluteUrl, personDescription, portfolioProfile, siteConfig } from "#/lib/config.ts";
 import { workHistory } from "#/lib/data.ts";
 import type { SiteVideo } from "#/lib/page-metadata.ts";
 import { social } from "#/lib/social.ts";
@@ -81,7 +81,7 @@ export const buildStructuredData = () =>
         "@id": PERSON_ID,
         "@type": "Person",
         alternateName: ["Kai", "Kai-Yu Hsu", "Kai Yu Hsu", "Kai Hsu", siteConfig.shortName],
-        description: siteConfig.description,
+        description: personDescription,
         email: `mailto:${siteConfig.email}`,
         image: `${siteConfig.url}/og.jpg`,
         jobTitle: currentRole?.role ?? "Software Engineer",
@@ -94,7 +94,7 @@ export const buildStructuredData = () =>
         ],
         mainEntityOfPage: absoluteUrl("/about"),
         name: siteConfig.name,
-        sameAs,
+        sameAs: [...sameAs, portfolioProfile],
         url: siteConfig.url,
         worksFor: {
           "@type": "Organization",

@@ -4,7 +4,7 @@ import { ScrambleText } from "#/components/animate-text.tsx";
 import { Logo } from "#/components/icons.tsx";
 import { Link } from "#/components/link.tsx";
 import { Section, SectionHeading, Separator, SubHeading } from "#/components/section.tsx";
-import { siteConfig } from "#/lib/config.ts";
+import { portfolioProfile, siteConfig } from "#/lib/config.ts";
 import { todaysPageMetadata } from "#/lib/todays-video.ts";
 import { getPublicAssetUrl } from "#/lib/public-assets.ts";
 import { ThemeHat } from "#/themes/hat.tsx";
@@ -32,6 +32,7 @@ export const generateMetadata = async () =>
 
 const Page = () => (
   <div className="relative isolate min-h-screen px-6 pt-30 pb-64">
+    <link rel="me" href={portfolioProfile} />
     <div className="relative z-10 mx-auto flex w-full flex-col gap-10 sm:w-[560px]">
       <header className="flex items-center justify-between gap-2 py-4">
         <div
