@@ -86,9 +86,9 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => (
   <html lang="en" className={GeistSans.className} suppressHydrationWarning>
     <head>
       <ThemeScript />
+      <JsonLd />
     </head>
     <body>
-      <JsonLd />
       <VideoJsonLd />
       <Providers>
         <div className="blur-header" aria-hidden="true" />

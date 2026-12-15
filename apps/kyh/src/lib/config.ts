@@ -12,6 +12,10 @@ export const siteConfig = {
   url: process.env.NODE_ENV === "development" ? "http://localhost:3000" : "https://www.kyh.io",
 };
 
+/** Kai's one-line self-description, taken from the home page's intro. */
+export const personDescription =
+  "I enjoy creating things for the internet. By day, I get to do that through investing, advising, and building products you may not have heard of, yet.";
+
 export interface SiteRoute {
   path: string;
   title: string;
