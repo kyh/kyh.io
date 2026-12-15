@@ -1,14 +1,26 @@
-import { exec } from "node:child_process";
+import { spawn } from "node:child_process";
 import { platform } from "node:os";
 
-const OPEN_COMMANDS: Partial<Record<NodeJS.Platform, string>> = {
-  darwin: "open",
-  win32: "start",
+import { truncate } from "tui";
+
+const opener = (url: string) => {
+  const os = platform();
+
+  if (os === "darwin") {
+    return { args: [url], command: "open" };
+  }
+
+  if (os === "win32") {
+    return { args: ["/c", "start", "", url], command: "cmd" };
+  }
+
+  return { args: [url], command: "xdg-open" };
 };
 
 export const openUrl = (url: string) => {
-  const cmd = OPEN_COMMANDS[platform()] ?? "xdg-open";
-  exec(`${cmd} "${url}"`);
+  const { command, args } = opener(url);
+
+  spawn(command, args, { detached: true, stdio: "ignore" }).unref();
 };
 
 export const hostFromUrl = (url: string) => {
@@ -23,23 +35,8 @@ export const hostFromUrl = (url: string) => {
   }
 };
 
-export const truncate = (text: string, width: number) => {
-  if (width <= 0) {
-    return "";
-  }
-
-  if (text.length <= width) {
-    return text;
-  }
-
-  if (width <= 1) {
-    return text.slice(0, width);
-  }
-
-  return `${text.slice(0, width - 1)}…`;
-};
-
-export const pad = (text: string, width: number) => truncate(text, width).padEnd(width);
+export const pad = (text: string, width: number) =>
+  width <= 0 ? "" : truncate(text, width).padEnd(width);
 
 const pad2 = (n: number) => n.toString().padStart(2, "0");
 
@@ -54,27 +51,3 @@ export const formatUptime = (ms: number) => {
 
 export const formatClock = (date: Date) =>
   `${pad2(date.getHours())}:${pad2(date.getMinutes())}:${pad2(date.getSeconds())}`;
-
-export const wrapText = (text: string, width: number) => {
-  const words = text.split(" ");
-  const lines: string[] = [];
-  let currentLine = "";
-
-  for (const word of words) {
-    if (currentLine.length + word.length + 1 <= width) {
-      currentLine += (currentLine ? " " : "") + word;
-    } else {
-      if (currentLine) {
-        lines.push(currentLine);
-      }
-
-      currentLine = word;
-    }
-  }
-
-  if (currentLine) {
-    lines.push(currentLine);
-  }
-
-  return lines;
-};

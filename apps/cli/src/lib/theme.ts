@@ -1,3 +1,5 @@
+import type { Color, StyleInput } from "tui";
+
 export const color = {
   accent: "#5EEAD4",
   accentDim: "#2F6F63",
@@ -17,4 +19,13 @@ export const panelBorder = {
   horizontal: "─",
   topLeft: "┌",
   topRight: "┐",
+  vertical: "│",
 } as const;
+
+/** A style on the dashboard's black background. */
+export const tone = (fg: Color, extra: StyleInput = {}) =>
+  ({ bg: color.bg, fg, ...extra }) satisfies StyleInput;
+
+/** A style on the highlighted row's accent background. */
+export const picked = (fg: Color = color.black, extra: StyleInput = {}) =>
+  ({ bg: color.accent, fg, ...extra }) satisfies StyleInput;
