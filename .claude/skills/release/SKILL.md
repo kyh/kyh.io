@@ -103,9 +103,9 @@ git accepts `@` in tag names (e.g. `@kyh/skills@0.2.0`).
 
 ### 6. Watch and verify
 
-`gh run list --workflow publish.yml --limit 3`, then `gh run watch <id> --exit-status` for each tag's run. Once green, `npm view <pkg> dist-tags` must show the new version (for **cli**, also `npm view @kyh/cli-darwin-arm64 version`). Registry can lag; retry once after `sleep 5` before flagging.
+`gh run list --workflow publish.yml --limit 3`, then `gh run watch <id> --exit-status` for each tag's run. Once green, `npm view <pkg> dist-tags` must show the new version (for **cli**, also `npm view @kyh/cli-darwin-arm64@<version> version`, which a prerelease under `next` also answers). Registry can lag; retry once after `sleep 5` before flagging.
 
-A red run publishes nothing past its failure. Fix forward: if the cause is in CI or on npm (a missing trusted publisher), fix it and `gh run rerun <id>`; already-published packages are skipped. If the cause is in the release commit, delete the unpublished tag (`git push origin :refs/tags/<tag> && git tag -d <tag>`), fix on main, and tag again.
+A red run publishes nothing past its failure, but a native package's run may already have published some platform packages before it. If the cause is in CI or on npm (a missing trusted publisher), fix it and `gh run rerun <id>`; already-published packages are skipped, and the rerun builds from the same commit. If the cause is in the release commit, check `npm view <each package of that release>@<version> version` first: only if none answers may you delete the tag (`git push origin :refs/tags/<tag> && git tag -d <tag>`), fix on main, and tag the same version again. If any answers, that version is spent, since a retag would skip it and ship a mix of two commits' builds: fix on main and cut the next patch.
 
 ### 7. Report
 
