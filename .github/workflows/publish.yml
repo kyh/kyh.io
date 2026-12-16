@@ -67,12 +67,6 @@ jobs:
             echo "dist-tag=$dist_tag"
           } >> "$GITHUB_OUTPUT"
 
-      # Trusted publishing needs npm >= 11.5.1; the runtime pnpm installs ships without npm.
-      - name: npm
-        run: |
-          pnpm add -g npm@12.2.3
-          test "$(npm --version)" = 12.2.3
-
       - name: Zig
         if: steps.tag.outputs.name == 'kyh'
         run: |
@@ -106,6 +100,13 @@ jobs:
           os.kill(pid, signal.SIGKILL)
           sys.exit(0 if b"PERSONAL TERMINAL" in out else f"No first frame: {out[-2000:]!r}")
           PY
+
+      # Trusted publishing needs npm >= 11.5.1; the runtime pnpm installs ships without npm. Only
+      # after the build: npm 12 blocks install scripts, and build:native's scriptc install runs one.
+      - name: npm
+        run: |
+          pnpm add -g npm@12.2.3
+          test "$(npm --version)" = 12.2.3
 
       - name: Publish
         env:
