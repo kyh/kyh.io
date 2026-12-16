@@ -10,6 +10,9 @@ workflows:
         - 'actions/checkout@v6.1.0'
         - 'github/gh-actions-lock@verify/v0.5.1'
         - 'pnpm/setup@v2.1.0'
+    '.github/workflows/publish.yml':
+        - 'actions/checkout@v6.1.0'
+        - 'pnpm/setup@v2.1.0'
 dependencies:
     'actions/checkout@v6.1.0':
         ref: 'v6.1.0'

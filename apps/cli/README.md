@@ -50,8 +50,9 @@ so the dashboard needs no Node 24, starts in a few ms and runs in a few MB.
 - `pnpm build` stages `kyh` in `dist/npm/`: `bin/kyh.js` runs the native
   binary and falls back to the JS bundle beside it (`bin/kyh-node.js`, Node ≥ 24) where none is installed.
 
-The source package is `private`; publishing happens from `dist/` via the repo
-`release` skill. `.github/workflows/cli-native.yml` cross-compiles every target
-on a pull request that touches `apps/cli`. scriptc compiles a subset of
+The source package is `private`; a pushed `kyh@<version>` tag publishes from
+`dist/` (`.github/workflows/publish.yml`, prepared by the repo `release` skill).
+`.github/workflows/cli-native.yml` cross-compiles every target on a pull request
+that touches `apps/cli`. scriptc compiles a subset of
 TypeScript: no default imports but JSON, no `Intl`, no dependency that needs a
 Node island.

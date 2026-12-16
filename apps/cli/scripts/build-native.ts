@@ -102,6 +102,11 @@ const writePackage = (platform: Platform) => {
         name: `@kyh/cli-${platform}`,
         os: [os],
         publishConfig: { access: "public" },
+        repository: {
+          directory: "apps/cli",
+          type: "git",
+          url: "git+https://github.com/kyh/kyh.io.git",
+        },
         version: packageJson.version,
       },
       null,
