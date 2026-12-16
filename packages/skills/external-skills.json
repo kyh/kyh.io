@@ -60,7 +60,8 @@
       "web-perf",
       "workers-best-practices",
       "wrangler"
-    ]
+    ],
+    "janestreet/agent_skills": ["socratic-tutor"]
   },
   "unmanaged": ["generate", "image-to-threejs", "synced"]
 }
