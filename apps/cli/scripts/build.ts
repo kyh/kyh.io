@@ -54,6 +54,11 @@ writeFileSync(
         Object.keys(PLATFORMS).map((platform) => [`@kyh/cli-${platform}`, packageJson.version]),
       ),
       publishConfig: { access: "public" },
+      repository: {
+        directory: "apps/cli",
+        type: "git",
+        url: "git+https://github.com/kyh/kyh.io.git",
+      },
       type: "module",
       version: packageJson.version,
     },

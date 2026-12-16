@@ -1,0 +1,139 @@
+name: Publish
+
+# Pushing a tag `<npm name>@<version>` publishes that package at that version, from the tagged
+# commit, over npm trusted publishing: OIDC, no token, provenance attached. The tag must name a
+# commit on main whose package.json carries that version; a version already on npm is skipped, so
+# a failed run can be re-run. `kyh` builds on a Mac runner the way it builds on the owner's Mac
+# (scriptc cross-links every platform with zig), and its darwin-arm64 binary must draw its first
+# frame before anything ships.
+on:
+  push:
+    tags:
+      - "kyh@*"
+      - "@kyh/skills@*"
+      - "@kyh/tsconfig@*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  publish:
+    runs-on: ${{ startsWith(github.ref_name, 'kyh@') && 'macos-latest' || 'ubuntu-latest' }}
+    # npm's trusted publisher names this environment: no other job can publish.
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TURBO_TELEMETRY_DISABLED: 1
+      TAG: ${{ github.ref_name }}
+      ZIG_VERSION: 0.16.0
+    steps:
+      - uses: actions/checkout@v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: pnpm/setup@v2.1.0
+        with:
+          cache: true
+
+      - name: Resolve the tag
+        id: tag
+        run: |
+          name="${TAG%@*}"
+          version="${TAG##*@}"
+          case "$name" in
+            kyh) dir=apps/cli ;;
+            @kyh/skills) dir=packages/skills ;;
+            @kyh/tsconfig) dir=packages/typescript ;;
+            *) echo "::error::$TAG names no package this repo publishes"; exit 1 ;;
+          esac
+          manifest="$(node -p "const p = require('./$dir/package.json'); p.name + '@' + p.version")"
+          if [ "$manifest" != "$TAG" ]; then
+            echo "::error::Tag $TAG, but $dir/package.json is $manifest"; exit 1
+          fi
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::$TAG is not on main"; exit 1
+          fi
+          case "$version" in *-*) dist_tag=next ;; *) dist_tag=latest ;; esac
+          {
+            echo "name=$name"
+            echo "dir=$dir"
+            echo "version=$version"
+            echo "dist-tag=$dist_tag"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Zig
+        if: steps.tag.outputs.name == 'kyh'
+        run: |
+          curl -fsSL "https://ziglang.org/download/${ZIG_VERSION}/zig-aarch64-macos-${ZIG_VERSION}.tar.xz" | tar -xJ -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/zig-aarch64-macos-${ZIG_VERSION}" >> "$GITHUB_PATH"
+
+      - name: Build every platform
+        if: steps.tag.outputs.name == 'kyh'
+        run: |
+          pnpm -F kyh build:native
+          pnpm -F kyh build
+          file apps/cli/dist/native/*/bin/*
+
+      - name: Smoke the darwin-arm64 build
+        if: steps.tag.outputs.name == 'kyh'
+        run: |
+          python3 - apps/cli/dist/native/cli-darwin-arm64/bin/kyh <<'PY'
+          import fcntl, os, pty, select, signal, struct, sys, termios, time
+          pid, fd = pty.fork()
+          if pid == 0:
+              fcntl.ioctl(0, termios.TIOCSWINSZ, struct.pack("HHHH", 48, 130, 0, 0))
+              os.execv(sys.argv[1], sys.argv[1:])
+          out = b""
+          deadline = time.time() + 5
+          while time.time() < deadline and b"PERSONAL TERMINAL" not in out:
+              if select.select([fd], [], [], 0.2)[0]:
+                  try:
+                      out += os.read(fd, 65536)
+                  except OSError:
+                      break
+          os.kill(pid, signal.SIGKILL)
+          sys.exit(0 if b"PERSONAL TERMINAL" in out else f"No first frame: {out[-2000:]!r}")
+          PY
+
+      # Trusted publishing needs npm >= 11.5.1; the runtime pnpm installs ships without npm. Only
+      # after the build: npm 12 blocks install scripts, and build:native's scriptc install runs one.
+      - name: npm
+        run: |
+          pnpm add -g npm@12.2.3
+          test "$(npm --version)" = 12.2.3
+
+      - name: Publish
+        env:
+          DIR: ${{ steps.tag.outputs.dir }}
+          DIST_TAG: ${{ steps.tag.outputs.dist-tag }}
+          NAME: ${{ steps.tag.outputs.name }}
+          VERSION: ${{ steps.tag.outputs.version }}
+        run: |
+          publish() {
+            if found=$(npm view "$1@$VERSION" version 2>&1); then
+              echo "$1@$VERSION is on npm already"
+            elif grep -q 'code E404' <<< "$found"; then
+              npm publish "$2" --access public --tag "$DIST_TAG"
+            else
+              echo "$found"
+              echo "::error::Could not tell whether $1@$VERSION is on npm"
+              exit 1
+            fi
+          }
+          if [ "$NAME" = kyh ]; then
+            # The platform packages first: kyh names each as an optional dependency.
+            for dir in apps/cli/dist/native/cli-*/; do
+              publish "@kyh/$(basename "$dir")" "$dir"
+            done
+            publish kyh apps/cli/dist/npm
+          else
+            # pnpm packs the tarball so catalog: and workspace: ranges become versions.
+            (cd "$DIR" && pnpm pack --pack-destination "$RUNNER_TEMP/pack")
+            publish "$NAME" "$(ls "$RUNNER_TEMP"/pack/*.tgz)"
+          fi

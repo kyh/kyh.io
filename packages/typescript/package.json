@@ -1,6 +1,11 @@
 {
   "name": "@kyh/tsconfig",
   "version": "1.4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kyh/kyh.io.git",
+    "directory": "packages/typescript"
+  },
   "files": [
     "*.json"
   ],
