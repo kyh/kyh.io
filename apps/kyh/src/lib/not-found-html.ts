@@ -35,7 +35,7 @@ export const buildNotFoundHtml = (pathname: string, video?: SiteVideo) => `<!doc
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>404 — Not found | ${escapeHtml(siteConfig.name)}</title>
 <meta name="robots" content="noindex, follow">
 <meta name="description" content="No page exists at ${escapeHtml(pathname)} on ${escapeHtml(siteConfig.siteName)}. Links to every page on the site.">
