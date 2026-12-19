@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "tui": "^0.2.0"
+    "tui": "^0.5.3"
   },
   "devDependencies": {
     "@kyh/tsconfig": "workspace:^",
