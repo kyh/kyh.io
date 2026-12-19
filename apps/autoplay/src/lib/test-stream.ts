@@ -8,12 +8,6 @@ export const TEST_STREAM_PATH = "test/stream.webm";
 const TEST_STREAM_URL = `https://euxclvii9nvaixnr.public.blob.vercel-storage.com/${TEST_STREAM_PATH}`;
 const CHUNK_DELAY_MS = 1000;
 
-declare global {
-  interface HTMLMediaElement {
-    captureStream: () => MediaStream;
-  }
-}
-
 interface Handlers {
   onMedia: (stream: MediaStream) => void;
   onData: (raw: string) => void;

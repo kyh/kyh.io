@@ -21,7 +21,7 @@ export const runSchema = z
   .check(
     z.refine(
       (posted) => posted.tokens <= posted.seconds * MAX_TOKENS_PER_SECOND + TOKEN_HEAD_START,
-      { message: "more tokens than a run that long could write", path: ["tokens"] },
+      { error: "more tokens than a run that long could write", path: ["tokens"] },
     ),
   );
 
