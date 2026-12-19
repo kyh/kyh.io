@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
 
 import { ThemeProvider } from "#/components/theme.tsx";
@@ -42,6 +42,8 @@ export const metadata: Metadata = {
     title: siteName,
   },
 };
+
+export const viewport: Viewport = { interactiveWidget: "resizes-content" };
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => (
   <html lang="en" suppressHydrationWarning>

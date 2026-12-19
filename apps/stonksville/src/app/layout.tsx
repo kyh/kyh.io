@@ -47,6 +47,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   initialScale: 1,
+  interactiveWidget: "resizes-content",
   maximumScale: 1,
   themeColor: "#0d0515",
   userScalable: false,
