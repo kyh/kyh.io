@@ -31,7 +31,7 @@ const envSchema = z
       VERCEL_ENV === "preview" ||
       ALLOW_REMOTE_DATABASE === "1",
     {
-      message:
+      error:
         'A remote TURSO_DATABASE_URL is only accepted on Vercel or with ALLOW_REMOTE_DATABASE=1. Local work uses TURSO_DATABASE_URL="file:local.db" in .env; production credentials live in .env.production.local.',
       path: ["TURSO_DATABASE_URL"],
     },
