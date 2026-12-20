@@ -1,5 +1,9 @@
 # kyh
 
+## 0.5.1 — 2026-12-20
+
+- fix: launching in a terminal under 96 columns crashed the native build
+
 ## 0.5.0 — 2026-12-20
 
 - Rebuilt on tui instead of Ink + React
