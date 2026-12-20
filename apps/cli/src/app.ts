@@ -70,9 +70,9 @@ export const createApp = ({ quit }: { quit: () => void }) => {
 
     drawHeader(frame, header, formatClock(new Date()), packageJson.version);
 
-    const [left, main] = showLeft
-      ? split(middle, "columns", [LEFT_WIDTH - 1, -1], 1)
-      : [undefined, middle];
+    const panes = showLeft ? split(middle, "columns", [LEFT_WIDTH - 1, -1], 1) : [];
+    const left = panes[0];
+    const main = panes[1] ?? middle;
 
     if (left) {
       const bioLines = wrap(heroText, left.columns - 4).length;
