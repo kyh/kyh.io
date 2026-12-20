@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 — 2026-12-20
+
+- add the socratic-tutor skill (janestreet)
+
 ## 0.3.0 — 2026-12-09
 
 - installer rewritten in TS, built to `dist/` (bin `dist/cli.js`); zod-parsed manifest + external-skills.json
