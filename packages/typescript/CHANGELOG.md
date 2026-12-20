@@ -1,5 +1,9 @@
 # @kyh/tsconfig
 
+## 1.4.1 — 2026-12-20
+
+- package metadata: `repository` field; published from CI with provenance
+
 ## 1.4.0 — 2026-11-29
 
 - add `dom.json` — `base.json` plus the `DOM` and `DOM.Iterable` libs
