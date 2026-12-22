@@ -81,7 +81,20 @@ export const needsOf = (
 
 const escape = (text: string) => text.replaceAll(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 
+const FLOWS = /\be2e\s+(?<args>[^;&|<>]+)/gu;
+
+const isFlowOf = (command: string, dir: string) => {
+  const app = dir.split("/").at(-1) ?? "";
+
+  const flows = [...command.matchAll(FLOWS)].flatMap(({ groups = {} }) =>
+    (groups.args ?? "").trim().split(/\s+/u),
+  );
+
+  return app !== "" && flows.some((flow) => flow === app || flow.startsWith(`${app}-`));
+};
+
 const names = (command: string, { dir, name }: Package) =>
+  isFlowOf(command, dir) ||
   new RegExp(`(?:^|[\\s='"])${escape(name)}(?:$|[\\s'"])`, "u").test(command) ||
   (dir !== "" && new RegExp(`(?:^|[\\s='"/])${escape(dir)}(?:$|[\\s'"/])`, "u").test(command));
 

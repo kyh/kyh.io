@@ -10,7 +10,6 @@ declare global {
   }
 }
 
-/** An app the flows drive: how to start it, and the page title that shows it is the one answering. */
 interface App {
   readonly start: string;
   readonly title: string;
@@ -25,7 +24,6 @@ export const APPS = {
 
 export type AppName = keyof typeof APPS;
 
-/** What a flow gets: a page already on the flow's route, the app's origin and a word unique to the run. */
 interface FlowContext {
   readonly page: Page;
   readonly baseUrl: string;
