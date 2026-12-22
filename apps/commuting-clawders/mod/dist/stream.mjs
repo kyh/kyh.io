@@ -39,6 +39,9 @@ var chromeArgs = (profileDir, url) => [
 	"--use-mock-keychain",
 	url
 ];
+// stream/env.ts
+/** The whole environment, for finding Chrome; `process.env` itself, whose names ignore case on Windows. */
+var chromeEnv = () => process.env;
 // stream/files.ts
 var TYPES = new Map(Object.entries({
 	".css": "text/css",
@@ -342,7 +345,7 @@ process.on("SIGINT", () => {
 setInterval(() => {
 	if (Date.now() - lastAsked > ABANDONED_MS) shutdown(0);
 }, 1e3);
-var executable = chromePaths(process.platform, process.env).find((file) => existsSync(file));
+var executable = chromePaths(process.platform, chromeEnv()).find((file) => existsSync(file));
 if (executable !== void 0 && executable !== "") {
 	chrome = spawn(executable, chromeArgs(profileDir, `http://127.0.0.1:${port}/?stream`), { stdio: [
 		"ignore",

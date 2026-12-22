@@ -1,3 +1,5 @@
+import { isDevelopment } from "#/lib/env.ts";
+
 export const siteConfig = {
   creator: "@kaiyuhsu",
   description:
@@ -9,7 +11,7 @@ export const siteConfig = {
   siteName: "kyh.io",
   /** The homepage and share-card title: the name plus what sets it apart in search. */
   title: "Kaiyu Hsu — Engineering & Research at Sequoia",
-  url: process.env.NODE_ENV === "development" ? "http://localhost:3000" : "https://www.kyh.io",
+  url: isDevelopment ? "http://localhost:3000" : "https://www.kyh.io",
 };
 
 /** Kai's one-line self-description, taken from the home page's intro. */

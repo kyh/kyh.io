@@ -21,6 +21,8 @@ const envSchema = z
     TURSO_AUTH_TOKEN: optionalKey,
     TURSO_DATABASE_URL: databaseUrl,
     VERCEL_ENV: z.string().optional(),
+    VERCEL_PROJECT_PRODUCTION_URL: z.string().optional(),
+    VERCEL_URL: z.string().optional(),
     XAI_API_KEY: z.string().optional(),
   })
   .refine(

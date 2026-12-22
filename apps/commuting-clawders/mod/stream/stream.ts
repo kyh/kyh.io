@@ -9,6 +9,7 @@ import { buffer } from "node:stream/consumers";
 import { parseArgs } from "node:util";
 
 import { chromeArgs, chromePaths } from "./chrome.ts";
+import { chromeEnv } from "./env.ts";
 import { assetPath, contentType } from "./files.ts";
 import { flipRows, frameSize, toCells } from "./frame.ts";
 
@@ -222,7 +223,7 @@ setInterval(() => {
   }
 }, 1000);
 
-const executable = chromePaths(process.platform, process.env).find((file) => existsSync(file));
+const executable = chromePaths(process.platform, chromeEnv()).find((file) => existsSync(file));
 
 if (executable !== undefined && executable !== "") {
   chrome = spawn(executable, chromeArgs(profileDir, `http://127.0.0.1:${port}/?stream`), {

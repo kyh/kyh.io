@@ -1,3 +1,4 @@
+import { cronSecret } from "#/lib/env.ts";
 import { fetchSpxCsv, hasBlobStore, storeCsv } from "#/lib/spx-source.ts";
 
 /**
@@ -6,13 +7,9 @@ import { fetchSpxCsv, hasBlobStore, storeCsv } from "#/lib/spx-source.ts";
  * Vercel Cron sends `Authorization: Bearer $CRON_SECRET`.
  */
 export const GET = async (request: Request) => {
-  const secret = process.env.CRON_SECRET;
+  const secret = cronSecret();
 
-  if (
-    secret === undefined ||
-    secret === "" ||
-    request.headers.get("authorization") !== `Bearer ${secret}`
-  ) {
+  if (secret === undefined || request.headers.get("authorization") !== `Bearer ${secret}`) {
     return Response.json({ error: "unauthorized" }, { status: 401 });
   }
 

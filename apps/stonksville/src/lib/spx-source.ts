@@ -1,6 +1,8 @@
 import { get, put } from "@vercel/blob";
 import { z } from "zod";
 
+import { blobToken } from "#/lib/env.ts";
+
 const SYMBOL = "^GSPC";
 const PERIOD_START = -2_208_988_800;
 const BLOB_PATH = "stonksville/spx-daily.csv";
@@ -94,7 +96,7 @@ export const fetchSpxCsv = async () => {
 };
 
 /** Whether a Blob store is connected (it is on Vercel; usually not in local dev). */
-export const hasBlobStore = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+export const hasBlobStore = () => blobToken() !== undefined;
 
 /** The stored CSV as a stream, or null if nothing has been stored yet. */
 export const readStoredCsv = async () => {

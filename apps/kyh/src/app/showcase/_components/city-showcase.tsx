@@ -7,6 +7,7 @@ import { MotionConfig } from "motion/react";
 import type { CityProject } from "./city/draw-landmarks.ts";
 import type { CityCallbacks } from "./city/engine.ts";
 import type { Setting } from "./city/town-theme.ts";
+import { isDevelopment } from "#/lib/env.ts";
 import { DEFAULT_THEME } from "#/themes/index.ts";
 import type { Appearance } from "#/themes/store.ts";
 import { currentAppearance, subscribeToTheme } from "#/themes/store.ts";
@@ -176,7 +177,7 @@ export const CityShowcase = ({ projects }: CityShowcaseProps) => {
           city.setPins(pinsRef.current);
           setStatus("ready");
 
-          if (process.env.NODE_ENV === "development") {
+          if (isDevelopment) {
             Object.assign(window, { city });
           }
         } catch {

@@ -4,6 +4,8 @@ import { createServer } from "node:http";
 import type { ServerResponse } from "node:http";
 import { after, describe, it } from "node:test";
 
+import { pointXApiAt } from "./test-support/env.ts";
+
 const feed = (n: number) =>
   `<rss><channel><title>Stub</title>${Array.from(
     { length: n },
@@ -75,7 +77,7 @@ assert.ok(address instanceof Object);
 const { port } = address;
 const origin = `http://127.0.0.1:${port}`;
 
-process.env.X_API_URL = `${origin}/x/2`;
+pointXApiAt(`${origin}/x/2`);
 
 const {
   DAILY_BUDGET_USD_PER_VIEWER,
