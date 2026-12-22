@@ -208,7 +208,7 @@ export const FLOWS = {
       await page.locator("html[data-tint='halloween']").waitFor();
       await openThemes(page);
 
-      const picked = page.getByRole("menuitemradio", { checked: true });
+      const picked = page.getByRole("menuitemradio", { checked: true, name: "Halloween" });
       await picked.waitFor();
 
       return [
