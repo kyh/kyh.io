@@ -29,7 +29,7 @@
     "format:fix": "oxfmt --write",
     "verify": "pnpm typecheck && pnpm lint && pnpm format && pnpm test",
     "smoke": "node scripts/smoke.ts",
-    "prove": "node scripts/prove/prove.ts",
+    "e2e": "node scripts/e2e/run.ts",
     "og:video": "node scripts/og-video.ts"
   },
   "devDependencies": {

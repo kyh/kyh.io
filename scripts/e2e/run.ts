@@ -4,13 +4,13 @@ import { parseArgs, stripVTControlCharacters } from "node:util";
 import { chromium } from "playwright";
 import type { Browser, Page } from "playwright";
 
-import { chromiumPath, proveUrls } from "../env.ts";
+import { chromiumPath, e2eUrls } from "../env.ts";
 import { APPS, FLOWS } from "./flows.ts";
 import type { AppName, Flow, FlowName } from "./flows.ts";
 
 const EVIDENCE_DIR = path.resolve(import.meta.dirname, "../../.evidence");
 
-const URLS = proveUrls();
+const URLS = e2eUrls();
 
 const VIEWPORT = { height: 900, width: 1280 };
 
@@ -20,12 +20,12 @@ const COMPILED_WITHIN_MS = 60_000;
 
 const SOFTWARE_WEBGL = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
 
-const USAGE = `pnpm prove --list          the feature map: every flow, its app, route and files
-pnpm prove <flow> [flow...]  drive those flows; an app's name drives all of its flows
-pnpm prove --all             drive every flow
+const USAGE = `pnpm e2e --list          the feature map: every flow, its app, route and files
+pnpm e2e <flow> [flow...]  drive those flows; an app's name drives all of its flows
+pnpm e2e --all             drive every flow
 
 Evidence lands in .evidence/<flow>/: before.png, after.png, a11y.txt, result.json.
-Start each flow's app first (--list says how). On another port, set PROVE_<APP>_URL.`;
+Start each flow's app first (--list says how). On another port, set E2E_<APP>_URL.`;
 
 const isFlowName = (name: string): name is FlowName => Object.hasOwn(FLOWS, name);
 
@@ -41,7 +41,7 @@ const namedBy = (name: string) => {
   return isFlowName(name) ? [name] : [];
 };
 
-const urlVariable = (app: AppName) => `PROVE_${app.toUpperCase()}_URL`;
+const urlVariable = (app: AppName) => `E2E_${app.toUpperCase()}_URL`;
 
 const printMap = () => {
   const rows = flowNames.map((name) => {
@@ -66,9 +66,7 @@ const localOrigin = (app: AppName) => {
   const url = new URL(URLS[app]);
 
   if (!isLocal(url)) {
-    throw new Error(
-      `${urlVariable(app)} is ${url.origin}: prove drives only an app on this machine`,
-    );
+    throw new Error(`${urlVariable(app)} is ${url.origin}: e2e drives only an app on this machine`);
   }
 
   return url.origin;
@@ -88,7 +86,7 @@ const launch = async () => {
 
     throw new Error(
       `could not launch Chromium (${reason}). ` +
-        "Run `pnpm exec playwright install chromium`, or point PROVE_CHROMIUM at a Chromium binary.",
+        "Run `pnpm exec playwright install chromium`, or point E2E_CHROMIUM at a Chromium binary.",
       { cause: error },
     );
   }
@@ -156,20 +154,15 @@ const visit = async (page: Page, app: AppName, baseUrl: string, route: string) =
 };
 
 const capture = async (page: Page, dir: string) => {
-  await page.screenshot({ caret: "initial", path: path.join(dir, "after.png") });
-  await writeFile(path.join(dir, "a11y.txt"), await page.locator("body").ariaSnapshot());
-};
-
-const drive = async (page: Page, flow: Flow, dir: string) => {
-  const baseUrl = localOrigin(flow.app);
-
-  await visit(page, flow.app, baseUrl, flow.route);
-  await page.screenshot({ caret: "initial", path: path.join(dir, "before.png") });
-
   try {
-    return await flow.run({ baseUrl, page, stamp: Date.now().toString(36) });
-  } finally {
-    await capture(page, dir);
+    await page.screenshot({ caret: "initial", path: path.join(dir, "after.png") });
+    await writeFile(path.join(dir, "a11y.txt"), await page.locator("body").ariaSnapshot());
+
+    return null;
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+
+    return `could not capture the page: ${stripVTControlCharacters(reason)}`;
   }
 };
 
@@ -183,7 +176,22 @@ const settle = async (run: () => Promise<readonly string[]>) => {
   }
 };
 
-const proveOne = async (browser: Browser, name: FlowName) => {
+const drive = async (page: Page, flow: Flow, dir: string) => {
+  const baseUrl = localOrigin(flow.app);
+
+  const outcome = await settle(async () => {
+    await visit(page, flow.app, baseUrl, flow.route);
+    await page.screenshot({ caret: "initial", path: path.join(dir, "before.png") });
+
+    return await flow.run({ baseUrl, page, stamp: Date.now().toString(36) });
+  });
+
+  const captureError = await capture(page, dir);
+
+  return { error: outcome.error ?? captureError, seen: outcome.seen };
+};
+
+const runOne = async (browser: Browser, name: FlowName) => {
   const flow: Flow = FLOWS[name];
   const dir = path.join(EVIDENCE_DIR, name);
   const watched = { blocked: new Set<string>(), consoleErrors: [] } satisfies Watched;
@@ -195,7 +203,7 @@ const proveOne = async (browser: Browser, name: FlowName) => {
   const page = await openPage(browser, watched);
 
   try {
-    const { error, seen } = await settle(async () => await drive(page, flow, dir));
+    const { error, seen } = await drive(page, flow, dir);
 
     const result = {
       app: flow.app,
@@ -217,7 +225,7 @@ const proveOne = async (browser: Browser, name: FlowName) => {
   }
 };
 
-const proveAll: (
+const runAll: (
   browser: Browser,
   names: readonly FlowName[],
   passed?: boolean,
@@ -228,7 +236,7 @@ const proveAll: (
     return passed;
   }
 
-  const result = await proveOne(browser, name);
+  const result = await runOne(browser, name);
   const mark = result.passed ? "✓" : "✗";
 
   process.stdout.write(`${mark} ${name} (${result.durationMs} ms) → .evidence/${name}/\n`);
@@ -241,7 +249,7 @@ const proveAll: (
     process.stdout.write(`  console errors: ${result.consoleErrors.length} (see result.json)\n`);
   }
 
-  return await proveAll(browser, rest, passed && result.passed);
+  return await runAll(browser, rest, passed && result.passed);
 };
 
 const main = async () => {
@@ -270,7 +278,7 @@ const main = async () => {
   const browser = await launch();
 
   try {
-    return (await proveAll(browser, names)) ? 0 : 1;
+    return (await runAll(browser, names)) ? 0 : 1;
   } finally {
     await browser.close();
   }

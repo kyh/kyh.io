@@ -32,7 +32,7 @@ interface FlowContext {
   readonly stamp: string;
 }
 
-/** One feature an agent can reach directly, and the words on screen that prove it worked. */
+/** One feature an agent can reach directly, and the words on screen that show it worked. */
 export interface Flow {
   readonly app: AppName;
   readonly summary: string;
@@ -84,7 +84,7 @@ const savedInBrowser = async (page: Page, text: string) => {
   );
 };
 
-/** Every flow `pnpm prove` can drive, by name. `pnpm prove --list` prints this map. */
+/** Every flow `pnpm e2e` can drive, by name. `pnpm e2e --list` prints this map. */
 export const FLOWS = {
   "boobounty-cards": {
     app: "boobounty",

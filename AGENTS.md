@@ -60,26 +60,26 @@ Landmines (`@interfere/landmines`) holds the code to: no prose comments (allowed
 
 `verify` does not build. CI (`.github/workflows/ci.yml`) runs the same four checks, builds the two published packages that have a build (`kyh`, `@kyh/skills`), then rebuilds `apps/commuting-clawders/mod/dist` and fails if it differs from what's committed; Vercel builds the web apps on every PR. CI's `smoke` job builds `apps/kyh`, starts it with `next start` and runs `pnpm smoke` against it: `/` in HTML and Markdown, `/markdown`, `/llms.txt`, `/openapi.json`, `/sitemap.xml`, `/showcase`, and the 404s for an unknown page and API path. Run it locally against `pnpm dev:kyh` or a started build; `SMOKE_URL` points it at a deployment.
 
-Runtime — drive the real app with `pnpm prove`:
+Runtime — drive the real app with `pnpm e2e`:
 
 ```sh
-pnpm prove --list         # the feature map: each flow, its app, how to start it, its route and files
+pnpm e2e --list         # the feature map: each flow, its app, how to start it, its route and files
 pnpm dev:kyh              # start the flow's app, in another shell
-pnpm prove kyh-themes     # or several, an app's name for all of its flows, or --all
+pnpm e2e kyh-themes     # or several, an app's name for all of its flows, or --all
 ```
 
-Each flow writes `.evidence/<flow>/` (`before.png`, `after.png`, `a11y.txt`, `result.json` with the words it saw). Look at `after.png` and cite the evidence in the PR; no flow covers the change? Add one to `scripts/prove/flows.ts`. An app on another port: set `PROVE_<APP>_URL`. No Playwright Chromium: `pnpm exec playwright install chromium`, or set `PROVE_CHROMIUM` to one. An app with no flow is driven by hand, with whatever browser agent you have. What each check proves is in the `practices-development` skill.
+Each flow writes `.evidence/<flow>/` (`before.png`, `after.png`, `a11y.txt`, `result.json` with the words it saw). Look at `after.png` and cite the evidence in the PR; no flow covers the change? Add one to `scripts/e2e/flows.ts`. An app on another port: set `E2E_<APP>_URL`. No Playwright Chromium: `pnpm exec playwright install chromium`, or set `E2E_CHROMIUM` to one. An app with no flow is driven by hand, with whatever browser agent you have. What each check proves is in the `practices-development` skill.
 
 ## Platform matrix
 
 | App                      | Dev command                       | Port                        | Agent-verifiable at runtime?                           |
 | ------------------------ | --------------------------------- | --------------------------- | ------------------------------------------------------ |
-| `kyh`                    | `pnpm dev:kyh`                    | 3000                        | **Yes** — `pnpm prove kyh`, `pnpm smoke`; has tests    |
+| `kyh`                    | `pnpm dev:kyh`                    | 3000                        | **Yes** — `pnpm e2e kyh`, `pnpm smoke`; has tests      |
 | `policingice`            | `pnpm dev:policingice`            | 3000 (conflicts with `kyh`) | **Yes** — local DB; `/admin/*` after `create-admin`    |
 | `stonksville`            | `pnpm dev:stonksville`            | 3004                        | **Yes** — headless, no config                          |
 | `autoplay`               | `pnpm dev:autoplay`               | 3005                        | OFF AIR screen yes; live TV needs X + fal keys         |
-| `boobounty`              | `pnpm dev:boobounty`              | 3006                        | **Yes** — `pnpm prove boobounty`                       |
-| `kwadrants`              | `pnpm dev:kwadrants`              | 5173 (Vite, auto-increment) | **Yes** — `pnpm prove kwadrants`                       |
+| `boobounty`              | `pnpm dev:boobounty`              | 3006                        | **Yes** — `pnpm e2e boobounty`                         |
+| `kwadrants`              | `pnpm dev:kwadrants`              | 5173 (Vite, auto-increment) | **Yes** — `pnpm e2e kwadrants`                         |
 | `tc`                     | `pnpm dev:tc`                     | 5173 (Vite, auto-increment) | **Yes**                                                |
 | `vis-ml`                 | `pnpm dev:vis-ml`                 | 5173 (Vite, auto-increment) | **Yes** — also has unit tests                          |
 | `covid-19`               | `pnpm dev:covid`                  | 5173 (Vite, auto-increment) | **Yes** — plain JS, no `typecheck` task                |
@@ -109,7 +109,7 @@ pnpm dev:<app>     # dev server for specific app
 pnpm build         # build all
 pnpm verify        # typecheck · lint · format · test — run before pushing
 pnpm smoke         # drive a running apps/kyh: pages, Markdown, llms.txt, OpenAPI, 404s (CI runs it)
-pnpm prove <flow>  # drive a feature in a browser; evidence in .evidence/ (--list, --all)
+pnpm e2e <flow>  # drive a feature in a browser; evidence in .evidence/ (--list, --all)
 pnpm lint          # lint all (oxlint)
 pnpm typecheck     # typecheck all
 pnpm format        # check formatting (oxfmt); format:fix writes
