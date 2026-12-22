@@ -1,19 +1,18 @@
 import type { NextConfig } from "next";
 
+import { assetsUrl, isProduction } from "./src/lib/env.ts";
+
 type ImageConfig = NonNullable<NextConfig["images"]>;
 
 type LocalPatterns = NonNullable<ImageConfig["localPatterns"]>;
 
 type RemotePatterns = NonNullable<ImageConfig["remotePatterns"]>;
 
-const IS_PRODUCTION = process.env.NODE_ENV === "production";
-const ASSETS_URL = process.env.NEXT_PUBLIC_ASSETS_URL;
-
 const getRemotePatterns = () => {
   const remotePatterns: RemotePatterns = [];
 
-  if (ASSETS_URL !== undefined && ASSETS_URL !== "") {
-    const { hostname } = new URL(ASSETS_URL);
+  if (assetsUrl !== undefined) {
+    const { hostname } = new URL(assetsUrl);
 
     remotePatterns.push({
       hostname,
@@ -21,7 +20,7 @@ const getRemotePatterns = () => {
     });
   }
 
-  if (!IS_PRODUCTION) {
+  if (!isProduction) {
     remotePatterns.push(
       {
         hostname: "127.0.0.1",

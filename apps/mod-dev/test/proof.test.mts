@@ -207,6 +207,16 @@ describe("checksOf", () => {
     assert.equal(countsFor("cd /repo && pnpm test", web, [web]), true);
   });
 
+  it("counts a root e2e run for the app its flows name", () => {
+    const docs = { ...web, dir: "apps/docs", name: "@repo/docs" };
+
+    assert.equal(countsFor("pnpm e2e web", web, [web, docs]), true);
+    assert.equal(countsFor("pnpm e2e web-login", web, [web, docs]), true);
+    assert.equal(countsFor("pnpm e2e web-login", docs, [web, docs]), false);
+    assert.equal(countsFor("pnpm e2e web docs-search", docs, [web, docs]), true);
+    assert.equal(countsFor("pnpm e2e --all", docs, [web, docs]), true);
+  });
+
   it("takes Claude's word on a check it could not run, never over a pass", () => {
     const ledger = ledgerOf(
       [write("apps/web/src/page.tsx"), bash("pnpm -F @repo/web typecheck")],

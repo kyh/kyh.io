@@ -30,6 +30,7 @@ export default defineConfig({
     "packages/claude-code-types/claude-code.d.ts",
   ],
   overrides: [
+    { files: ["**/env.ts"], rules: { "node/no-process-env": "off" } },
     { files: nextApps, plugins: next.plugins, rules: next.rules },
     {
       files: nextMetadataImages,
@@ -39,6 +40,7 @@ export default defineConfig({
   ],
   rules: {
     "import/extensions": ["error", "always", { checkTypeImports: true, ignorePackages: true }],
+    "node/no-process-env": "error",
     "typescript/no-floating-promises": [
       "error",
       {

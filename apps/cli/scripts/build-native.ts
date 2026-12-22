@@ -13,6 +13,7 @@ import path from "node:path";
 
 import packageJson from "../package.json" with { type: "json" };
 
+import { compilerEnv } from "./env.ts";
 import { PLATFORMS } from "./platforms.ts";
 
 const SCRIPTC_VERSION = "0.5.0";
@@ -131,9 +132,8 @@ try {
     const target = PLATFORMS[platform];
 
     const env = host
-      ? process.env
-      : {
-          ...process.env,
+      ? compilerEnv()
+      : compilerEnv({
           SCRIPTC_RUNTIME_PACK: path.join(
             toolchain,
             "node_modules",
@@ -141,7 +141,7 @@ try {
             `runtime-${target.pack}`,
           ),
           SCRIPTC_TARGET: target.triple,
-        };
+        });
 
     console.log(`Building ${platform}…`);
     execFileSync(

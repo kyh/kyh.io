@@ -1,7 +1,9 @@
 import { setTimeout as sleep } from "node:timers/promises";
 import { styleText } from "node:util";
 
-const BASE_URL = (process.env.SMOKE_URL ?? "http://localhost:3000").replace(/\/$/u, "");
+import { smokeUrl } from "./env.ts";
+
+const BASE_URL = smokeUrl().replace(/\/$/u, "");
 
 const deadline = () => AbortSignal.timeout(15_000);
 

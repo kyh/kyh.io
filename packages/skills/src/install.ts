@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import { z } from "zod";
+import { skillsConcurrency, skipsExternalSkills } from "./env.ts";
 import {
   claudeConfigSchema,
   externalSkillsSchema,
@@ -387,15 +388,13 @@ const readManifest = (file: string) => {
 };
 
 const concurrencyOf = (fallback = 1) => {
-  const raw = Number(process.env.KYH_SKILLS_CONCURRENCY);
+  const raw = Number(skillsConcurrency());
 
   return Math.max(1, Number.isNaN(raw) || raw === 0 ? fallback : raw);
 };
 
 const installExternalSkills = async () => {
-  const skip = process.env.KYH_SKILLS_NO_EXTERNAL;
-
-  if (skip !== undefined && skip !== "") {
+  if (skipsExternalSkills()) {
     log("KYH_SKILLS_NO_EXTERNAL set — skipping external skills.");
 
     return;

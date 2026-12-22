@@ -179,6 +179,7 @@ const kindsOf = (program: string, args: readonly string[]) => {
   if (
     args.includes("--help") ||
     args.includes("--version") ||
+    args.includes("--list") ||
     sub === "install" ||
     sub === "help"
   ) {

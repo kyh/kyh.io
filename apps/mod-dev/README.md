@@ -41,7 +41,8 @@ nothing. Commands are spelled for the repo's package manager: `pnpm -F
 **A check counts for the packages it ran for.** A command aimed at a
 package, by name (`pnpm -F @repo/kyh test`, `yarn workspace kyh test`) or by
 directory (`cd apps/kyh && …`), counts for the packages it names, and for
-none when it names another. One aimed at nothing, like a root `pnpm test`,
+none when it names another. A root `e2e` script's flows name their app by its
+folder: `pnpm e2e kyh` or `pnpm e2e kyh-themes`. One aimed at nothing, like a root `pnpm test`,
 counts for all of them. When a change touches
 two packages, each needs its own check, and the worst of them is what shows.
 
@@ -227,6 +228,8 @@ entries.
 - A check counts for a package by its command line. A check run from inside
   a package's directory, after a separate `cd`, names no package, so it
   counts for all of them.
+- An `e2e` run whose flow names no changed package counts for all of them; the
+  reviewer judges whether it reached the change.
 - `e2e` is required for any source file of a package that runs, a pure
   helper's included. Claude can mark it unverified with a reason.
 - The reviewer is a model: read the scores as a second reviewer's opinion with

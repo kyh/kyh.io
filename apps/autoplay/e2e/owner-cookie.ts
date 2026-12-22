@@ -2,21 +2,16 @@ import { createHmac } from "node:crypto";
 import { createClient } from "@libsql/client";
 import { z } from "zod";
 
+import { env } from "#/lib/env.ts";
+
 const {
   TURSO_DATABASE_URL: url,
   TURSO_AUTH_TOKEN: authToken,
   BETTER_AUTH_SECRET: secret,
   OWNER_X_USERNAME: owner,
-} = process.env;
+} = env;
 
-if (
-  url === undefined ||
-  url === "" ||
-  secret === undefined ||
-  secret === "" ||
-  owner === undefined ||
-  owner === ""
-) {
+if (url === undefined || secret === undefined || owner === undefined) {
   throw new Error("TURSO_DATABASE_URL, BETTER_AUTH_SECRET and OWNER_X_USERNAME are required");
 }
 

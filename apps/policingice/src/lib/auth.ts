@@ -6,14 +6,15 @@ import { nextCookies } from "better-auth/next-js";
 import { anonymous } from "better-auth/plugins";
 
 import { db } from "#/db/drizzle-client.ts";
+import { env } from "#/lib/env.ts";
 
 const resolveBaseUrl = () => {
-  if (process.env.VERCEL_ENV === "production") {
-    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  if (env.VERCEL_ENV === "production") {
+    return `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`;
   }
 
-  if (process.env.VERCEL_ENV === "preview") {
-    return `https://${process.env.VERCEL_URL}`;
+  if (env.VERCEL_ENV === "preview") {
+    return `https://${env.VERCEL_URL}`;
   }
 
   return "http://localhost:3000";

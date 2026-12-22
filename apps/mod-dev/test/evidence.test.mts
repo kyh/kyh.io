@@ -66,6 +66,8 @@ describe("what a Bash call counts as", () => {
     });
     assert.deepEqual(countsAs("curl -s https://example.com"), { isEdit: false, kinds: "" });
     assert.deepEqual(countsAs("npx playwright install"), { isEdit: false, kinds: "" });
+    assert.deepEqual(countsAs("pnpm e2e kyh-themes"), { isEdit: false, kinds: "e2e" });
+    assert.deepEqual(countsAs("pnpm e2e --list"), { isEdit: false, kinds: "" });
   });
 
   it("finds edits made from the shell, inside the repository only", () => {

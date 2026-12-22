@@ -2,6 +2,22 @@
 
 **kyh.io** is a personal pnpm + Turborepo monorepo of thirteen _independent_ apps — six Next.js, four Vite SPAs, one terminal CLI, two Claude Code mods. There is no shared data layer, no shared UI package, and no cross-app runtime coupling: each app is its own product. This is the one instruction file for every coding agent, meant to be run, not just read. Claude Code, Codex and the rest all load `AGENTS.md`, here and in `apps/kyh`, which carries its own. Don't add a `CLAUDE.md`: Claude Code then reads that file instead of this one. (`packages/skills/CLAUDE.md` is an asset `@kyh/skills` ships, not this repo's instructions; `claudeMdExcludes` in `.claude/settings.json` keeps Claude Code from loading it.)
 
+## How we work
+
+The same text in every kyh repo: change it in `kyh/init` first, then copy it out. A stricter rule
+elsewhere in this repo wins.
+
+- **Test what you changed, once, as you go.** Run the full `pnpm verify` once, before you push, not
+  before each commit. Re-run a passing check only when a later change could affect it. Don't
+  benchmark or compare old and new unless asked.
+- **Go deeper where a mistake is costly**: a schema change or migration, auth, payments, a release,
+  or a bug that is hard to reproduce. Check those as much as they need.
+- **Do what was asked.** List other problems you notice at the end, and leave them alone.
+- **When a request is unclear, pick a sensible default, say which, and keep going.** Ask first only
+  when a wrong guess would be hard to undo.
+- **Visual work gets a fresh reviewer.** Before you call it done, have a subagent that hasn't seen
+  the work critique screenshots of it. Fix what it finds, in two rounds at most.
+
 ## Quickstart (headless)
 
 ```sh
@@ -28,7 +44,7 @@ Apps with an `.env.example` read a `.env`, loaded per-app by `dotenv-cli` (a mis
 
 ## Verify a change end-to-end
 
-Static gate — run before every commit:
+Static gate — run before every push:
 
 ```sh
 pnpm verify       # typecheck · lint · format · test
@@ -38,38 +54,32 @@ pnpm verify       # typecheck · lint · format · test
 
 **Node runs the TypeScript.** Every test and script runs on plain `node` (`node file.ts`, `node --test`, type stripping): no tsx, no loader, no build step. Type stripping resolves nothing for you, so an import names the file: relative and `#/` imports carry `.ts`/`.tsx` (`import/extensions` and `tsc`, via `allowImportingTsExtensions`, enforce it everywhere), and syntax must be erasable (`erasableSyntaxOnly` where Node runs code). A package with no `exports` map needs its file path where Node loads it: `next/headers.js` in autoplay's and policingice's `src/lib/auth.ts`. Node runs no JSX either: a test imports only `.ts` modules, so logic a component needs lives in a `.ts` beside it (vis-ml's `route-table.ts`; `router.tsx` only turns it into elements). Nothing renders a component under test, so there is no vitest; add it, beside `node:test`, only for a test that must. The CLI is plain `.ts` on [tui](https://tui-sdk.dev): `pnpm dev:cli` is `node --watch src/index.ts`, and npm gets [scriptc](https://scriptc.dev)-compiled native binaries (`pnpm -F kyh build:native`, one `@kyh/cli-<platform>` package each) behind an esbuild-bundled launcher with a JS fallback, since Node strips no types under `node_modules` (`apps/cli/README.md` → Distribution). The two mods also have `validate` and a `test:mod` that runs their hooks against Claude Code itself (`claude plugin test`), local only. `apps/kyh`'s tests cover `src/lib/`: the markdown/`llms.txt`/404 bodies, the JSON-LD graph and `Accept` negotiation, all of which are pure functions on purpose so they can be asserted without a server.
 
-**Lint is a clean gate.** `oxlint.config.ts` extends the ultracite presets (`ultracite/oxlint/core`, `react`, `next`, `anti-slop`, `landmines`); every rule is an error and `lint` fails on the first one. It runs once, from the root; no workspace has a lint script. It is type-aware (`options.typeAware`, run by the `oxlint-tsgolint` devDependency), so every file it reads sits in a tsconfig: a new script or config file goes in its workspace's `include`. The config adds four things to the presets: it scopes `next` to the Next apps, requires the extension on every relative and `#/` import (`import/extensions`), turns `nextjs/no-img-element` off in metadata image routes (`opengraph-image.tsx` draws with `<img>` inside `ImageResponse`; Next's own rule skips those files) and lets `node:test`'s `describe`/`it` float. Sequential awaits are a recursive async step or `Promise.all`, never an `await` in a loop; a type assertion is a zod parse or a guard; external JSON is parsed with zod at the boundary. Fix the code rather than disabling a rule; when a rule is genuinely wrong for a line (a JSON-LD body React can only emit through `dangerouslySetInnerHTML`, a third-party player's sandbox), disable that line with a `// oxlint-disable-next-line rule -- reason` that says why no code fix exists. A directive that no longer suppresses anything fails the lint.
+**Lint is a clean gate.** `oxlint.config.ts` extends the ultracite presets (`ultracite/oxlint/core`, `react`, `next`, `anti-slop`, `landmines`); every rule is an error and `lint` fails on the first one. It runs once, from the root; no workspace has a lint script. It is type-aware (`options.typeAware`, run by the `oxlint-tsgolint` devDependency), so every file it reads sits in a tsconfig: a new script or config file goes in its workspace's `include`. The config adds five things to the presets: it allows `process.env` only in a file named `env.ts` (`node/no-process-env`), scopes `next` to the Next apps, requires the extension on every relative and `#/` import (`import/extensions`), turns `nextjs/no-img-element` off in metadata image routes (`opengraph-image.tsx` draws with `<img>` inside `ImageResponse`; Next's own rule skips those files) and lets `node:test`'s `describe`/`it` float. Sequential awaits are a recursive async step or `Promise.all`, never an `await` in a loop; a type assertion is a zod parse or a guard; external JSON is parsed with zod at the boundary. Fix the code rather than disabling a rule; when a rule is genuinely wrong for a line (a JSON-LD body React can only emit through `dangerouslySetInnerHTML`, a third-party player's sandbox), disable that line with a `// oxlint-disable-next-line rule -- reason` that says why no code fix exists. A directive that no longer suppresses anything fails the lint.
 
 Landmines (`@interfere/landmines`) holds the code to: no prose comments (allowed: functional directives, one single-line `// WARNING:` for a dangerous recurring footgun, TSDoc on exported API); no annotated return types (pin a contract with `satisfies` or a typed variable: `const f: (a: A) => T = (a) => …`, which also types a recursive function); no test doubles (no patched globals or stubbed modules: `apps/kyh`'s tests run with Node's real `localStorage` via `--experimental-webstorage`, `apps/autoplay`'s live test serves feeds and X from a local HTTP server, with `X_API_URL` pointing the X client at it); no fixed sleeps, retries or raised timeouts in tests; tests named `*.test.ts` beside their subject or in the package's `test/`. Why something is the way it is goes in the commit or PR, not a comment.
 
 `verify` does not build. CI (`.github/workflows/ci.yml`) runs the same four checks, builds the two published packages that have a build (`kyh`, `@kyh/skills`), then rebuilds `apps/commuting-clawders/mod/dist` and fails if it differs from what's committed; Vercel builds the web apps on every PR. CI's `smoke` job builds `apps/kyh`, starts it with `next start` and runs `pnpm smoke` against it: `/` in HTML and Markdown, `/markdown`, `/llms.txt`, `/openapi.json`, `/sitemap.xml`, `/showcase`, and the 404s for an unknown page and API path. Run it locally against `pnpm dev:kyh` or a started build; `SMOKE_URL` points it at a deployment.
 
-Runtime — drive a real app with [agent-browser](https://github.com/vercel-labs/agent-browser) (installed globally; `npm i -g agent-browser` if missing — it finds an installed Chrome or Chromium on its own, so run `agent-browser install` only where there is none). `apps/kyh` is the safest surface: no database, no auth, no required keys — every route renders on a clone with no `.env` (verified by curling `/` and `/showcase` with the file moved aside).
+Runtime — drive the real app with `pnpm e2e`:
 
 ```sh
-pnpm dev:kyh &                                  # → :3000, or the next free port — read the log
-agent-browser open http://localhost:3000        # prints the page title
-agent-browser snapshot -i                       # interactive elements with @eN refs
-agent-browser get text body                     # assert the page rendered
-agent-browser open http://localhost:3000/showcase
-agent-browser screenshot /tmp/after.png
-agent-browser close
+pnpm e2e --list         # the feature map: each flow, its app, how to start it, its route and files
+pnpm dev:kyh              # start the flow's app, in another shell
+pnpm e2e kyh-themes     # or several, an app's name for all of its flows, or --all
 ```
 
-Agents working in parallel each pass their own `--session <name>` to `agent-browser`, or they share one browser. Locate by `snapshot -i` refs or `find role … --name`, never `find text`, which can match a hidden duplicate label. A background tab gets no animation frames, so menus won't open: `agent-browser tab keep live` fixes it.
-
-Don't stop at typecheck — exercise the actual page and look at the result.
+Each flow writes `.evidence/<flow>/` (`before.png`, `after.png`, `a11y.txt`, `result.json` with the words it saw). Look at `after.png` and cite the evidence in the PR; no flow covers the change? Add one to `scripts/e2e/flows.ts`. An app on another port: set `E2E_<APP>_URL`. No Playwright Chromium: `pnpm exec playwright install chromium`, or set `E2E_CHROMIUM` to one. An app with no flow is driven by hand, with whatever browser agent you have. What each check proves is in the `practices-development` skill.
 
 ## Platform matrix
 
 | App                      | Dev command                       | Port                        | Agent-verifiable at runtime?                           |
 | ------------------------ | --------------------------------- | --------------------------- | ------------------------------------------------------ |
-| `kyh`                    | `pnpm dev:kyh`                    | 3000                        | **Yes** — headless, no config; has tests               |
+| `kyh`                    | `pnpm dev:kyh`                    | 3000                        | **Yes** — `pnpm e2e kyh`, `pnpm smoke`; has tests      |
 | `policingice`            | `pnpm dev:policingice`            | 3000 (conflicts with `kyh`) | **Yes** — local DB; `/admin/*` after `create-admin`    |
 | `stonksville`            | `pnpm dev:stonksville`            | 3004                        | **Yes** — headless, no config                          |
 | `autoplay`               | `pnpm dev:autoplay`               | 3005                        | OFF AIR screen yes; live TV needs X + fal keys         |
-| `boobounty`              | `pnpm dev:boobounty`              | 3006                        | **Yes** — static, no config                            |
-| `kwadrants`              | `pnpm dev:kwadrants`              | 5173 (Vite, auto-increment) | **Yes** — canvas app, prefer screenshots               |
+| `boobounty`              | `pnpm dev:boobounty`              | 3006                        | **Yes** — `pnpm e2e boobounty`                         |
+| `kwadrants`              | `pnpm dev:kwadrants`              | 5173 (Vite, auto-increment) | **Yes** — `pnpm e2e kwadrants`                         |
 | `tc`                     | `pnpm dev:tc`                     | 5173 (Vite, auto-increment) | **Yes**                                                |
 | `vis-ml`                 | `pnpm dev:vis-ml`                 | 5173 (Vite, auto-increment) | **Yes** — also has unit tests                          |
 | `covid-19`               | `pnpm dev:covid`                  | 5173 (Vite, auto-increment) | **Yes** — plain JS, no `typecheck` task                |
@@ -88,7 +98,7 @@ The Vite apps all default to 5173 and auto-increment when it's taken; read the d
 - **`#/` subpath imports, never tsconfig `paths`.** An app's alias is `"#/*": "./src/*"` in its own `package.json` `imports`; code imports `#/lib/foo.ts`, `#/components/x.tsx`. Node, TypeScript, Turbopack, Vite and esbuild all read that one map, so there is no `resolve.alias` either. The apps share no code, so nothing imports across workspaces. `#/` needs Node 24.14 / 25.4+ and TypeScript 6.0+ ([Node: subpath imports](https://nodejs.org/api/packages.html#subpath-imports)).
 - **Dates render through a fixed time zone.** `apps/policingice/src/lib/format.ts` formats in UTC so server and client agree; never inline `toLocaleDateString()` in a server-rendered component. (`apps/kyh`'s PST clock is deliberate and client-only.)
 - **Server Actions own their invariants.** A policingice action reads current state from the database and derives the next one — it never trusts client-supplied "current" values. See `toggleIncidentStatus` in `src/lib/admin-action.ts`.
-- **Env is parsed, not sprinkled.** `apps/policingice/src/lib/env.ts` is the single boundary; a missing optional key disables its feature instead of crashing boot. Turbo runs every task in strict env mode, so a build sees only what a `turbo.json` declares: a new key goes in the app's env module where it has one (`src/lib/env.ts` in autoplay, commuting-clawders, policingice) _and_ in that app's `turbo.json` `build.env` (those three and stonksville), with its `.env.example` line. Where an app has no env module (`apps/kyh`), the reader guards its own fallback: `src/lib/public-assets.ts` returns a local placeholder rather than interpolating `undefined` into a `next/image` src, which would 500 the page.
+- **Env is parsed, not sprinkled.** `apps/policingice/src/lib/env.ts` is the single boundary; a missing optional key disables its feature instead of crashing boot. Turbo runs every task in strict env mode, so a build sees only what a `turbo.json` declares: a new key goes in the app's `src/lib/env.ts` _and_ in that app's `turbo.json` `build.env`, with its `.env.example` line. An unset key needs a fallback at its reader: kyh's `src/lib/public-assets.ts` returns a local placeholder rather than interpolating `undefined` into a `next/image` src, which would 500 the page.
 - **Every Next app runs `cacheComponents` + `partialPrefetching`.** No `dynamic`/`revalidate` segment exports: cache with `"use cache"` + `cacheLife` (and `cacheTag`, expired by the write that changes it). A `GET` route that reads nothing of the request prerenders at build, so one that must answer per request starts with `await connection()`. A `[param]` page that calls `notFound()` exports `ensureStatic = "navigation"`, or an unknown param answers 200.
 - **Plans live in GitHub Issues, never in-repo markdown.** No `plans/`, no `ROADMAP.md`.
 
@@ -97,8 +107,9 @@ The Vite apps all default to 5173 and auto-increment when it's taken; read the d
 ```bash
 pnpm dev:<app>     # dev server for specific app
 pnpm build         # build all
-pnpm verify        # typecheck · lint · format · test — run before committing
+pnpm verify        # typecheck · lint · format · test — run before pushing
 pnpm smoke         # drive a running apps/kyh: pages, Markdown, llms.txt, OpenAPI, 404s (CI runs it)
+pnpm e2e <flow>  # drive a feature in a browser; evidence in .evidence/ (--list, --all)
 pnpm lint          # lint all (oxlint)
 pnpm typecheck     # typecheck all
 pnpm format        # check formatting (oxfmt); format:fix writes
@@ -116,7 +127,7 @@ pnpm test          # run tests (the apps listed under Verify)
 - `apps/{policingice,autoplay}/src/db/drizzle-schema.ts` — the two Drizzle schemas in the repo (separate Turso databases)
 - `scripts/og-video.ts` — `pnpm og:video <kyh [theme|all]|stonksville|commuting-clawders|autoplay>` records an app's `og:video` (`public/og/*.mp4` + poster), stepped at 30fps in headless Chromium at 2x; needs ffmpeg and Playwright's Chromium (`pnpm exec playwright install chromium`, once). kyh, stonksville and commuting-clawders are the real running app (kyh under `next dev -p 3100`, since `window.city` is dev-only; the others `next start` on 3004 / 3016), each clip's last beat crossfaded over its first so it loops; kyh records the showcase's opening (the town going up from downtown out while the camera pulls back, from its first frame, the theme picked first in the dock's themes menu on the homepage), the logo and "Kaiyu's corner of the internet" coming up over the finished town, once per theme; every page of the site serves the clip for the calendar's theme today as `og:video`, with its `VideoObject` in the layout (`src/lib/todays-video.ts`, cached hourly). Autoplay's is a drawn scene (`scripts/og-video/autoplay.html`), since its real page is OFF AIR without keys. Never part of `verify` or a build; bump the app's `uploadDate`/`duration` beside its metadata when you re-record
 - `apps/kyh/AGENTS.md` — kyh's rules and module map · `.claude/skills/release/` — the npm release workflow
-- `.agents/skills/practices-tooling/` — the upstream practice behind each tooling convention, with its link (symlinked into `.claude/skills/`)
+- `.agents/skills/practices-{development,tooling}/` — what counts as proof, and the upstream practice behind each convention (symlinked into `.claude/skills/`)
 
 ## Apps
 

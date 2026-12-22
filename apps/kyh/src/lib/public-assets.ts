@@ -1,9 +1,9 @@
-const assetsUrl = process.env.NEXT_PUBLIC_ASSETS_URL;
+import { assetsUrl } from "#/lib/env.ts";
 
 const PLACEHOLDER_URL = "/assets/placeholder.png";
 
 const publicUrl = (key: string) =>
-  assetsUrl !== undefined && assetsUrl !== "" ? `${assetsUrl}/${key}` : PLACEHOLDER_URL;
+  assetsUrl === undefined ? PLACEHOLDER_URL : `${assetsUrl}/${key}`;
 
 export const getPublicAssetUrl = (path: string) => publicUrl(`projects/${path}`);
 

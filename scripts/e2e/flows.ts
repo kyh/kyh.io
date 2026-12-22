@@ -1,0 +1,221 @@
+import type { Page } from "playwright";
+
+interface Drawn {
+  text: () => string;
+}
+
+declare global {
+  interface Window {
+    Konva: { stages: { find: (selector: "Text") => Drawn[] }[] };
+  }
+}
+
+interface App {
+  readonly start: string;
+  readonly title: string;
+}
+
+/** Every app with a flow. Each runs with no `.env`, database or hosted service. */
+export const APPS = {
+  boobounty: { start: "pnpm dev:boobounty", title: "BooBounty" },
+  kwadrants: { start: "pnpm dev:kwadrants", title: "Kwadrants" },
+  kyh: { start: "pnpm dev:kyh", title: "Kaiyu Hsu" },
+} satisfies Record<string, App>;
+
+export type AppName = keyof typeof APPS;
+
+interface FlowContext {
+  readonly page: Page;
+  readonly baseUrl: string;
+  readonly stamp: string;
+}
+
+/** One feature an agent can reach directly, and the words on screen that show it worked. */
+export interface Flow {
+  readonly app: AppName;
+  readonly summary: string;
+  readonly route: string;
+  readonly files: readonly string[];
+  readonly run: (context: FlowContext) => Promise<readonly string[]>;
+}
+
+const TOWN_WITHIN_MS = 120_000;
+
+const see = async (page: Page, text: string) => {
+  await page.getByText(text).first().waitFor();
+
+  return text;
+};
+
+const openThemes = async (page: Page) => {
+  await page.getByRole("button", { name: /^(?:Switch|Back) to /u }).press("ArrowUp");
+};
+
+const WORDS_PLAYED_BY_NOW = 20;
+
+const backToFirstWord: (page: Page, left?: number) => Promise<void> = async (
+  page,
+  left = WORDS_PLAYED_BY_NOW,
+) => {
+  if (left > 0) {
+    await page.keyboard.press("ArrowLeft");
+    await backToFirstWord(page, left - 1);
+  }
+};
+
+const drawnOnCanvas = async (page: Page, text: string) => {
+  await page.waitForFunction(
+    (wanted) =>
+      window.Konva.stages.some((stage) =>
+        stage.find("Text").some((drawn) => drawn.text() === wanted),
+      ),
+    text,
+  );
+
+  return text;
+};
+
+const savedInBrowser = async (page: Page, text: string) => {
+  await page.waitForFunction(
+    (wanted) => localStorage.getItem("kwadrants-state")?.includes(wanted),
+    text,
+  );
+};
+
+/** Every flow `pnpm e2e` can drive, by name. `pnpm e2e --list` prints this map. */
+export const FLOWS = {
+  "boobounty-cards": {
+    app: "boobounty",
+    files: ["apps/boobounty/src/components/standfirst.tsx"],
+    route: "/",
+    run: async ({ page }) => {
+      await page.getByRole("button", { name: "Taiwanese 7s" }).hover();
+      const first = await see(page, "thinks it’s cute when a man knows his own p(doom).");
+      await page.getByRole("button", { name: "Next agent" }).click();
+      const second = await see(page, "loves long walks and longer context windows.");
+
+      await page.getByRole("button", { name: "r/agi" }).hover();
+      await page.getByRole("button", { name: "Flip card: p(doom)" }).click();
+      await page.getByRole("button", { name: "Flip card: p(doom)", pressed: true }).waitFor();
+
+      return [first, second, await see(page, "Whatever number they give, look worried")];
+    },
+    summary: "Page through the agents and flip a flashcard from the description's hover cards",
+  },
+  "kwadrants-tag": {
+    app: "kwadrants",
+    files: [
+      "apps/kwadrants/src/components/ui/floating-island.tsx",
+      "apps/kwadrants/src/components/canvas/tag.tsx",
+      "apps/kwadrants/src/lib/kwadrant-context.tsx",
+    ],
+    route: "/",
+    run: async ({ page, stamp }) => {
+      const tag = `Proved ${stamp}`;
+
+      await page.getByRole("button", { exact: true, name: "Add" }).click();
+      await page.getByRole("button", { exact: true, name: "Tag" }).click();
+      await page.getByRole("textbox", { name: "Tag name" }).fill(tag);
+      await page.getByRole("button", { name: "Add Tag" }).click();
+      const drawn = await drawnOnCanvas(page, tag);
+      await savedInBrowser(page, tag);
+      await page.reload();
+
+      return [
+        `drawn on the canvas: ${drawn}`,
+        `drawn again after a reload: ${await drawnOnCanvas(page, tag)}`,
+      ];
+    },
+    summary: "Add a tag to the matrix and find it still there after a reload",
+  },
+  "kyh-not-found": {
+    app: "kyh",
+    files: ["apps/kyh/src/app/[...path]/route.ts", "apps/kyh/src/lib/not-found-html.ts"],
+    route: "/no-such-page",
+    run: async ({ baseUrl, page }) => {
+      const lost = await see(page, "404 — Not found");
+      const named = await see(page, "/no-such-page");
+      await page.getByRole("link", { exact: true, name: "About" }).click();
+      await page.waitForURL(`${baseUrl}/about`);
+      await page.getByRole("heading", { exact: true, level: 1, name: "About Kaiyu Hsu" }).waitFor();
+
+      return [
+        lost,
+        named,
+        "About Kaiyu Hsu",
+        await see(page, "I enjoy creating things for the internet"),
+      ];
+    },
+    summary: "Land on a URL that does not exist and follow its links back into the site",
+  },
+  "kyh-showcase": {
+    app: "kyh",
+    files: [
+      "apps/kyh/src/app/showcase/_components/city-showcase.tsx",
+      "apps/kyh/src/app/showcase/_components/city-pins.tsx",
+      "apps/kyh/src/app/showcase/_components/city/engine.ts",
+    ],
+    route: "/showcase",
+    run: async ({ page }) => {
+      await page
+        .getByRole("button", { name: "Turn the town" })
+        .waitFor({ timeout: TOWN_WITHIN_MS });
+      await page.keyboard.press("Tab");
+      await page.getByRole("link", { name: /^Vibedgames, /u }).focus();
+      const card = page.locator(".city-pin[data-lit='true'][data-hidden='false']");
+      await card.getByText("A game studio for your agent").waitFor({ timeout: TOWN_WITHIN_MS });
+
+      return [await see(page, "vibedgames.com"), await see(page, "A game studio for your agent")];
+    },
+    summary: "Raise the three.js town and open a project's card from its pin",
+  },
+  "kyh-speed-read": {
+    app: "kyh",
+    files: [
+      "apps/kyh/src/app/(home)/_components/view-as-menu.tsx",
+      "apps/kyh/src/app/rsvp/_components/rsvp-reader.tsx",
+    ],
+    route: "/",
+    run: async ({ baseUrl, page }) => {
+      await page.getByRole("link", { exact: true, name: "Speed read" }).first().click();
+      await page.waitForURL(`${baseUrl}/rsvp`);
+      await page.getByRole("button", { name: "Pause" }).click();
+      await page.getByRole("button", { name: "Play" }).waitFor();
+      await backToFirstWord(page);
+
+      const first = await see(page, "Hello,");
+      await page.keyboard.press("ArrowRight");
+      const second = await see(page, "I'm");
+      await page.keyboard.press("ArrowRight");
+
+      return [first, second, await see(page, "Kaiyu")];
+    },
+    summary: "Open the bio in the speed reader, pause it and step through it a word at a time",
+  },
+  "kyh-themes": {
+    app: "kyh",
+    files: [
+      "apps/kyh/src/components/dock.tsx",
+      "apps/kyh/src/components/theme-bloom.tsx",
+      "apps/kyh/src/themes/store.ts",
+    ],
+    route: "/",
+    run: async ({ page }) => {
+      await openThemes(page);
+      await page.getByRole("menuitemradio", { name: "Halloween" }).press("Enter");
+      await page.locator("html[data-tint='halloween']").waitFor();
+      await openThemes(page);
+
+      const picked = page.getByRole("menuitemradio", { checked: true, name: "Halloween" });
+      await picked.waitFor();
+
+      return [
+        "html[data-tint=halloween]",
+        `checked in the menu: ${await picked.getAttribute("aria-label")}`,
+      ];
+    },
+    summary: "Pick Halloween from the dock's themes menu and see the site wear it",
+  },
+} satisfies Record<string, Flow>;
+
+export type FlowName = keyof typeof FLOWS;

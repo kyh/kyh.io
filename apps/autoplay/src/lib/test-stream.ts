@@ -1,6 +1,7 @@
 "use client";
 
 import { z } from "zod";
+import { isProduction } from "#/components/env.ts";
 import type { LiveProgram } from "#/lib/api-contract.ts";
 
 /** One real session, recorded as it aired, stitched into a single file by scripts/stitch-test-stream.ts. */
@@ -36,7 +37,7 @@ interface ServerMessage {
 }
 
 export const testStreamRequested = () =>
-  process.env.NODE_ENV !== "production" &&
+  !isProduction &&
   typeof window !== "undefined" &&
   new URLSearchParams(window.location.search).has("teststream");
 
