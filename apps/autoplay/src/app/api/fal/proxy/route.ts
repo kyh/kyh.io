@@ -17,6 +17,7 @@ import { programming } from "#/lib/live.ts";
 import type { BudgetViewer } from "#/lib/live.ts";
 import { errorResponse } from "#/lib/route.ts";
 
+const ICE_URL = "https://wma.fal.run/ice";
 const SESSION_URL = "https://wma.fal.run/session";
 const HEARTBEAT_URL = "https://wma.fal.run/session/heartbeat";
 
@@ -119,7 +120,8 @@ export const POST = async (request: NextRequest) => {
       return admitted.reservation !== undefined;
     }
 
-    return await programming.mayOpen(viewer);
+    // WARNING: refuse every other spelling: fal's proxy also takes `/session/` and `/%73ession` for a session, which would open one unmetered.
+    return target === ICE_URL && (await programming.mayOpen(viewer));
   };
 
   let response: Response;
