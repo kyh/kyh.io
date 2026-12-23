@@ -1,12 +1,31 @@
 import assert from "node:assert/strict";
 import { once } from "node:events";
-import { describe, it } from "node:test";
-import { setImmediate, setTimeout } from "node:timers/promises";
+import { createServer } from "node:http";
+import { after, describe, it } from "node:test";
+import { setImmediate } from "node:timers/promises";
+import { upload } from "@vercel/blob/client";
 
 import { createChunkQueue } from "./chunk-queue.ts";
 
 const PATIENT = { pauseMs: 1, registerMs: 60_000, uploadMs: 60_000 };
 const HASTY = { pauseMs: 1, registerMs: 60_000, uploadMs: 50 };
+
+const silent = createServer();
+
+silent.listen(0, "127.0.0.1");
+
+await once(silent, "listening");
+
+const address = silent.address();
+
+assert.ok(address instanceof Object);
+
+const handleUploadUrl = `http://127.0.0.1:${address.port}/api/recordings/upload`;
+
+after(() => {
+  silent.close();
+  silent.closeAllConnections();
+});
 
 const failing = (times: number) => {
   let left = times;
@@ -68,14 +87,18 @@ describe("the chunk queue", () => {
 
     const uploads = [
       failing(Number.POSITIVE_INFINITY),
-      async (signal: AbortSignal) => {
-        await setTimeout(60_000, null, { signal });
+      async (abortSignal: AbortSignal) => {
+        await upload("recordings/x/1.webm", "webm", {
+          abortSignal,
+          access: "public",
+          handleUploadUrl,
+        });
       },
       failing(0),
     ];
 
-    for (const [index, upload] of uploads.entries()) {
-      queue.add(upload, async () => {
+    for (const [index, send] of uploads.entries()) {
+      queue.add(send, async () => {
         listed.push(index);
 
         await Promise.resolve();

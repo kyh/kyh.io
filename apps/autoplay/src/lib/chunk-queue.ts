@@ -13,12 +13,26 @@ const pause = async (ms: number) => {
   });
 };
 
+// WARNING: abort with a plain `abort()`, not the timeout's own reason: Vercel Blob tries a request that ended in anything but an AbortError ten times more.
+const expiry = async (controller: AbortController, ms: number) => {
+  const timeout = AbortSignal.timeout(ms);
+
+  // oxlint-disable-next-line promise/avoid-new -- an abort event has no promise of its own
+  await new Promise((resolve) => {
+    timeout.addEventListener("abort", resolve, { once: true });
+  });
+  controller.abort();
+
+  return null;
+};
+
 const keepTrying = async <T>(
   step: (signal: AbortSignal) => Promise<T>,
   forMs: number,
   pauseMs: number,
 ) => {
-  const signal = AbortSignal.timeout(forMs);
+  const controller = new AbortController();
+  const { signal } = controller;
 
   const attempt: () => Promise<{ value: T } | null> = async () => {
     if (signal.aborted) {
@@ -34,13 +48,13 @@ const keepTrying = async <T>(
     }
   };
 
-  return await attempt();
+  return await Promise.race([attempt(), expiry(controller, forMs)]);
 };
 
 /**
  * Publishes a recording's chunks: they upload side by side, but each registers only once every chunk
  * cut before it has registered or been given up. So a chunk missing before a listed one is lost, not
- * late, and a replay may pass over it at once. A step has to stop when its signal aborts.
+ * late, and a replay may pass over it at once. A step still going when its signal aborts is left behind.
  */
 export const createChunkQueue = ({ pauseMs, registerMs, uploadMs }: ChunkQueueLimits) => {
   let turn: Promise<void> = Promise.resolve();
