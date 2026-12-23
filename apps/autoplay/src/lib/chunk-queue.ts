@@ -1,5 +1,7 @@
 export interface ChunkQueueLimits {
-  /** How long a chunk may take to upload, tries and pauses together, before it is given up. */
+  /** How long the first chunk may take for each step: it holds the stream's header, so nothing plays without it. */
+  firstMs: number;
+  /** How long any other chunk may take to upload, tries and pauses together, before it is given up. */
   uploadMs: number;
   /** The same for registering one that uploaded. */
   registerMs: number;
@@ -56,16 +58,17 @@ const keepTrying = async <T>(
  * cut before it has registered or been given up. So a chunk missing before a listed one is lost, not
  * late, and a replay may pass over it at once. A step still going when its signal aborts is left behind.
  */
-export const createChunkQueue = ({ pauseMs, registerMs, uploadMs }: ChunkQueueLimits) => {
-  let turn: Promise<void> = Promise.resolve();
+export const createChunkQueue = ({ firstMs, pauseMs, registerMs, uploadMs }: ChunkQueueLimits) => {
+  let turn: Promise<void> | undefined;
 
   return {
     add: <Stored>(
       upload: (signal: AbortSignal) => Promise<Stored>,
       register: (stored: Stored, signal: AbortSignal) => Promise<void>,
     ) => {
-      const uploading = keepTrying(upload, uploadMs, pauseMs);
       const before = turn;
+      const first = before === undefined;
+      const uploading = keepTrying(upload, first ? firstMs : uploadMs, pauseMs);
 
       turn = (async () => {
         await before;
@@ -76,7 +79,7 @@ export const createChunkQueue = ({ pauseMs, registerMs, uploadMs }: ChunkQueueLi
             async (signal) => {
               await register(stored.value, signal);
             },
-            registerMs,
+            first ? firstMs : registerMs,
             pauseMs,
           );
         }

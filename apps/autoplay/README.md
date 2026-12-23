@@ -197,7 +197,8 @@ first invalidates the other.
   bytes) and registers it with `POST /api/recordings`, always in the order they
   were cut (`src/lib/chunk-queue.ts`): one that won't upload is tried for twenty
   seconds and then given up. So a missing chunk is a lost one, and the player
-  jumps the gap it leaves.
+  jumps the gap it leaves. The first chunk holds the stream's header, so it gets
+  five minutes.
 - **Database** (`src/db/drizzle-schema.ts`): better-auth tables, `source` (a
   user's connected feeds), `aired_item` (what aired where, by whom, when),
   `recording` (the replay's chunks). Degrades to in-memory maps when

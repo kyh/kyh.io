@@ -7,8 +7,8 @@ import { upload } from "@vercel/blob/client";
 
 import { createChunkQueue } from "./chunk-queue.ts";
 
-const PATIENT = { pauseMs: 1, registerMs: 60_000, uploadMs: 60_000 };
-const HASTY = { pauseMs: 1, registerMs: 60_000, uploadMs: 50 };
+const PATIENT = { firstMs: 60_000, pauseMs: 1, registerMs: 60_000, uploadMs: 60_000 };
+const HASTY = { firstMs: 60_000, pauseMs: 1, registerMs: 60_000, uploadMs: 50 };
 
 const silent = createServer();
 
@@ -86,9 +86,10 @@ describe("the chunk queue", () => {
     const listed: number[] = [];
 
     const uploads = [
+      failing(0),
       failing(Number.POSITIVE_INFINITY),
       async (abortSignal: AbortSignal) => {
-        await upload("recordings/x/1.webm", "webm", {
+        await upload("recordings/x/2.webm", "webm", {
           abortSignal,
           access: "public",
           handleUploadUrl,
@@ -106,6 +107,44 @@ describe("the chunk queue", () => {
     }
 
     await queue.settled();
-    assert.deepEqual(listed, [2]);
+    assert.deepEqual(listed, [0, 3]);
+  });
+
+  it("waits for the first chunk past the time it gives the rest", async () => {
+    const queue = createChunkQueue(HASTY);
+    const listed: number[] = [];
+    const second = new AbortController();
+
+    queue.add(
+      async () => {
+        await once(second.signal, "abort");
+      },
+      async () => {
+        listed.push(0);
+
+        await Promise.resolve();
+      },
+    );
+    queue.add(
+      async (abortSignal) => {
+        abortSignal.addEventListener("abort", () => {
+          second.abort();
+        });
+        await fetch(handleUploadUrl, { signal: abortSignal });
+      },
+      async () => {
+        listed.push(1);
+
+        await Promise.resolve();
+      },
+    );
+    queue.add(failing(0), async () => {
+      listed.push(2);
+
+      await Promise.resolve();
+    });
+
+    await queue.settled();
+    assert.deepEqual(listed, [0, 2]);
   });
 });

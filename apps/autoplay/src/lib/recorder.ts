@@ -13,8 +13,8 @@ const SLICE_MS = 2000;
 const CHUNK_MS = 10_000;
 const MAX_PENDING_BYTES = 8 * 1024 * 1024;
 
-// WARNING: keep these two together well under the replay's ON_AIR_MS: a chunk being retried holds back the ones after it, and a replay that hears nothing for that long takes the session for over.
-const PUBLISH_LIMITS = { pauseMs: 1000, registerMs: 10_000, uploadMs: 20_000 };
+// WARNING: keep `registerMs` and `uploadMs` together well under the replay's ON_AIR_MS: a chunk being retried holds back the ones after it, and a replay that hears nothing for that long takes the session for over.
+const PUBLISH_LIMITS = { firstMs: 300_000, pauseMs: 1000, registerMs: 10_000, uploadMs: 20_000 };
 
 export interface OnAir {
   program: LiveProgram;
