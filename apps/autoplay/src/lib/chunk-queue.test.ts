@@ -110,6 +110,40 @@ describe("the chunk queue", () => {
     assert.deepEqual(listed, [0, 3]);
   });
 
+  it("asks again when the first chunk's registration never answers", async () => {
+    const queue = createChunkQueue({ ...PATIENT, registerMs: 50 });
+    const listed: number[] = [];
+    let asked = 0;
+
+    queue.add(
+      async () => {
+        await Promise.resolve();
+      },
+      async (_, signal) => {
+        asked += 1;
+
+        if (asked === 1) {
+          await fetch(handleUploadUrl, { signal });
+        }
+
+        listed.push(0);
+      },
+    );
+    queue.add(
+      async () => {
+        await Promise.resolve();
+      },
+      async () => {
+        listed.push(1);
+
+        await Promise.resolve();
+      },
+    );
+    await queue.settled();
+
+    assert.deepEqual(listed, [0, 1]);
+  });
+
   it("waits for the first chunk past the time it gives the rest", async () => {
     const queue = createChunkQueue(HASTY);
     const listed: number[] = [];

@@ -3,7 +3,7 @@ export interface ChunkQueueLimits {
   firstMs: number;
   /** How long any other chunk may take to upload, tries and pauses together, before it is given up. */
   uploadMs: number;
-  /** The same for registering one that uploaded. */
+  /** The same for registering one that uploaded, and how long the first waits for one answer before it asks again. */
   registerMs: number;
   pauseMs: number;
 }
@@ -77,7 +77,10 @@ export const createChunkQueue = ({ firstMs, pauseMs, registerMs, uploadMs }: Chu
         if (stored !== null) {
           await keepTrying(
             async (signal) => {
-              await register(stored.value, signal);
+              await register(
+                stored.value,
+                AbortSignal.any([signal, AbortSignal.timeout(registerMs)]),
+              );
             },
             first ? firstMs : registerMs,
             pauseMs,
