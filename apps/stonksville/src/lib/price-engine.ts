@@ -16,6 +16,9 @@ export interface ReplayConfig {
   retainSeconds: number;
 }
 
+/** `caughtUp` is false for a missed tick being back-filled with more to come at once. */
+type TickListener = (point: PricePoint, caughtUp: boolean) => void;
+
 const DEFAULT_CONFIG: ReplayConfig = {
   dayMs: 5000,
   historySeconds: 60,
@@ -134,7 +137,7 @@ export class ReplayEngine {
   private currentPrice: number;
   private readonly paths = new Map<number, number[]>();
   private intervalId: ReturnType<typeof setInterval> | null = null;
-  private readonly listeners = new Set<(point: PricePoint) => void>();
+  private readonly listeners = new Set<TickListener>();
 
   constructor(bars: DailyBar[], startIndex: number, config: Partial<ReplayConfig> = {}) {
     if (bars.length === 0) {
@@ -148,7 +151,7 @@ export class ReplayEngine {
     this.currentPrice = bars[this.startIndex].open;
   }
 
-  subscribe(listener: (point: PricePoint) => void) {
+  subscribe(listener: TickListener) {
     this.listeners.add(listener);
 
     return () => {
@@ -167,7 +170,7 @@ export class ReplayEngine {
     this.epoch = Math.floor((now - half) / dayMs) * dayMs + half;
 
     for (let t = this.gridTime(now - historySeconds * 1000); t <= now; t += tickInterval) {
-      this.push(t, false);
+      this.push(t);
     }
 
     this.intervalId = setInterval(() => {
@@ -185,26 +188,32 @@ export class ReplayEngine {
   private advance() {
     const { tickInterval, retainSeconds, historySeconds } = this.config;
     const now = Date.now();
-    const caughtUpAt = this.lastTick + retainSeconds * 1000;
 
-    this.backfill(Math.min(now, caughtUpAt));
+    this.backfill(Math.min(now, this.lastTick + retainSeconds * 1000), now);
 
-    if (now > caughtUpAt) {
+    const tail = this.gridTime(now - historySeconds * 1000) - tickInterval;
+
+    if (tail > this.lastTick) {
       this.history = [];
-      this.lastTick = this.gridTime(now - historySeconds * 1000) - tickInterval;
-      this.backfill(now);
+      this.lastTick = tail;
     }
+
+    this.backfill(now, now);
   }
 
-  private backfill(until: number) {
+  private backfill(until: number, now: number) {
     const { tickInterval } = this.config;
 
     for (let t = this.lastTick + tickInterval; t <= until; t += tickInterval) {
-      this.push(t, true);
+      const point = this.push(t);
+
+      for (const listener of this.listeners) {
+        listener(point, t + tickInterval > now);
+      }
     }
   }
 
-  private push(time: number, notify: boolean) {
+  private push(time: number) {
     const price = this.priceAt(time);
     this.currentPrice = price;
     this.lastTick = time;
@@ -223,11 +232,7 @@ export class ReplayEngine {
       this.history.splice(0, trimCount);
     }
 
-    if (notify) {
-      for (const listener of this.listeners) {
-        listener(point);
-      }
-    }
+    return point;
   }
 
   private gridTime(time: number) {
