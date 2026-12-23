@@ -120,7 +120,8 @@ export const buildDayPath = (bar: DailyBar, steps: number, seed: number) => {
  * `dayMs` of wall-clock time, its ticks sampled from a synthetic intraday
  * path through the real open/high/low/close. Ticks sit on a fixed grid
  * (`epoch + n * tickInterval`) so day boundaries land on chart grid cells
- * and missed intervals (background tabs) are back-filled, never skipped.
+ * and missed intervals (background tabs) are back-filled: the first
+ * `retainSeconds` of a gap in full, then the last `historySeconds` of it.
  */
 export class ReplayEngine {
   private readonly bars: DailyBar[];
@@ -184,13 +185,21 @@ export class ReplayEngine {
   private advance() {
     const { tickInterval, retainSeconds, historySeconds } = this.config;
     const now = Date.now();
+    const caughtUpAt = this.lastTick + retainSeconds * 1000;
 
-    if (now - this.lastTick > retainSeconds * 1000) {
+    this.backfill(Math.min(now, caughtUpAt));
+
+    if (now > caughtUpAt) {
       this.history = [];
       this.lastTick = this.gridTime(now - historySeconds * 1000) - tickInterval;
+      this.backfill(now);
     }
+  }
 
-    for (let t = this.lastTick + tickInterval; t <= now; t += tickInterval) {
+  private backfill(until: number) {
+    const { tickInterval } = this.config;
+
+    for (let t = this.lastTick + tickInterval; t <= until; t += tickInterval) {
       this.push(t, true);
     }
   }

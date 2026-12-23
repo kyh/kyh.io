@@ -442,7 +442,7 @@ export const TradingChart = () => {
 
           const history = replay.getHistoryRaw();
           const now = Date.now();
-          stateRef.current = updateBlocks(stateRef.current, point.price, now, history);
+          stateRef.current = updateBlocks(stateRef.current, point.price, point.time, history);
           targetRangeRef.current = fitRange(history, now, priceToLevel(point.price));
 
           setChartData(history.map((p) => ({ time: p.time / 1000, value: priceToLevel(p.price) })));
