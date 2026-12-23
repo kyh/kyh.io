@@ -121,7 +121,20 @@ export const LiveScreen = (props: LiveScreenProps) => {
   useEffect(() => {
     let closed = false;
 
+    const clearPacing = () => {
+      if (tickerTimerRef.current !== undefined) {
+        window.clearTimeout(tickerTimerRef.current);
+        tickerTimerRef.current = undefined;
+      }
+
+      if (nextTimerRef.current !== undefined) {
+        window.clearTimeout(nextTimerRef.current);
+        nextTimerRef.current = undefined;
+      }
+    };
+
     const closeSession = () => {
+      clearPacing();
       recorderRef.current?.stop();
       recorderRef.current = undefined;
       streamRef.current = undefined;
@@ -187,14 +200,7 @@ export const LiveScreen = (props: LiveScreenProps) => {
     };
 
     const onScreenIn = (program: LiveProgram, inSeconds: number) => {
-      if (tickerTimerRef.current !== undefined) {
-        window.clearTimeout(tickerTimerRef.current);
-      }
-
-      if (nextTimerRef.current !== undefined) {
-        window.clearTimeout(nextTimerRef.current);
-      }
-
+      clearPacing();
       const delay = Math.max(0, inSeconds) * 1000;
       tickerTimerRef.current = window.setTimeout(() => {
         tickerTimerRef.current = undefined;
@@ -312,6 +318,7 @@ export const LiveScreen = (props: LiveScreenProps) => {
                 return;
               }
 
+              clearPacing();
               sessionRef.current = undefined;
               emitProgram();
               offAir(error instanceof Error ? error.message : "The live signal dropped");
@@ -360,14 +367,6 @@ export const LiveScreen = (props: LiveScreenProps) => {
 
       if (idleRef.current !== undefined) {
         window.clearTimeout(idleRef.current);
-      }
-
-      if (tickerTimerRef.current !== undefined) {
-        window.clearTimeout(tickerTimerRef.current);
-      }
-
-      if (nextTimerRef.current !== undefined) {
-        window.clearTimeout(nextTimerRef.current);
       }
 
       closeSession();
