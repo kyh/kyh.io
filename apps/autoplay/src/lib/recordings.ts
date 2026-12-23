@@ -5,7 +5,7 @@ import { db } from "#/db/drizzle-client.ts";
 import { recording, recordingFile } from "#/db/drizzle-schema.ts";
 import type { RecordedSession } from "#/lib/api-contract.ts";
 import { itemKind } from "#/lib/sources/types.ts";
-import { finalizeWebm } from "#/lib/webm.ts";
+import { stitchWebm } from "#/lib/webm.ts";
 
 const KEPT_SESSIONS = 6;
 
@@ -202,8 +202,8 @@ const keepFile = async (file: FileRow) => {
 
 /**
  * A finished session as one file: its chunks fetched back in order, stitched
- * into the stream they were cut from, finalized as a file (sizes and duration
- * in), and stored under the session. Built once; asked for again, handed over.
+ * into the stream they were cut from (the gap a lost one left closed up),
+ * finalized as a file (sizes and duration in), and stored under the session. Built once; asked for again, handed over.
  * The owner may ask the moment the recorder stops; anyone else only once the
  * session has been quiet long enough to be over.
  */
@@ -226,7 +226,7 @@ export const sessionFile = async (channelKey: string, sessionId: string, owner: 
     return { refused: "on-air" } satisfies { url: string } | { refused: "unknown" | "on-air" };
   }
 
-  const parts = await Promise.all(
+  const chunks = await Promise.all(
     rows.map(async (row) => {
       const response = await fetch(row.url);
 
@@ -234,20 +234,15 @@ export const sessionFile = async (channelKey: string, sessionId: string, owner: 
         throw new Error(`Chunk ${row.index} answered ${response.status}`);
       }
 
-      return new Uint8Array(await response.arrayBuffer());
+      return {
+        bytes: new Uint8Array(await response.arrayBuffer()),
+        index: row.index,
+        seconds: row.seconds,
+      };
     }),
   );
 
-  const stream = new Uint8Array(parts.reduce((total, part) => total + part.length, 0));
-  let offset = 0;
-
-  for (const part of parts) {
-    stream.set(part, offset);
-    offset += part.length;
-  }
-
-  const seconds = rows.reduce((total, row) => total + row.seconds, 0);
-  const bytes = finalizeWebm(stream, seconds);
+  const { bytes, seconds } = stitchWebm(chunks);
 
   const stored = await put(
     filePath(channelKey, sessionId),

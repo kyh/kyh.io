@@ -8,8 +8,11 @@ import {
   EBML_INFO,
   EBML_SEGMENT,
   EBML_TIMECODE_SCALE,
+  EBML_TIMECODE,
   finalizeWebm,
+  readUint,
   readVint,
+  stitchWebm,
 } from "./webm.ts";
 
 const UNKNOWN_8 = [0x01, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff];
@@ -114,5 +117,55 @@ describe("finalizeWebm", () => {
   it("leaves a stream it cannot read as it was", () => {
     const garbage = new Uint8Array([0x00, 0x01, 0x02]);
     assert.equal(finalizeWebm(garbage, 1), garbage);
+  });
+});
+
+const cluster = (timecode: number) => [
+  ...id(EBML_CLUSTER),
+  ...UNKNOWN_8,
+  ...element(EBML_TIMECODE, [Math.floor(timecode / 256), timecode % 256]),
+  ...element(0xa3, [0x81, 0x00, 0x00, 0x80, 0x11]),
+];
+
+const tenSeconds = (index: number) => {
+  const start = 500 + index * 10_000;
+  const clusters = [...cluster(start), ...cluster(start + 4000)];
+
+  const header = [
+    ...element(EBML_HEADER, [0x42, 0x86, 0x81, 0x01]),
+    ...id(EBML_SEGMENT),
+    ...UNKNOWN_8,
+    ...element(EBML_INFO, element(EBML_TIMECODE_SCALE, [0x0f, 0x42, 0x40])),
+  ];
+
+  return {
+    bytes: new Uint8Array(index === 0 ? [...header, ...clusters] : clusters),
+    index,
+    seconds: 10,
+  };
+};
+
+const timecodes = (bytes: Uint8Array) => {
+  const segment = elements(bytes, 0, bytes.length).find((found) => found.id === EBML_SEGMENT);
+  assert.ok(segment !== undefined);
+
+  return elements(bytes, segment.body, bytes.length)
+    .filter((child) => child.id === EBML_CLUSTER)
+    .flatMap((child) => elements(bytes, child.body, child.body + child.size))
+    .filter((child) => child.id === EBML_TIMECODE)
+    .map((child) => readUint(bytes, child.body, child.size));
+};
+
+describe("stitchWebm", () => {
+  it("keeps a whole recording's own times", () => {
+    const { bytes, seconds } = stitchWebm([0, 1, 2].map(tenSeconds));
+    assert.equal(seconds, 30);
+    assert.deepEqual(timecodes(bytes), [500, 4500, 10_500, 14_500, 20_500, 24_500]);
+  });
+
+  it("closes the gaps lost chunks left, so the file is as long as it says", () => {
+    const { bytes, seconds } = stitchWebm([0, 2, 3, 5].map(tenSeconds));
+    assert.equal(seconds, 40);
+    assert.deepEqual(timecodes(bytes), [500, 4500, 10_500, 14_500, 20_500, 24_500, 30_500, 34_500]);
   });
 });
