@@ -16,7 +16,6 @@ export interface ReplayConfig {
   retainSeconds: number;
 }
 
-/** `caughtUp` is false for a missed tick being back-filled with more to come at once. */
 type TickListener = (point: PricePoint, caughtUp: boolean) => void;
 
 const DEFAULT_CONFIG: ReplayConfig = {
