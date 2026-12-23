@@ -9,8 +9,10 @@ import { refreshXToken } from "#/lib/x-api.ts";
 
 const EXPIRY_MARGIN_MS = 60_000;
 const PAUSE_MS = 250;
-const RENEWAL_CHECKS = 4;
 const SAVE_TRIES = 4;
+
+// WARNING: keep this well over SAVE_TRIES: a refused request has to outwait every try the one that holds the new grant may need to save it.
+const RENEWAL_CHECKS = SAVE_TRIES * 2;
 
 interface XAccount {
   accessToken: string;

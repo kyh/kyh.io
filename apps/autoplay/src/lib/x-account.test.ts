@@ -137,6 +137,23 @@ describe("the X grant", () => {
     assert.equal(await stored(database), x.accepts);
   });
 
+  it("serves both when the one that refreshed it saves on its last try", async () => {
+    const database = await expired();
+    await failSaves(database, 3);
+    grantHeldUntilRefusal = new AbortController();
+
+    const answers = await Promise.all([
+      freshXAccount("ann", database),
+      freshXAccount("ann", database),
+    ]);
+
+    assert.deepEqual(
+      answers.map((answer) => answer?.accessToken),
+      ["access-1", "access-1"],
+    );
+    assert.equal(await stored(database), x.accepts);
+  });
+
   it("still serves the request in hand when it can't be saved at all", async () => {
     const database = await expired();
     await failSaves(database, 1000);
