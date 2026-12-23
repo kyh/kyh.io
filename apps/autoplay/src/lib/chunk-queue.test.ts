@@ -1,0 +1,88 @@
+import assert from "node:assert/strict";
+import { once } from "node:events";
+import { describe, it } from "node:test";
+import { setImmediate, setTimeout } from "node:timers/promises";
+
+import { createChunkQueue } from "./chunk-queue.ts";
+
+const PATIENT = { pauseMs: 1, registerMs: 60_000, uploadMs: 60_000 };
+const HASTY = { pauseMs: 1, registerMs: 60_000, uploadMs: 50 };
+
+const failing = (times: number) => {
+  let left = times;
+
+  return async () => {
+    left -= 1;
+
+    if (left >= 0) {
+      throw new Error("upload refused");
+    }
+
+    await Promise.resolve();
+  };
+};
+
+describe("the chunk queue", () => {
+  it("registers chunks in the order they were cut, whichever uploads first", async () => {
+    const queue = createChunkQueue(PATIENT);
+    const listed: number[] = [];
+    const late = new AbortController();
+
+    for (const index of [0, 1, 2]) {
+      queue.add(
+        async () => {
+          if (index === 1) {
+            await once(late.signal, "abort");
+          }
+        },
+        async () => {
+          listed.push(index);
+
+          await Promise.resolve();
+        },
+      );
+    }
+
+    await setImmediate();
+    assert.deepEqual(listed, [0]);
+    late.abort();
+    await queue.settled();
+    assert.deepEqual(listed, [0, 1, 2]);
+  });
+
+  it("tries an upload and a registration again when they fail", async () => {
+    const queue = createChunkQueue(PATIENT);
+    const listed: number[] = [];
+    const register = failing(1);
+    queue.add(failing(2), async () => {
+      await register();
+      listed.push(0);
+    });
+    await queue.settled();
+    assert.deepEqual(listed, [0]);
+  });
+
+  it("goes on without a chunk whose upload never works or never answers", async () => {
+    const queue = createChunkQueue(HASTY);
+    const listed: number[] = [];
+
+    const uploads = [
+      failing(Number.POSITIVE_INFINITY),
+      async (signal: AbortSignal) => {
+        await setTimeout(60_000, null, { signal });
+      },
+      failing(0),
+    ];
+
+    for (const [index, upload] of uploads.entries()) {
+      queue.add(upload, async () => {
+        listed.push(index);
+
+        await Promise.resolve();
+      });
+    }
+
+    await queue.settled();
+    assert.deepEqual(listed, [2]);
+  });
+});

@@ -194,7 +194,10 @@ first invalidates the other.
   the owner is paying for, under a minute behind, with the LIVE badge. Needs a browser that plays WebM through MediaSource (Chrome, Edge,
   Firefox). The owner's browser uploads each chunk with a token minted by
   `POST /api/recordings/upload` (owner only, webm only, a chunk's worth of
-  bytes) and registers it with `POST /api/recordings`.
+  bytes) and registers it with `POST /api/recordings`, always in the order they
+  were cut (`src/lib/chunk-queue.ts`): one that won't upload is tried for twenty
+  seconds and then given up. So a missing chunk is a lost one, and the player
+  jumps the gap it leaves.
 - **Database** (`src/db/drizzle-schema.ts`): better-auth tables, `source` (a
   user's connected feeds), `aired_item` (what aired where, by whom, when),
   `recording` (the replay's chunks). Degrades to in-memory maps when
