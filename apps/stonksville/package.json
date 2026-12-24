@@ -9,7 +9,7 @@
     "build": "next build",
     "dev": "next dev --turbopack -p 3004",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsrs --noEmit"
   },
   "dependencies": {
     "@vercel/blob": "catalog:",

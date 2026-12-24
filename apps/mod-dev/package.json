@@ -9,7 +9,7 @@
     "session": "claude --plugin-dir .",
     "test": "node --test \"test/*.test.mts\"",
     "test:mod": "claude plugin test .",
-    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.plugin.json",
+    "typecheck": "tsrs --noEmit -p tsconfig.node.json && tsrs --noEmit -p tsconfig.plugin.json",
     "validate": "claude plugin validate ."
   },
   "devDependencies": {

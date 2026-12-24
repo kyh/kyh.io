@@ -7,10 +7,10 @@
     "#/*": "./src/*"
   },
   "scripts": {
-    "build": "tsc --noEmit && vite build",
+    "build": "tsrs --noEmit && vite build",
     "dev": "vite",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsrs --noEmit"
   },
   "dependencies": {
     "d3": "^7.9.2",
