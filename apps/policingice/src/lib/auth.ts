@@ -2,6 +2,7 @@ import { cache } from "react";
 import { headers } from "next/headers.js";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
+import { APIError } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import { anonymous } from "better-auth/plugins";
 
@@ -27,6 +28,23 @@ export const auth = betterAuth({
   database: drizzleAdapter(db, {
     provider: "sqlite",
   }),
+  databaseHooks: {
+    session: {
+      create: {
+        before: async ({ userId }, context) => {
+          if (context?.path !== "/sign-in/email") {
+            return;
+          }
+
+          const account = await db.query.user.findFirst({ where: { id: userId } });
+
+          if (account?.isAdmin !== true) {
+            throw new APIError("FORBIDDEN", { message: "This account isn't an admin." });
+          }
+        },
+      },
+    },
+  },
   disabledPaths: ["/sign-up/email"],
   emailAndPassword: {
     enabled: true,

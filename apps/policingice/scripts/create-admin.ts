@@ -1,33 +1,20 @@
-import { eq } from "drizzle-orm";
-
-import { db } from "../src/db/drizzle-client.ts";
-import { user } from "../src/db/drizzle-schema.ts";
-import { auth } from "../src/lib/auth.ts";
+import { makeAdmin } from "../src/lib/make-admin.ts";
 
 const [email, password, name = "Admin"] = process.argv.slice(2);
 
-if (!email) {
-  console.log("Usage: node scripts/create-admin.ts <email> [password] [name]");
-  console.log("An account that already exists becomes an admin and keeps its password.");
+if (!email || !password) {
+  console.log("Usage: node scripts/create-admin.ts <email> <password> [name]");
+  console.log("An account that already exists gets this password and is signed out everywhere.");
   process.exit(1);
 }
 
 const main = async () => {
   try {
-    const where = { email: email.toLowerCase() };
-    const existing = await db.query.user.findFirst({ where });
-
-    if (!existing) {
-      if (!password) {
-        console.log("No account has that email. Pass a password to create one:", email);
-        process.exit(1);
-      }
-
-      await auth.api.signUpEmail({ body: { email, name, password } });
-    }
-
-    await db.update(user).set({ isAdmin: true }).where(eq(user.email, where.email));
-    console.log(existing ? "Existing account is now an admin:" : "Admin user created:", email);
+    const result = await makeAdmin({ email, name, password });
+    console.log(
+      result === "created" ? "Admin user created:" : "Existing account is now an admin:",
+      email,
+    );
   } catch (error) {
     console.error("Failed to create admin user:", error);
     process.exit(1);
