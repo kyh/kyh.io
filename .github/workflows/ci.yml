@@ -17,6 +17,7 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     env:
+      TURBO_CACHE_MAX_SIZE: 500MB
       TURBO_TELEMETRY_DISABLED: 1
     steps:
       - uses: actions/checkout@v6.1.0
@@ -27,6 +28,15 @@ jobs:
         with:
           cache: true
 
+      # Replays a build or type-check whose inputs didn't change. The lockfile is in the key because
+      # Turborepo doesn't hash the Node version it pins.
+      - name: Turbo cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: .turbo/cache
+          key: turbo-${{ github.job }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: turbo-${{ github.job }}-${{ hashFiles('pnpm-lock.yaml') }}-
+
       - name: Typecheck
         run: pnpm typecheck
 
@@ -36,8 +46,9 @@ jobs:
       - name: Format
         run: pnpm format
 
+      # Forced, so the cache above never answers for a test.
       - name: Test
-        run: pnpm test
+        run: pnpm test --force
 
       # Vercel builds the web apps on every PR; nothing else builds what npm gets.
       - name: Build published packages
@@ -54,6 +65,7 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     env:
+      TURBO_CACHE_MAX_SIZE: 500MB
       TURBO_TELEMETRY_DISABLED: 1
     steps:
       - uses: actions/checkout@v6.1.0
@@ -64,8 +76,17 @@ jobs:
         with:
           cache: true
 
+      # Replays a build or type-check whose inputs didn't change. The lockfile is in the key because
+      # Turborepo doesn't hash the Node version it pins.
+      - name: Turbo cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: .turbo/cache
+          key: turbo-${{ github.job }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: turbo-${{ github.job }}-${{ hashFiles('pnpm-lock.yaml') }}-
+
       - name: Build kyh
-        run: pnpm -F @repo/kyh build
+        run: pnpm turbo run build -F @repo/kyh
 
       - name: Start kyh
         run: pnpm -F @repo/kyh start > "$RUNNER_TEMP/kyh.log" 2>&1 &
