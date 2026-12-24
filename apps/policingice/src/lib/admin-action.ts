@@ -6,7 +6,7 @@ import { eq } from "drizzle-orm";
 import type { IncidentStatus } from "#/db/drizzle-schema.ts";
 import { db } from "#/db/drizzle-client.ts";
 import { incidents, videos } from "#/db/drizzle-schema.ts";
-import { getSession } from "#/lib/auth.ts";
+import { requireAdmin } from "#/lib/auth.ts";
 import { listForReview } from "#/lib/moderation.ts";
 import { detectPlatform, isValidVideoUrl, resolveVideoUrl } from "#/lib/video-utils.ts";
 
@@ -69,16 +69,6 @@ const parseLocalDate = (dateStr: string) => {
   const [year, month, day] = dateStr.split("-").map(Number);
 
   return new Date(year, month - 1, day);
-};
-
-const requireAdmin = async () => {
-  const session = await getSession();
-
-  if (!session?.user || session.user.isAnonymous === true) {
-    throw new Error("Unauthorized");
-  }
-
-  return session.user;
 };
 
 export const getAllIncidents = async () => {

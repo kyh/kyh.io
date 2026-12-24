@@ -2,12 +2,10 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 
-import { getSession } from "#/lib/auth.ts";
+import { isAdmin } from "#/lib/auth.ts";
 
 const AdminContent = async ({ children }: { children: React.ReactNode }) => {
-  const session = await getSession();
-
-  if (!session?.user || session.user.isAnonymous === true) {
+  if (!(await isAdmin())) {
     redirect("/admin/login");
   }
 

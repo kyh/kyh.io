@@ -27,12 +27,16 @@ export const auth = betterAuth({
   database: drizzleAdapter(db, {
     provider: "sqlite",
   }),
-  // WARNING: any account with a password is an admin, so only scripts/create-admin.ts may make one.
   disabledPaths: ["/sign-up/email"],
   emailAndPassword: {
     enabled: true,
   },
   plugins: [anonymous(), nextCookies()],
+  user: {
+    additionalFields: {
+      isAdmin: { defaultValue: false, input: false, required: true, type: "boolean" },
+    },
+  },
 });
 
 export type Auth = typeof auth;
@@ -42,3 +46,17 @@ export type Session = Auth["$Infer"]["Session"];
 export const getSession = cache(
   async () => await auth.api.getSession({ headers: await headers() }),
 );
+
+/** Whether the visitor is signed in to an account that `scripts/create-admin.ts` made an admin. */
+export const isAdmin = async () => {
+  const session = await getSession();
+
+  return session?.user.isAdmin === true;
+};
+
+/** Rejects anyone but an admin. Every admin server action starts with it. */
+export const requireAdmin = async () => {
+  if (!(await isAdmin())) {
+    throw new Error("Unauthorized");
+  }
+};

@@ -36,8 +36,10 @@ const AdminLogin = () => {
 
                 if (result.error) {
                   setErrors({ form: result.error.message ?? "Login failed" });
-                } else {
+                } else if (result.data.user.isAdmin) {
                   router.push("/admin");
+                } else {
+                  setErrors({ form: "This account isn't an admin." });
                 }
               } catch {
                 setErrors({ form: "Login failed" });

@@ -23,6 +23,7 @@ export const user = sqliteTable("user", {
   emailVerified: integer("email_verified", { mode: "boolean" }).notNull(),
   id: text().primaryKey(),
   image: text(),
+  isAdmin: integer("is_admin", { mode: "boolean" }).notNull().default(false),
   isAnonymous: integer("is_anonymous", { mode: "boolean" }),
   name: text().notNull(),
   updatedAt: integer("updated_at", { mode: "timestamp" }).notNull(),
