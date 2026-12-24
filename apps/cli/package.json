@@ -10,7 +10,7 @@
     "dev": "node --watch src/index.ts",
     "test": "node --test \"src/**/*.test.ts\"",
     "clean": "rm -rf dist node_modules",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsrs --noEmit"
   },
   "dependencies": {
     "tui": "^0.5.3"

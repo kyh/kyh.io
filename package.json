@@ -22,7 +22,7 @@
     "dev:tc": "pnpm -F @repo/tc dev",
     "dev:vis-ml": "pnpm -F @repo/vis-ml dev",
     "lint": "oxlint",
-    "typecheck": "turbo run typecheck && tsc --noEmit -p scripts",
+    "typecheck": "turbo run typecheck && tsrs --noEmit -p scripts",
     "test": "turbo run test",
     "format": "oxfmt --check",
     "lint:fix": "oxlint --fix",
@@ -39,8 +39,8 @@
     "dotenv-cli": "^11.1.0",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
-    "oxlint-tsgolint": "^7.1.2000",
     "playwright": "1.66.1",
+    "tsrs": "^7.1.0",
     "turbo": "^2.11.17",
     "typescript": "catalog:",
     "ultracite": "8.3.2"

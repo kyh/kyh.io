@@ -17,6 +17,7 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     env:
+      TURBO_CACHE_MAX_SIZE: 500MB
       TURBO_TELEMETRY_DISABLED: 1
     steps:
       - uses: actions/checkout@v6.1.0
@@ -24,8 +25,16 @@ jobs:
           persist-credentials: false
 
       - uses: pnpm/setup@v2.1.0
+        id: pnpm
         with:
           cache: true
+
+      - name: Turbo cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: .turbo/cache
+          key: turbo-${{ github.job }}-node${{ steps.pnpm.outputs.runtime-version }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: turbo-${{ github.job }}-node${{ steps.pnpm.outputs.runtime-version }}-${{ hashFiles('pnpm-lock.yaml') }}-
 
       - name: Typecheck
         run: pnpm typecheck
@@ -37,7 +46,7 @@ jobs:
         run: pnpm format
 
       - name: Test
-        run: pnpm test
+        run: pnpm test --force
 
       # Vercel builds the web apps on every PR; nothing else builds what npm gets.
       - name: Build published packages
@@ -54,6 +63,7 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     env:
+      TURBO_CACHE_MAX_SIZE: 500MB
       TURBO_TELEMETRY_DISABLED: 1
     steps:
       - uses: actions/checkout@v6.1.0
@@ -61,11 +71,19 @@ jobs:
           persist-credentials: false
 
       - uses: pnpm/setup@v2.1.0
+        id: pnpm
         with:
           cache: true
 
+      - name: Turbo cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: .turbo/cache
+          key: turbo-${{ github.job }}-node${{ steps.pnpm.outputs.runtime-version }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: turbo-${{ github.job }}-node${{ steps.pnpm.outputs.runtime-version }}-${{ hashFiles('pnpm-lock.yaml') }}-
+
       - name: Build kyh
-        run: pnpm -F @repo/kyh build
+        run: pnpm turbo run build -F @repo/kyh
 
       - name: Start kyh
         run: pnpm -F @repo/kyh start > "$RUNNER_TEMP/kyh.log" 2>&1 &

@@ -28,7 +28,7 @@
     "prepack": "pnpm build",
     "install:local": "node src/cli.ts install",
     "check:external": "node src/cli.ts check",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsrs --noEmit"
   },
   "dependencies": {
     "skills": "^1.11.0",
