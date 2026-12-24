@@ -6,7 +6,7 @@ import { databaseConfigured } from "#/lib/env.ts";
 import { IncidentFeed } from "./incident-feed.tsx";
 
 const loadFeed = async () => {
-  const [{ getSession }, { getUserVotes }, { getIncidents }] = await Promise.all([
+  const [{ isAdmin }, { getUserVotes }, { getIncidents }] = await Promise.all([
     import("#/lib/auth.ts"),
     import("#/lib/incident-action.ts"),
     import("#/lib/incident-query.ts"),
@@ -14,14 +14,14 @@ const loadFeed = async () => {
 
   const { incidents, nextOffset } = await getIncidents({});
 
-  const [session, userVotes] = await Promise.all([
-    getSession(),
+  const [admin, userVotes] = await Promise.all([
+    isAdmin(),
     getUserVotes({ incidentIds: incidents.map((i) => i.id) }),
   ]);
 
   return {
     incidents,
-    isAdmin: session?.user !== undefined && session.user.isAnonymous !== true,
+    isAdmin: admin,
     nextOffset,
     userVotes,
   };

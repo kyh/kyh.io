@@ -10,7 +10,7 @@ import { incidents, videos } from "#/db/drizzle-schema.ts";
 
 import type { VoteType } from "#/db/drizzle-schema.ts";
 
-import { getSession } from "#/lib/auth.ts";
+import { getSession, requireAdmin } from "#/lib/auth.ts";
 import { getIncidents as getCachedIncidents } from "#/lib/incident-query.ts";
 import { addReport, onPublicSite } from "#/lib/moderation.ts";
 import { detectPlatform, resolveVideoUrl } from "#/lib/video-utils.ts";
@@ -48,16 +48,6 @@ const vectorRowSchema = z.object({
 });
 
 const voteTypeSchema = z.enum(["unjustified", "justified"]);
-
-const requireAdmin = async () => {
-  const session = await getSession();
-
-  if (!session?.user || session.user.isAnonymous === true) {
-    throw new Error("Unauthorized");
-  }
-
-  return session.user;
-};
 
 const parseLocalDate = (dateStr: string) => {
   const parts = dateStr.split("-").map(Number);
