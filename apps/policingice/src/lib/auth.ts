@@ -27,6 +27,8 @@ export const auth = betterAuth({
   database: drizzleAdapter(db, {
     provider: "sqlite",
   }),
+  // WARNING: any account with a password is an admin, so only scripts/create-admin.ts may make one.
+  disabledPaths: ["/sign-up/email"],
   emailAndPassword: {
     enabled: true,
   },
