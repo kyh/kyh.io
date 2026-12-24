@@ -29,8 +29,6 @@ jobs:
         with:
           cache: true
 
-      # Replays a build or type-check whose inputs didn't change. Turborepo doesn't hash the Node
-      # version, so the key names it.
       - name: Turbo cache
         uses: actions/cache@v6.1.0
         with:
@@ -47,7 +45,6 @@ jobs:
       - name: Format
         run: pnpm format
 
-      # Forced, so the cache above never answers for a test.
       - name: Test
         run: pnpm test --force
 
@@ -78,8 +75,6 @@ jobs:
         with:
           cache: true
 
-      # Replays a build or type-check whose inputs didn't change. Turborepo doesn't hash the Node
-      # version, so the key names it.
       - name: Turbo cache
         uses: actions/cache@v6.1.0
         with:

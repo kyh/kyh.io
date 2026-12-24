@@ -6,6 +6,9 @@
       "dependsOn": ["^topo"],
       "outputs": [".next/**", "!.next/cache/**", "next-env.d.ts"]
     },
+    "typecheck": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/apps/cli/src/data/content.ts"]
+    },
     "dev": {
       "persistent": true
     }
