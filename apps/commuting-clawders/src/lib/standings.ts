@@ -1,5 +1,5 @@
-import { and, count, countDistinct, desc, eq, gt, sql } from "drizzle-orm";
-import { cacheLife, cacheTag } from "next/cache";
+import { and, count, countDistinct, desc, eq, gt, lt, sql } from "drizzle-orm";
+import { cacheLife, cacheTag } from "next/cache.js";
 
 import { db } from "#/db/client.ts";
 import { run } from "#/db/schema.ts";
@@ -55,17 +55,32 @@ export const board = async () => {
 const POSTS_PER_WINDOW = 20;
 const WINDOW_MS = 10 * 60 * 1000;
 
-export const canPost = async (poster: string) => {
-  const [row] = await db
-    .select({ recent: count() })
-    .from(run)
-    .where(and(eq(run.poster, poster), gt(run.endedAt, Date.now() - WINDOW_MS)));
-
-  return (row?.recent ?? 0) < POSTS_PER_WINDOW;
-};
-
+/** Saves a run and answers its place on the board; null when its poster has posted too many lately. */
 export const saveRun = async (posted: Run, poster: string) => {
-  await db.insert(run).values({ ...posted, poster });
+  const endedAt = Date.now();
+  const lately = and(eq(run.poster, poster), gt(run.endedAt, endedAt - WINDOW_MS));
+  const recent = db.$count(run, lately);
+
+  const saved = await db
+    .insert(run)
+    .select(
+      db
+        .select({
+          coins: sql<number>`${posted.coins}`.as("coins"),
+          endedAt: sql<number>`${endedAt}`.as("ended_at"),
+          name: sql<string>`${posted.name}`.as("name"),
+          poster: sql<string>`${poster}`.as("poster"),
+          seconds: sql<number>`${posted.seconds}`.as("seconds"),
+          tokens: sql<number>`${posted.tokens}`.as("tokens"),
+        })
+        .from(sql`(select 1)`)
+        .where(lt(recent, POSTS_PER_WINDOW)),
+    )
+    .returning({ id: run.id });
+
+  if (saved.length === 0) {
+    return null;
+  }
 
   const bests = db
     .select({ best: best.as("best") })

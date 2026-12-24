@@ -436,15 +436,17 @@ export const TradingChart = () => {
         engine = replay;
         engineRef.current = replay;
 
-        unsubscribe = replay.subscribe((point) => {
+        unsubscribe = replay.subscribe((point, caughtUp) => {
+          const history = replay.getHistoryRaw();
+          stateRef.current = updateBlocks(stateRef.current, point.price, point.time, history);
+
+          if (!caughtUp) {
+            return;
+          }
+
           setLivePrice(point.price);
           setTradingDate(replay.getCurrentBar().date);
-
-          const history = replay.getHistoryRaw();
-          const now = Date.now();
-          stateRef.current = updateBlocks(stateRef.current, point.price, now, history);
-          targetRangeRef.current = fitRange(history, now, priceToLevel(point.price));
-
+          targetRangeRef.current = fitRange(history, Date.now(), priceToLevel(point.price));
           setChartData(history.map((p) => ({ time: p.time / 1000, value: priceToLevel(p.price) })));
         });
 

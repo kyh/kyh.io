@@ -9,6 +9,7 @@ import {
   replayPayloadSchema,
   requestJson,
 } from "#/lib/api-contract.ts";
+import { chunkAfter, resumeAt } from "#/lib/replay-order.ts";
 import type { ReplayState } from "#/lib/screen-state.ts";
 import { TvVideo, playQuietly, useVideoPlayback } from "#/components/tv-video.tsx";
 
@@ -79,7 +80,7 @@ const playSession = (
   const source = new MediaSource();
   const url = URL.createObjectURL(source);
   const starts: { at: number; chunk: RecordingChunk }[] = [];
-  let next = 0;
+  let played = 0;
   let pending: RecordingChunk | undefined;
   let appending = false;
   let stopped = false;
@@ -104,7 +105,7 @@ const playSession = (
     }
 
     const session = latest();
-    const chunk = session.chunks[next];
+    const chunk = chunkAfter(session.chunks, played);
 
     if (chunk === undefined) {
       if (!isOnAir(session)) {
@@ -130,11 +131,28 @@ const playSession = (
 
       pending = chunk;
       buffer.appendBuffer(bytes);
-      next += 1;
+      played = chunk.index;
     } catch {
       finish();
     } finally {
       appending = false;
+    }
+  };
+
+  const jumpGap = () => {
+    if (video.seeking || video.readyState >= video.HAVE_FUTURE_DATA) {
+      return;
+    }
+
+    const ranges = Array.from({ length: video.buffered.length }, (_, i) => ({
+      end: video.buffered.end(i),
+      start: video.buffered.start(i),
+    }));
+
+    const at = resumeAt(ranges, video.currentTime);
+
+    if (at !== undefined) {
+      video.currentTime = at;
     }
   };
 
@@ -166,6 +184,8 @@ const playSession = (
         seekTo = undefined;
       }
     }
+
+    jumpGap();
 
     if (evict()) {
       return;
@@ -207,7 +227,7 @@ const playSession = (
 
       buffer = source.addSourceBuffer(mimeTypeFor(bytes));
       buffer.addEventListener("updateend", onAppended);
-      next = 1;
+      played = header.index;
 
       if (isOnAir(first) && first.chunks.length > 1) {
         let seconds = 0;
@@ -224,7 +244,7 @@ const playSession = (
           seekTo += chunk.seconds;
         }
 
-        next = index;
+        played = first.chunks[index - 1]?.index ?? header.index;
       }
 
       pending = header;
@@ -233,6 +253,7 @@ const playSession = (
   });
 
   const onWaiting = () => {
+    jumpGap();
     void appendNext();
   };
 

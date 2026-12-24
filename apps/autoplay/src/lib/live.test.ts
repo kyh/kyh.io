@@ -4,6 +4,9 @@ import { createServer } from "node:http";
 import type { ServerResponse } from "node:http";
 import { after, describe, it } from "node:test";
 
+import * as schema from "#/db/drizzle-schema.ts";
+import type { BudgetViewer, SessionStore } from "./live.ts";
+import { localDatabase } from "./test-support/database.ts";
 import { pointXApiAt } from "./test-support/env.ts";
 
 const feed = (n: number) =>
@@ -83,14 +86,19 @@ const {
   DAILY_BUDGET_USD_PER_VIEWER,
   MIN_BILLED_SECONDS,
   createProgramming,
+  databaseSessionStore,
   memoryAiredStore,
   memorySessionStore,
   usdPerSecond,
 } = await import("./live.ts");
 
 const { DAILY_READ_BUDGET_USD, memoryReads } = await import("./reads.ts");
+const { dayStart } = await import("./day.ts");
 
 const access = { kind: "rss" as const, url: `${origin}/feed.xml` };
+
+const guest = { owner: false, userId: "u2" };
+const owner = { owner: true, userId: "u1" };
 
 describe("programming", () => {
   it("airs the newest entry first and never the same one twice", async () => {
@@ -100,7 +108,6 @@ describe("programming", () => {
       memoryReads(),
     );
 
-    const owner = { owner: true, userId: "u1" };
     const first = await nextProgram("test:never-twice", access, owner, true);
     const second = await nextProgram("test:never-twice", access, owner, false);
     assert.equal(first.kind, "program");
@@ -128,34 +135,6 @@ describe("programming", () => {
     assert.equal(usdPerSecond("2026-09-15"), 0.08);
   });
 
-  it("cuts a signed-in viewer off at their daily dollars, not the owner", async () => {
-    const { nextProgram, mayOpen, mayContinue, sessionOpened, sessionSeen } = createProgramming(
-      memoryAiredStore(),
-      memorySessionStore(),
-      memoryReads(),
-    );
-
-    const guest = { owner: false, userId: "u2" };
-    const owner = { owner: true, userId: "u1" };
-    const openedAt = Date.now();
-    assert.equal(await mayOpen(guest), true);
-    await sessionOpened("s1", guest, openedAt);
-    assert.equal(await mayOpen(guest), true);
-    const withinBudget = await nextProgram("test:budget", access, guest, true);
-    assert.equal(withinBudget.kind, "program");
-    const capSeconds = DAILY_BUDGET_USD_PER_VIEWER / usdPerSecond();
-    await sessionSeen("s1", guest, openedAt + capSeconds * 1000);
-    assert.equal(await mayOpen(guest), false);
-    const overBudget = await nextProgram("test:budget", access, guest, false);
-    assert.equal(overBudget.kind, "off-air");
-    assert.equal(await mayContinue(guest), true);
-    await sessionSeen("s1", guest, openedAt + (capSeconds + MIN_BILLED_SECONDS + 1) * 1000);
-    assert.equal(await mayContinue(guest), false);
-    await sessionSeen("s1", { owner: false, userId: "u3" }, openedAt + 10 * capSeconds * 1000);
-    assert.equal(await mayOpen({ owner: false, userId: "u3" }), true);
-    assert.equal(await mayOpen(owner), true);
-  });
-
   it("puts a source that can't be read on the screen as the reason", async () => {
     const { nextProgram } = createProgramming(
       memoryAiredStore(),
@@ -173,13 +152,125 @@ describe("programming", () => {
   });
 });
 
+const capSeconds = DAILY_BUDGET_USD_PER_VIEWER / usdPerSecond();
+
+const station = async (openStore: () => Promise<SessionStore>) =>
+  createProgramming(memoryAiredStore(), await openStore(), memoryReads());
+
+const open = async (
+  programming: Awaited<ReturnType<typeof station>>,
+  viewer: BudgetViewer,
+  id: string,
+  at?: number,
+) => {
+  const reservation = await programming.reserveSession(viewer, at);
+  assert.ok(reservation !== undefined, `${id} is refused`);
+  await programming.sessionOpened(reservation, id, at);
+};
+
+const stores = {
+  database: async () => {
+    const database = await localDatabase();
+    const now = new Date();
+    await database.insert(schema.user).values(
+      ["u1", "u2", "u3"].map((id) => ({
+        createdAt: now,
+        email: id,
+        emailVerified: true,
+        id,
+        name: id,
+        updatedAt: now,
+      })),
+    );
+
+    return databaseSessionStore(database);
+  },
+  memory: async () => await Promise.resolve(memorySessionStore()),
+};
+
+for (const [kept, openStore] of Object.entries(stores)) {
+  describe(`the budget, metered in ${kept}`, () => {
+    it("cuts a signed-in viewer off at their daily dollars, not the owner", async () => {
+      const programming = await station(openStore);
+      const { mayContinue, mayOpen, nextProgram, reserveSession, sessionSeen } = programming;
+      const openedAt = Date.now();
+      await open(programming, guest, "s1", openedAt);
+      assert.equal(await mayOpen(guest), true);
+      const withinBudget = await nextProgram("test:budget", access, guest, true);
+      assert.equal(withinBudget.kind, "program");
+      const spentAt = openedAt + capSeconds * 1000;
+      await sessionSeen("s1", guest, spentAt);
+      assert.equal(await mayOpen(guest), false);
+      assert.equal(await reserveSession(guest), undefined);
+      const overBudget = await nextProgram("test:budget", access, guest, false);
+      assert.equal(overBudget.kind, "off-air");
+      assert.equal(await mayContinue("s1", guest, spentAt), true);
+      const pastGrace = openedAt + (capSeconds + MIN_BILLED_SECONDS + 1) * 1000;
+      assert.equal(await mayContinue("s1", guest, pastGrace), false);
+      assert.equal(await mayOpen({ owner: false, userId: "u3" }), true);
+      assert.equal(await mayOpen(owner), true);
+    });
+
+    it("counts today's part of a session that was open at midnight", async () => {
+      const programming = await station(openStore);
+      const { budgetLeft, mayContinue, sessionSeen } = programming;
+      const midnight = dayStart();
+      await open(programming, guest, "s1", midnight - 600_000);
+      await sessionSeen("s1", guest, midnight - 5000);
+      assert.equal(await budgetLeft(guest), DAILY_BUDGET_USD_PER_VIEWER);
+      assert.equal(await mayContinue("s1", guest, midnight + 1000), true);
+      await sessionSeen("s1", guest, midnight + capSeconds * 1000);
+      assert.equal(await budgetLeft(guest), 0);
+      const pastGrace = midnight + (capSeconds + MIN_BILLED_SECONDS + 1) * 1000;
+      assert.equal(await mayContinue("s1", guest, pastGrace), false);
+    });
+
+    it("lets only one of two tabs open on the last minute", async () => {
+      const programming = await station(openStore);
+      const { mayOpen, reserveSession, sessionRefused, sessionSeen } = programming;
+      const openedAt = Date.now();
+      await open(programming, guest, "s1", openedAt);
+      await sessionSeen("s1", guest, openedAt + (capSeconds - MIN_BILLED_SECONDS) * 1000);
+      const reservations = await Promise.all([reserveSession(guest), reserveSession(guest)]);
+      const [reservation, ...others] = reservations.filter((id) => id !== undefined);
+      assert.ok(reservation !== undefined);
+      assert.deepEqual(others, []);
+      await sessionRefused(reservation);
+      assert.equal(await mayOpen(guest), true, "a session fal refused costs nothing");
+    });
+
+    it("bills a session from when fal opened it, not from the wait", async () => {
+      const { budgetLeft, reserveSession, sessionOpened, sessionSeen } = await station(openStore);
+      const askedAt = Date.now();
+      const reservation = await reserveSession(guest, askedAt);
+      assert.ok(reservation !== undefined);
+      await sessionOpened(reservation, "s1", askedAt + 120_000);
+      await sessionSeen("s1", guest, askedAt + 125_000);
+      const minute = MIN_BILLED_SECONDS * usdPerSecond();
+      assert.ok(
+        Math.abs((await budgetLeft(guest)) - (DAILY_BUDGET_USD_PER_VIEWER - minute)) < 1e-9,
+      );
+    });
+
+    it("keeps no session going that it has not metered", async () => {
+      const programming = await station(openStore);
+      const openedAt = Date.now();
+      await open(programming, guest, "s1", openedAt);
+      const { mayContinue } = programming;
+      assert.equal(await mayContinue("unmetered", guest, openedAt), false);
+      assert.equal(await mayContinue("s1", owner, openedAt), false, "another viewer's session");
+      const unseen = openedAt + (capSeconds + MIN_BILLED_SECONDS + 1) * 1000;
+      assert.equal(await mayContinue("s1", guest, unseen), false, "no beat of it was written");
+    });
+  });
+}
+
 const xAccess = { accessToken: "token", kind: "x" as const, xUserId: "42" };
 
 describe("X reads", () => {
   it("are priced into the ledger, served from the cache for the hour, and stopped at the day's cap", async () => {
     const reads = memoryReads();
     const { nextProgram } = createProgramming(memoryAiredStore(), memorySessionStore(), reads);
-    const owner = { owner: true, userId: "u1" };
 
     const first = await nextProgram("x:test", xAccess, owner, true);
     assert.equal(first.kind, "program");

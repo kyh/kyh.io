@@ -4,7 +4,7 @@ import * as z from "zod/mini";
 
 import { posterOf } from "#/lib/poster.ts";
 import { runSchema } from "#/lib/runs.ts";
-import { BOARD_TAG, canPost, saveRun, standings } from "#/lib/standings.ts";
+import { BOARD_TAG, saveRun, standings } from "#/lib/standings.ts";
 
 export const GET = async () => {
   await connection();
@@ -19,13 +19,12 @@ export const POST = async (request: Request) => {
     return Response.json({ error: z.prettifyError(parsed.error) }, { status: 400 });
   }
 
-  const poster = posterOf(request.headers);
+  const rank = await saveRun(parsed.data, posterOf(request.headers));
 
-  if (!(await canPost(poster))) {
+  if (rank === null) {
     return Response.json({ error: "too many runs posted; try again later" }, { status: 429 });
   }
 
-  const rank = await saveRun(parsed.data, poster);
   revalidateTag(BOARD_TAG, { expire: 0 });
 
   return Response.json({ rank }, { status: 201 });
