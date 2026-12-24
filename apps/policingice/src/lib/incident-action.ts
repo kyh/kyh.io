@@ -374,11 +374,7 @@ export const reportIncident = async (data: { incidentId: number }) => {
 };
 
 export const addVideoToIncident = async (data: { incidentId: number; url: string }) => {
-  const session = await getSession();
-
-  if (session === null || session.user.id === undefined || session.user.id === "") {
-    return { error: "Unauthorized", success: false };
-  }
+  await requireAdmin();
 
   const resolvedUrl = await resolveVideoUrl(data.url);
   const platform = detectPlatform(resolvedUrl);
@@ -398,11 +394,7 @@ export const updateIncidentDetails = async (data: {
   description?: string;
   incidentDate?: string;
 }) => {
-  const session = await getSession();
-
-  if (session === null || session.user.id === undefined || session.user.id === "") {
-    return { error: "Unauthorized", success: false };
-  }
+  await requireAdmin();
 
   await db
     .update(incidents)
