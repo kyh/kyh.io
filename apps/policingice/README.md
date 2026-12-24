@@ -12,7 +12,7 @@ Policing ICE is a community-driven platform for collecting and sharing video doc
 - **Community voting** - Vote on incidents as justified or unjustified
 - **Search** - Find incidents by location, description, or date range
 - **Anonymous participation** - No account required to vote or submit
-- **Community moderation** - Incidents with 3+ reports are automatically hidden
+- **Community moderation** - Anyone can report an incident; an admin reviews reports and hides it if needed
 
 ## Development
 

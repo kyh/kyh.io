@@ -1,4 +1,5 @@
 import { db } from "#/db/drizzle-client.ts";
+import { onPublicSite } from "#/lib/moderation.ts";
 
 const siteUrl = "https://policingice.com";
 const DEFAULT_LIMIT = 100;
@@ -76,10 +77,8 @@ export const GET = async (request: Request) => {
     offset,
     orderBy: { createdAt: "desc" },
     where: {
+      ...onPublicSite,
       createdAt: beforeDate && !Number.isNaN(beforeDate.getTime()) ? { lt: beforeDate } : undefined,
-      deletedAt: { isNull: true },
-      reportCount: { lt: 3 },
-      status: "approved",
     },
     with: { videos: true },
   });

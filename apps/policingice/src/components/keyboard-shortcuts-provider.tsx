@@ -68,7 +68,7 @@ const KeyboardShortcutsHelp = () => {
                   <li>Community voting on incidents</li>
                   <li>Search by location, description, or date range</li>
                   <li>Anonymous participation - no account required</li>
-                  <li>Community moderation - incidents with 3+ reports are hidden</li>
+                  <li>Community moderation - report an incident for an admin to review</li>
                 </ul>
               </Dialog.Description>
               <Dialog.Close className="mt-4 cursor-pointer text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground">
