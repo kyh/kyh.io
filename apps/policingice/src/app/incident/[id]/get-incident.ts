@@ -1,6 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 
 import { db } from "#/db/drizzle-client.ts";
+import { onPublicSite } from "#/lib/moderation.ts";
 
 /** An approved, visible incident, or null; shared by the page, its metadata and its card. */
 export const getIncident = async (id: number) => {
@@ -9,12 +10,7 @@ export const getIncident = async (id: number) => {
   cacheTag("incidents", `incident-${id}`);
 
   const incident = await db.query.incidents.findFirst({
-    where: {
-      deletedAt: { isNull: true },
-      id,
-      reportCount: { lt: 3 },
-      status: "approved",
-    },
+    where: { ...onPublicSite, id },
     with: { videos: true },
   });
 

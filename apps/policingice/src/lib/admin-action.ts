@@ -7,6 +7,7 @@ import type { IncidentStatus } from "#/db/drizzle-schema.ts";
 import { db } from "#/db/drizzle-client.ts";
 import { incidents, videos } from "#/db/drizzle-schema.ts";
 import { getSession } from "#/lib/auth.ts";
+import { listForReview } from "#/lib/moderation.ts";
 import { detectPlatform, isValidVideoUrl, resolveVideoUrl } from "#/lib/video-utils.ts";
 
 interface FeedPost {
@@ -83,13 +84,7 @@ const requireAdmin = async () => {
 export const getAllIncidents = async () => {
   await requireAdmin();
 
-  const results = await db.query.incidents.findMany({
-    orderBy: { createdAt: "desc" },
-    where: { deletedAt: { isNull: true } },
-    with: { videos: true },
-  });
-
-  return results;
+  return await listForReview();
 };
 
 export const updateIncident = async (data: {

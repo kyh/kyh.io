@@ -604,14 +604,6 @@ export const IncidentFeed = ({
                                   View
                                 </Menu.Item>
                                 <Menu.Item
-                                  className="block w-full cursor-pointer px-3 py-1.5 text-left hover:bg-muted data-[highlighted]:bg-muted"
-                                  onClick={() => {
-                                    setEditingIncident(incident);
-                                  }}
-                                >
-                                  Edit
-                                </Menu.Item>
-                                <Menu.Item
                                   className="block w-full cursor-pointer px-3 py-1.5 text-left text-destructive hover:bg-muted data-[highlighted]:bg-muted"
                                   onClick={() => {
                                     void (async () => {
@@ -624,6 +616,14 @@ export const IncidentFeed = ({
                                 {isAdmin && (
                                   <>
                                     <Menu.Separator className="my-1 border-t border-border" />
+                                    <Menu.Item
+                                      className="block w-full cursor-pointer px-3 py-1.5 text-left hover:bg-muted data-[highlighted]:bg-muted"
+                                      onClick={() => {
+                                        setEditingIncident(incident);
+                                      }}
+                                    >
+                                      Edit
+                                    </Menu.Item>
                                     <Menu.Item
                                       className="block w-full cursor-pointer px-3 py-1.5 text-left hover:bg-muted data-[highlighted]:bg-muted"
                                       onClick={() => {

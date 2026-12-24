@@ -12,6 +12,7 @@ import type { VoteType } from "#/db/drizzle-schema.ts";
 
 import { getSession } from "#/lib/auth.ts";
 import { getIncidents as getCachedIncidents } from "#/lib/incident-query.ts";
+import { addReport, onPublicSite } from "#/lib/moderation.ts";
 import { detectPlatform, resolveVideoUrl } from "#/lib/video-utils.ts";
 import { castVote } from "#/lib/votes.ts";
 
@@ -89,10 +90,8 @@ export const searchIncidents = async (data: {
   rangeEnd?.setDate(rangeEnd.getDate() + 1);
 
   const baseFilter = {
-    deletedAt: { isNull: true },
+    ...onPublicSite,
     incidentDate: { gte: rangeStart, lte: rangeEnd },
-    reportCount: { lt: 3 },
-    status: "approved",
   } as const;
 
   if (!given(data.query)) {
@@ -161,7 +160,6 @@ export const searchIncidents = async (data: {
         LEFT JOIN videos v ON v.incident_id = i.id
         WHERE i.status = 'approved'
           AND i.deleted_at IS NULL
-          AND i.report_count < 3
           ${dateConditions}
         ORDER BY vec.distance ASC
       `,
@@ -370,21 +368,13 @@ export const submitVote = async (data: {
 };
 
 export const reportIncident = async (data: { incidentId: number }) => {
-  await db
-    .update(incidents)
-    .set({ reportCount: sql`${incidents.reportCount} + 1` })
-    .where(eq(incidents.id, data.incidentId));
-  revalidateTag("incidents", "max");
+  await addReport(z.int().positive().parse(data.incidentId));
 
   return { success: true };
 };
 
 export const addVideoToIncident = async (data: { incidentId: number; url: string }) => {
-  const session = await getSession();
-
-  if (session === null || session.user.id === undefined || session.user.id === "") {
-    return { error: "Unauthorized", success: false };
-  }
+  await requireAdmin();
 
   const resolvedUrl = await resolveVideoUrl(data.url);
   const platform = detectPlatform(resolvedUrl);
@@ -404,11 +394,7 @@ export const updateIncidentDetails = async (data: {
   description?: string;
   incidentDate?: string;
 }) => {
-  const session = await getSession();
-
-  if (session === null || session.user.id === undefined || session.user.id === "") {
-    return { error: "Unauthorized", success: false };
-  }
+  await requireAdmin();
 
   await db
     .update(incidents)

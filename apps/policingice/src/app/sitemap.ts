@@ -4,6 +4,7 @@ import type { MetadataRoute } from "next";
 import { cacheLife, cacheTag } from "next/cache";
 
 import { db } from "#/db/drizzle-client.ts";
+import { onPublicSite } from "#/lib/moderation.ts";
 
 const siteUrl = "https://www.policingice.com";
 
@@ -14,7 +15,7 @@ export default async function sitemap() {
   const approvedIncidents = await db.query.incidents.findMany({
     columns: { createdAt: true, id: true },
     orderBy: { createdAt: "desc" },
-    where: { deletedAt: { isNull: true }, reportCount: { lt: 3 }, status: "approved" },
+    where: onPublicSite,
   });
 
   const staticPages: MetadataRoute.Sitemap = [

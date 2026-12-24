@@ -1,6 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 
 import { db } from "#/db/drizzle-client.ts";
+import { onPublicSite } from "#/lib/moderation.ts";
 
 export const getIncidents = async (data: { offset?: number; limit?: number }) => {
   "use cache";
@@ -17,7 +18,7 @@ export const getIncidents = async (data: { offset?: number; limit?: number }) =>
       desc(sql`IFNULL(${inc.incidentDate}, 9999999999)`),
       desc(inc.id),
     ],
-    where: { deletedAt: { isNull: true }, reportCount: { lt: 3 }, status: "approved" },
+    where: onPublicSite,
     with: { videos: true },
   });
 
