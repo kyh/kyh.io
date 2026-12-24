@@ -75,7 +75,7 @@ const createAuth = (
     databaseHooks: {
       user: {
         create: {
-          // WARNING: validate the invite before the user row exists and claim it after, so a failed sign-up never burns a code.
+          // WARNING: validate the invite before the user row exists and claim it after, so a failed sign-up never burns a code; the row goes again unless the claim succeeds, because signing in later asks for no invite.
           after: async (user, ctx) => {
             const code = inviteFromCookie(cookieHeader(ctx));
 
@@ -83,8 +83,21 @@ const createAuth = (
               return;
             }
 
-            if (!(await claimInviteCode(code))) {
+            const removeUser = async () => {
               await database.delete(userTable).where(eq(userTable.id, user.id));
+            };
+
+            let claimed = false;
+
+            try {
+              claimed = await claimInviteCode(code);
+            } catch (error) {
+              await removeUser();
+              throw error;
+            }
+
+            if (!claimed) {
+              await removeUser();
               throw new APIError("CONFLICT", { message: "invite_spent" });
             }
 

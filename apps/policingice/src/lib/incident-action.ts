@@ -6,13 +6,14 @@ import { desc, eq, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { client, db } from "#/db/drizzle-client.ts";
-import { incidents, videos, votes } from "#/db/drizzle-schema.ts";
+import { incidents, videos } from "#/db/drizzle-schema.ts";
 
 import type { VoteType } from "#/db/drizzle-schema.ts";
 
 import { getSession } from "#/lib/auth.ts";
 import { getIncidents as getCachedIncidents } from "#/lib/incident-query.ts";
 import { detectPlatform, resolveVideoUrl } from "#/lib/video-utils.ts";
+import { castVote } from "#/lib/votes.ts";
 
 const vectorRowSchema = z.object({
   created_at: z.number().nullable(),
@@ -44,6 +45,8 @@ const vectorRowSchema = z.object({
   vec_distance: z.number(),
   vid: z.number().nullable(),
 });
+
+const voteTypeSchema = z.enum(["unjustified", "justified"]);
 
 const requireAdmin = async () => {
   const session = await getSession();
@@ -355,55 +358,15 @@ export const submitVote = async (data: {
     return { error: "No session", success: false };
   }
 
-  const sessionId = session.user.id;
-
-  const existing = await db.query.votes.findFirst({
-    where: { incidentId: data.incidentId, sessionId },
-  });
-
-  if (existing?.type === data.type) {
-    await db.delete(votes).where(eq(votes.id, existing.id));
-    const field = data.type === "unjustified" ? "unjustifiedCount" : "justifiedCount";
-    await db
-      .update(incidents)
-      .set({ [field]: sql`${incidents[field]} - 1` })
-      .where(eq(incidents.id, data.incidentId));
-    revalidateTag("incidents", "max");
-
-    return { action: "removed" as const, success: true };
-  }
-
-  if (existing) {
-    const oldField = existing.type === "unjustified" ? "unjustifiedCount" : "justifiedCount";
-    const newField = data.type === "unjustified" ? "unjustifiedCount" : "justifiedCount";
-    await db.update(votes).set({ type: data.type }).where(eq(votes.id, existing.id));
-    await db
-      .update(incidents)
-      .set({
-        [oldField]: sql`${incidents[oldField]} - 1`,
-        [newField]: sql`${incidents[newField]} + 1`,
-      })
-      .where(eq(incidents.id, data.incidentId));
-    revalidateTag("incidents", "max");
-
-    return { action: "switched" as const, success: true };
-  }
-
-  await db.insert(votes).values({
+  const action = await castVote({
     incidentId: data.incidentId,
-    sessionId,
-    type: data.type,
+    sessionId: session.user.id,
+    type: voteTypeSchema.parse(data.type),
   });
-
-  const field = data.type === "unjustified" ? "unjustifiedCount" : "justifiedCount";
-  await db
-    .update(incidents)
-    .set({ [field]: sql`${incidents[field]} + 1` })
-    .where(eq(incidents.id, data.incidentId));
 
   revalidateTag("incidents", "max");
 
-  return { action: "added" as const, success: true };
+  return { action, success: true };
 };
 
 export const reportIncident = async (data: { incidentId: number }) => {

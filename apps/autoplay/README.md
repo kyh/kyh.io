@@ -62,8 +62,11 @@ something to show for as long as its owner is away. Which item:
    `DAILY_BUDGET_USD_PER_VIEWER` ($20) for each signed-in viewer on their own
    channels, `DAILY_BUDGET_USD` ($50) for the whole station. The owner's
    CH 01 counts against the station's only. A session is refused before it is
-   negotiated when the minute it will cost doesn't fit; a running one is
-   refused its next program at the cap and, a minute past it, its heartbeats.
+   negotiated when the minute it will cost doesn't fit, and that minute is held
+   in `live_session` while fal answers, so two tabs can't share it. A running
+   one is refused its next program at the cap and, a minute past it, its
+   heartbeats; a session with no row is refused them outright. One that runs
+   over midnight UTC is billed to each day for its part of it.
 4. **Reads budgeted too** — X bills per post returned, so what its adapter
    buys is priced into `source_read` as it lands and capped by
    `DAILY_READ_BUDGET_USD` (`src/lib/reads.ts`); between buys, `source_cache`
@@ -191,7 +194,11 @@ first invalidates the other.
   the owner is paying for, under a minute behind, with the LIVE badge. Needs a browser that plays WebM through MediaSource (Chrome, Edge,
   Firefox). The owner's browser uploads each chunk with a token minted by
   `POST /api/recordings/upload` (owner only, webm only, a chunk's worth of
-  bytes) and registers it with `POST /api/recordings`.
+  bytes) and registers it with `POST /api/recordings`, always in the order they
+  were cut (`src/lib/chunk-queue.ts`): one that won't upload is tried for twenty
+  seconds and then given up. So a missing chunk is a lost one, and the player
+  jumps the gap it leaves. The first chunk holds the stream's header, so it gets
+  five minutes.
 - **Database** (`src/db/drizzle-schema.ts`): better-auth tables, `source` (a
   user's connected feeds), `aired_item` (what aired where, by whom, when),
   `recording` (the replay's chunks). Degrades to in-memory maps when

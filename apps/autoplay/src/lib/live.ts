@@ -1,4 +1,4 @@
-import { and, eq, gte } from "drizzle-orm";
+import { and, eq, gt, lte, or, sql } from "drizzle-orm";
 
 import { db } from "#/db/drizzle-client.ts";
 import { airedItem, liveSession } from "#/db/drizzle-schema.ts";
@@ -17,13 +17,14 @@ const PROMO_LAST_DAY = "2026-09-14";
 
 /** A session is billed at least this long the moment it exists. */
 export const MIN_BILLED_SECONDS = 60;
+const MIN_BILLED_MS = MIN_BILLED_SECONDS * 1000;
 
 /** What one signed-in viewer may spend a day on their own channels. */
 export const DAILY_BUDGET_USD_PER_VIEWER = 20;
 
 /** What the whole station may spend a day, the owner's CH 01 included. */
 export const DAILY_BUDGET_USD = 50;
-const OVERRUN_GRACE_SECONDS = 60;
+const OVERRUN_GRACE_MS = 60_000;
 
 export const usdPerSecond = (day: string = today()) =>
   day <= PROMO_LAST_DAY ? PROMO_USD_PER_SECOND : LIST_USD_PER_SECOND;
@@ -41,20 +42,46 @@ export interface AiredStore {
 
 /** Whose session, when it was opened, and when it was last heard from. */
 export interface SessionSpan {
+  id: string;
   userId: string;
   startedAt: number;
   seenAt: number;
 }
 
+/** What may be billed since a time, in ms: by the whole station, and by the viewer unless they own it. */
+export interface BilledLimits {
+  station: number;
+  own?: number;
+}
+
 /** Where the meter's sessions are kept: the database, or memory while there is none. */
 export interface SessionStore {
-  /** A session fal has opened for this viewer. */
-  open: (id: string, userId: string, at: number) => Promise<void>;
+  /**
+   * Counts a session's first minute before fal opens it, unless that would bill past `limits` since
+   * `since` (unix ms). The check and the write are one step, so two tabs can't share the last minute.
+   */
+  reserve: (
+    session: { id: string; userId: string; at: number },
+    since: number,
+    limits: BilledLimits,
+  ) => Promise<boolean>;
+  /** fal opened the reserved session, under its own id: it is billed from now, not from the wait for it. */
+  open: (reservation: string, id: string, at: number) => Promise<void>;
+  /** fal didn't, so its minute was never billed. */
+  release: (reservation: string) => Promise<void>;
   /** A heartbeat for it; not this viewer's session, not counted. */
   touch: (id: string, userId: string, at: number) => Promise<void>;
-  /** Every session opened since `since` (unix ms). */
-  spans: (since: number) => Promise<SessionSpan[]>;
+  /** Every session billed for any time since `since` (unix ms), and the session `id` whatever its age. */
+  spans: (since: number, id?: string) => Promise<SessionSpan[]>;
 }
+
+const billedUntil = (span: SessionSpan) => Math.max(span.seenAt, span.startedAt + MIN_BILLED_MS);
+
+const billedMsSince = (spans: SessionSpan[], since: number) =>
+  spans.reduce(
+    (total, span) => total + Math.max(0, billedUntil(span) - Math.max(span.startedAt, since)),
+    0,
+  );
 
 export const memoryAiredStore = () => {
   const aired = new Map<string, Set<string>>();
@@ -75,15 +102,39 @@ export const memorySessionStore = () => {
   const sessions = new Map<string, SessionSpan>();
 
   return {
-    open: async (id, userId, at) => {
-      if (!sessions.has(id)) {
-        sessions.set(id, { seenAt: at, startedAt: at, userId });
+    open: async (reservation, id, at) => {
+      const session = sessions.get(reservation);
+
+      if (session !== undefined) {
+        sessions.delete(reservation);
+        sessions.set(id, { id, seenAt: at, startedAt: at, userId: session.userId });
       }
 
       await Promise.resolve();
     },
-    spans: async (since) =>
-      await Promise.resolve([...sessions.values()].filter((session) => session.startedAt >= since)),
+    release: async (reservation) => {
+      sessions.delete(reservation);
+
+      await Promise.resolve();
+    },
+    reserve: async ({ at, id, userId }, since, limits) => {
+      const spans = [...sessions.values()];
+      const own = spans.filter((span) => span.userId === userId);
+
+      const fits =
+        billedMsSince(spans, since) + MIN_BILLED_MS <= limits.station &&
+        (limits.own === undefined || billedMsSince(own, since) + MIN_BILLED_MS <= limits.own);
+
+      if (fits) {
+        sessions.set(id, { id, seenAt: at, startedAt: at, userId });
+      }
+
+      return await Promise.resolve(fits);
+    },
+    spans: async (since, id) =>
+      await Promise.resolve(
+        [...sessions.values()].filter((span) => billedUntil(span) > since || span.id === id),
+      ),
     touch: async (id, userId, at) => {
       const session = sessions.get(id);
 
@@ -114,23 +165,64 @@ export const databaseAiredStore = (database: NonNullable<typeof db>) =>
     },
   }) satisfies AiredStore;
 
+const billedUntilSql = sql<number>`max(${liveSession.seenAt}, ${liveSession.startedAt} + ${MIN_BILLED_MS})`;
+
 export const databaseSessionStore = (database: NonNullable<typeof db>) =>
   ({
-    open: async (id, userId, at) => {
+    open: async (reservation, id, at) => {
       await database
-        .insert(liveSession)
-        .values({ id, seenAt: at, startedAt: at, userId })
-        .onConflictDoNothing();
+        .update(liveSession)
+        .set({ id, seenAt: at, startedAt: at })
+        .where(eq(liveSession.id, reservation));
     },
-    spans: (since) =>
+    release: async (reservation) => {
+      await database.delete(liveSession).where(eq(liveSession.id, reservation));
+    },
+    reserve: async ({ at, id, userId }, since, limits) => {
+      const billed = sql<number>`coalesce(sum(max(0, ${billedUntilSql} - max(${liveSession.startedAt}, ${since}))), 0)`;
+      const station = database.select({ billed }).from(liveSession);
+
+      const own = database
+        .select({ billed })
+        .from(liveSession)
+        .where(eq(liveSession.userId, userId));
+
+      const reserved = await database
+        .insert(liveSession)
+        .select(
+          database
+            .select({
+              id: sql<string>`${id}`.as("id"),
+              seenAt: sql<number>`${at}`.as("seen_at"),
+              startedAt: sql<number>`${at}`.as("started_at"),
+              userId: sql<string>`${userId}`.as("user_id"),
+            })
+            .from(sql`(select 1)`)
+            .where(
+              and(
+                lte(sql`(${station})`, limits.station - MIN_BILLED_MS),
+                limits.own === undefined
+                  ? undefined
+                  : lte(sql`(${own})`, limits.own - MIN_BILLED_MS),
+              ),
+            ),
+        )
+        .returning({ id: liveSession.id });
+
+      return reserved.length > 0;
+    },
+    spans: (since, id) =>
       database
         .select({
+          id: liveSession.id,
           seenAt: liveSession.seenAt,
           startedAt: liveSession.startedAt,
           userId: liveSession.userId,
         })
         .from(liveSession)
-        .where(gte(liveSession.startedAt, since)),
+        .where(
+          or(gt(billedUntilSql, since), id === undefined ? undefined : eq(liveSession.id, id)),
+        ),
     touch: async (id, userId, at) => {
       await database
         .update(liveSession)
@@ -139,37 +231,67 @@ export const databaseSessionStore = (database: NonNullable<typeof db>) =>
     },
   }) satisfies SessionStore;
 
-const billedSeconds = (spans: SessionSpan[]) =>
-  spans.reduce(
-    (total, span) => total + Math.max(MIN_BILLED_SECONDS, (span.seenAt - span.startedAt) / 1000),
-    0,
-  );
+const msFor = (usd: number) => (usd / usdPerSecond()) * 1000;
+
+const limitsFor = (viewer: BudgetViewer) =>
+  ({
+    own: viewer.owner ? undefined : msFor(DAILY_BUDGET_USD_PER_VIEWER),
+    station: msFor(DAILY_BUDGET_USD),
+  }) satisfies BilledLimits;
+
+const msLeft = (viewer: BudgetViewer, spans: SessionSpan[], since: number) => {
+  const limits = limitsFor(viewer);
+  const station = limits.station - billedMsSince(spans, since);
+
+  if (limits.own === undefined) {
+    return station;
+  }
+
+  const own = spans.filter((span) => span.userId === viewer.userId);
+
+  return Math.min(station, limits.own - billedMsSince(own, since));
+};
 
 export const createProgramming = (store: AiredStore, sessions: SessionStore, reads: Reads) => {
-  const budgetLeft = async (viewer: BudgetViewer) => {
-    const spans = await sessions.spans(dayStart());
-    const rate = usdPerSecond();
-    const station = DAILY_BUDGET_USD - billedSeconds(spans) * rate;
+  const msLeftToday = async (viewer: BudgetViewer) => {
+    const since = dayStart();
 
-    if (viewer.owner) {
-      return station;
-    }
-
-    const own =
-      DAILY_BUDGET_USD_PER_VIEWER -
-      billedSeconds(spans.filter((span) => span.userId === viewer.userId)) * rate;
-
-    return Math.min(station, own);
+    return msLeft(viewer, await sessions.spans(since), since);
   };
 
-  const mayOpen = async (viewer: BudgetViewer) =>
-    (await budgetLeft(viewer)) >= MIN_BILLED_SECONDS * usdPerSecond();
+  const budgetLeft = async (viewer: BudgetViewer) =>
+    ((await msLeftToday(viewer)) / 1000) * usdPerSecond();
 
-  const mayContinue = async (viewer: BudgetViewer) =>
-    (await budgetLeft(viewer)) > -OVERRUN_GRACE_SECONDS * usdPerSecond();
+  const mayOpen = async (viewer: BudgetViewer) => (await msLeftToday(viewer)) >= MIN_BILLED_MS;
 
-  const sessionOpened = async (id: string, viewer: BudgetViewer, at: number = Date.now()) => {
-    await sessions.open(id, viewer.userId, at);
+  const reserveSession = async (viewer: BudgetViewer, at: number = Date.now()) => {
+    const id = crypto.randomUUID();
+    const session = { at, id, userId: viewer.userId };
+
+    return (await sessions.reserve(session, dayStart(), limitsFor(viewer))) ? id : undefined;
+  };
+
+  const mayContinue = async (id: string, viewer: BudgetViewer, at: number = Date.now()) => {
+    const since = dayStart();
+    const spans = await sessions.spans(since, id);
+    const live = spans.find((span) => span.id === id && span.userId === viewer.userId);
+
+    if (live === undefined) {
+      return false;
+    }
+
+    const running = { ...live, seenAt: Math.max(live.seenAt, at) };
+    const upToNow = spans.map((span) => (span === live ? running : span));
+
+    return msLeft(viewer, upToNow, since) > -OVERRUN_GRACE_MS;
+  };
+
+  const sessionOpened = async (reservation: string, id: string, at: number = Date.now()) => {
+    await sessions.open(reservation, id, at);
+  };
+
+  const sessionRefused = async (reservation: string) => {
+    await sessions.release(reservation);
   };
 
   const sessionSeen = async (id: string, viewer: BudgetViewer, at: number = Date.now()) => {
@@ -245,7 +367,16 @@ export const createProgramming = (store: AiredStore, sessions: SessionStore, rea
     } satisfies LivePayload;
   };
 
-  return { budgetLeft, mayContinue, mayOpen, nextProgram, sessionOpened, sessionSeen };
+  return {
+    budgetLeft,
+    mayContinue,
+    mayOpen,
+    nextProgram,
+    reserveSession,
+    sessionOpened,
+    sessionRefused,
+    sessionSeen,
+  };
 };
 
 /** The station's programming, on whichever stores the deployment has. */

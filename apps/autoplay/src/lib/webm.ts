@@ -55,14 +55,18 @@ export const readUint = (bytes: Uint8Array, at: number, length: number) => {
   return value;
 };
 
-const writeSize8 = (target: Uint8Array, at: number, value: number) => {
-  target[at] = 0x01;
+const writeUint = (target: Uint8Array, at: number, length: number, value: number) => {
   let rest = value;
 
-  for (let k = 7; k >= 1; k -= 1) {
+  for (let k = length - 1; k >= 0; k -= 1) {
     target[at + k] = rest % 256;
     rest = Math.floor(rest / 256);
   }
+};
+
+const writeSize8 = (target: Uint8Array, at: number, value: number) => {
+  target[at] = 0x01;
+  writeUint(target, at + 1, 7, value);
 };
 
 const encodeSize = (value: number) => {
@@ -153,6 +157,24 @@ const findSegment = (bytes: Uint8Array) => {
   } | null;
 };
 
+const timecodeOf = (bytes: Uint8Array, cluster: number) => {
+  const id = readVint(bytes, cluster, true);
+
+  if (id === null || id.value !== EBML_TIMECODE) {
+    return null;
+  }
+
+  const size = readVint(bytes, cluster + id.length, false);
+
+  if (size === null) {
+    return null;
+  }
+
+  const at = cluster + id.length + size.length;
+
+  return { at, length: size.value, value: readUint(bytes, at, size.value) };
+};
+
 /**
  * A recorder's stream as a file. MediaRecorder writes for a stream that may
  * never end: the Segment and every Cluster carry the "unknown size" marker
@@ -160,9 +182,14 @@ const findSegment = (bytes: Uint8Array) => {
  * and not for a `<video src>`: Safari refuses it and Chrome cannot seek it.
  * The sizes are filled in and a Duration written into Info. Nothing in such
  * a stream refers to a byte offset, so Info may grow. A stream that does not
- * parse comes back untouched.
+ * parse comes back untouched. `resumes` maps the offset of a cluster that
+ * follows a gap to the second it plays at with the gap closed.
  */
-export const finalizeWebm = (bytes: Uint8Array<ArrayBuffer>, durationSeconds: number) => {
+export const finalizeWebm = (
+  bytes: Uint8Array<ArrayBuffer>,
+  durationSeconds: number,
+  resumes: ReadonlyMap<number, number> = new Map(),
+) => {
   const found = findSegment(bytes);
 
   if (found === null) {
@@ -175,6 +202,8 @@ export const finalizeWebm = (bytes: Uint8Array<ArrayBuffer>, durationSeconds: nu
   let info: Element | undefined;
   let cluster: { sizeAt: number; body: number } | undefined;
   let cursor = segmentBody;
+  let origin: number | undefined;
+  let early = 0;
 
   while (cursor < bytes.length) {
     const id = readVint(bytes, cursor, true);
@@ -194,6 +223,19 @@ export const finalizeWebm = (bytes: Uint8Array<ArrayBuffer>, durationSeconds: nu
     if (id.value === EBML_CLUSTER) {
       if (cluster !== undefined) {
         writeSize8(out, cluster.sizeAt, cursor - cluster.body);
+      }
+
+      const timecode = timecodeOf(bytes, body);
+
+      if (timecode !== null) {
+        origin ??= timecode.value;
+        const resume = resumes.get(cursor);
+
+        if (resume !== undefined) {
+          early = Math.max(0, timecode.value - origin - Math.round(resume * 1000));
+        }
+
+        writeUint(out, timecode.at, timecode.length, timecode.value - early);
       }
 
       if (size.unknown && size.length === 8) {
@@ -257,4 +299,32 @@ export const finalizeWebm = (bytes: Uint8Array<ArrayBuffer>, durationSeconds: nu
   append(out.subarray(info.body + info.size));
 
   return result;
+};
+
+export interface WebmChunk {
+  index: number;
+  seconds: number;
+  bytes: Uint8Array;
+}
+
+/** A recording's chunks, in order, as one file. Where one was lost, those after it play that much sooner. */
+export const stitchWebm = (chunks: WebmChunk[]) => {
+  const stream = new Uint8Array(chunks.reduce((total, chunk) => total + chunk.bytes.length, 0));
+  const resumes = new Map<number, number>();
+  let offset = 0;
+  let seconds = 0;
+  let expected = 0;
+
+  for (const chunk of chunks) {
+    if (chunk.index !== expected) {
+      resumes.set(offset, seconds);
+    }
+
+    stream.set(chunk.bytes, offset);
+    offset += chunk.bytes.length;
+    seconds += chunk.seconds;
+    expected = chunk.index + 1;
+  }
+
+  return { bytes: finalizeWebm(stream, seconds, resumes), seconds };
 };

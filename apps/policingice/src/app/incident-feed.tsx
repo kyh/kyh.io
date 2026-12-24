@@ -17,6 +17,7 @@ import {
   useKeyboardShortcuts,
 } from "#/components/keyboard-shortcuts-provider.tsx";
 import { toast } from "#/components/toast.tsx";
+import type { VoteType } from "#/db/drizzle-schema.ts";
 import { authClient } from "#/lib/auth-client.ts";
 import { formString } from "#/lib/form-utils.ts";
 import {
@@ -32,8 +33,16 @@ import {
   togglePinIncident,
   updateIncidentDetails,
 } from "#/lib/incident-action.ts";
+import { countsWithVote, shownCounts } from "#/lib/vote-counts.ts";
+import type { LocalCounts, VoteCounts } from "#/lib/vote-counts.ts";
 
 type Incident = Awaited<ReturnType<typeof getIncidents>>["incidents"][0];
+
+const servedCounts = (incident: Incident) =>
+  ({
+    justified: incident.justifiedCount,
+    unjustified: incident.unjustifiedCount,
+  }) satisfies VoteCounts;
 
 const LazyIncidentCard = ({
   incidentId,
@@ -215,9 +224,8 @@ export const IncidentFeed = ({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [userVotes, setUserVotes] = useState(initialUserVotes);
 
-  const [voteCounts, setVoteCounts] = useState<
-    Record<number, { unjustified: number; justified: number }>
-  >({});
+  const [voteCounts, setVoteCounts] = useState<Record<number, LocalCounts | undefined>>({});
+  const votingRef = useRef(new Set<number>());
 
   const [editingIncident, setEditingIncident] = useState<Incident | null>(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -353,71 +361,52 @@ export const IncidentFeed = ({
   }, [nextOffset, isLoading, searchResults, loadMore]);
 
   const handleVote = useCallback(
-    async (incidentId: number, type: "unjustified" | "justified") => {
-      const session = await authClient.getSession();
-
-      if (!session.data) {
-        await authClient.signIn.anonymous();
+    async (incident: Incident, type: VoteType) => {
+      if (votingRef.current.has(incident.id)) {
+        return;
       }
 
-      const prevVote = userVotes[incidentId];
+      votingRef.current.add(incident.id);
+      const prevVote = userVotes[incident.id];
+      const prevCounts = voteCounts[incident.id];
+      let voted = false;
 
-      const prevCounts = voteCounts[incidentId] ?? {
-        justified: 0,
-        unjustified: 0,
-      };
+      try {
+        const session = await authClient.getSession();
 
-      if (prevVote === type) {
-        setUserVotes((prev) =>
-          Object.fromEntries(Object.entries(prev).filter(([id]) => Number(id) !== incidentId)),
-        );
-        setVoteCounts((prev) => {
-          const cur = prev[incidentId] ?? { justified: 0, unjustified: 0 };
+        if (!session.data) {
+          await authClient.signIn.anonymous();
+        }
 
-          return {
-            ...prev,
-            [incidentId]: {
-              justified: cur.justified - (type === "justified" ? 1 : 0),
-              unjustified: cur.unjustified - (type === "unjustified" ? 1 : 0),
-            },
-          };
-        });
-      } else {
-        setUserVotes((prev) => ({ ...prev, [incidentId]: type }));
-        setVoteCounts((prev) => {
-          const cur = prev[incidentId] ?? { justified: 0, unjustified: 0 };
-          const otherDelta = prevVote === undefined ? 0 : -1;
+        if (prevVote === type) {
+          setUserVotes((prev) =>
+            Object.fromEntries(Object.entries(prev).filter(([id]) => Number(id) !== incident.id)),
+          );
+        } else {
+          setUserVotes((prev) => ({ ...prev, [incident.id]: type }));
+        }
 
-          return {
-            ...prev,
-            [incidentId]: {
-              justified: cur.justified + (type === "justified" ? 1 : otherDelta),
-              unjustified: cur.unjustified + (type === "unjustified" ? 1 : otherDelta),
-            },
-          };
-        });
-      }
-
-      const result = await submitVote({ incidentId, type });
-
-      if (!result.success) {
-        setUserVotes((prev) => ({ ...prev, [incidentId]: prevVote }));
         setVoteCounts((prev) => ({
           ...prev,
-          [incidentId]: prevCounts,
+          [incident.id]: countsWithVote(servedCounts(incident), prevCounts, prevVote, type),
         }));
+
+        const result = await submitVote({ incidentId: incident.id, type });
+        voted = result.success;
+      } catch (error_) {
+        console.error("Vote failed:", error_);
+      }
+
+      if (!voted) {
+        setUserVotes((prev) => ({ ...prev, [incident.id]: prevVote }));
+        setVoteCounts((prev) => ({ ...prev, [incident.id]: prevCounts }));
         toast.error("Failed to vote");
       }
+
+      votingRef.current.delete(incident.id);
     },
     [userVotes, voteCounts],
   );
-
-  const getVoteCount = (incident: Incident, type: "unjustified" | "justified") => {
-    const base = type === "unjustified" ? incident.unjustifiedCount : incident.justifiedCount;
-    const extra = voteCounts[incident.id]?.[type] ?? 0;
-
-    return base + extra;
-  };
 
   const handleReport = useCallback(async (incidentId: number) => {
     await reportIncident({ incidentId });
@@ -579,8 +568,7 @@ export const IncidentFeed = ({
           ) : (
             <div className="divide-y divide-border">
               {(searchResults ?? allIncidents).map((incident) => {
-                const unjustifiedCount = getVoteCount(incident, "unjustified");
-                const justifiedCount = getVoteCount(incident, "justified");
+                const counts = shownCounts(servedCounts(incident), voteCounts[incident.id]);
                 const userVote = userVotes[incident.id];
 
                 return (
@@ -591,11 +579,11 @@ export const IncidentFeed = ({
                       incidentDate={incident.incidentDate}
                       createdAt={incident.createdAt}
                       videos={incident.videos}
-                      unjustifiedCount={unjustifiedCount}
-                      justifiedCount={justifiedCount}
+                      unjustifiedCount={counts.unjustified}
+                      justifiedCount={counts.justified}
                       userVote={userVote}
                       onVote={(type) => {
-                        void handleVote(incident.id, type);
+                        void handleVote(incident, type);
                       }}
                       pinned={incident.pinned}
                       headerRight={

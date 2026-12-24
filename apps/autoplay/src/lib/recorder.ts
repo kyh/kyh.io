@@ -4,6 +4,7 @@ import { upload } from "@vercel/blob/client";
 
 import type { LiveProgram, RecordingRequest } from "#/lib/api-contract.ts";
 import { jsonRequest } from "#/lib/api-contract.ts";
+import { createChunkQueue } from "#/lib/chunk-queue.ts";
 import { EBML_CLUSTER, EBML_SEGMENT, EBML_TIMECODE, readUint, readVint } from "#/lib/webm.ts";
 
 const VIDEO_BITS_PER_SECOND = 1_500_000;
@@ -11,6 +12,9 @@ const MIME_TYPE = "video/webm;codecs=vp8,opus";
 const SLICE_MS = 2000;
 const CHUNK_MS = 10_000;
 const MAX_PENDING_BYTES = 8 * 1024 * 1024;
+
+// WARNING: keep `registerMs` and `uploadMs` together well under the replay's ON_AIR_MS: a chunk being retried holds back the ones after it, and a replay that hears nothing for that long takes the session for over.
+const PUBLISH_LIMITS = { firstMs: 300_000, pauseMs: 1000, registerMs: 10_000, uploadMs: 20_000 };
 
 export interface OnAir {
   program: LiveProgram;
@@ -32,26 +36,36 @@ interface Cluster {
   timecode: number;
 }
 
-const publish = async (
+interface Chunk {
+  index: number;
+  bytes: Uint8Array<ArrayBuffer>;
+  seconds: number;
+  onAir: OnAir;
+}
+
+const uploadChunk = async (
   sourceId: string,
   sessionId: string,
-  index: number,
-  bytes: Uint8Array<ArrayBuffer>,
-  seconds: number,
-  onAir: OnAir,
+  { bytes, index }: Chunk,
+  abortSignal: AbortSignal,
 ) => {
-  if (bytes.length === 0) {
-    return;
-  }
-
   const file = new Blob([bytes], { type: "video/webm" });
 
-  const put = await upload(`recordings/${sourceId}/${sessionId}/${index}.webm`, file, {
+  return await upload(`recordings/${sourceId}/${sessionId}/${index}.webm`, file, {
+    abortSignal,
     access: "public",
     contentType: "video/webm",
     handleUploadUrl: "/api/recordings/upload",
   });
+};
 
+const registerChunk = async (
+  sourceId: string,
+  sessionId: string,
+  { bytes, index, onAir, seconds }: Chunk,
+  url: string,
+  signal: AbortSignal,
+) => {
   const { prompt: _prompt, ...program } = onAir.program;
 
   const body: RecordingRequest = {
@@ -62,10 +76,14 @@ const publish = async (
     seconds,
     sessionId,
     sourceId,
-    url: put.url,
+    url,
   };
 
-  await fetch("/api/recordings", jsonRequest("POST", body));
+  const response = await fetch("/api/recordings", { ...jsonRequest("POST", body), signal });
+
+  if (!response.ok) {
+    throw new Error(`Chunk ${index} was refused: ${response.status}`);
+  }
 };
 
 export const createRecorder = (stream: MediaStream, sourceId: string, onAir: OnAir) => {
@@ -85,7 +103,7 @@ export const createRecorder = (stream: MediaStream, sourceId: string, onAir: OnA
   let cursor = 0;
   let clusters: Cluster[] = [];
   let queue = Promise.resolve();
-  const uploads = new Map<number, Promise<void>>();
+  const chunks = createChunkQueue(PUBLISH_LIMITS);
 
   const walk = () => {
     for (;;) {
@@ -140,15 +158,17 @@ export const createRecorder = (stream: MediaStream, sourceId: string, onAir: OnA
   };
 
   const cut = (at: number, seconds: number, timecode?: number) => {
-    const chunk = pending.slice(0, at);
-    const chunkIndex = index;
+    const chunk: Chunk = { bytes: pending.slice(0, at), index, onAir: chunkOnAir, seconds };
 
-    const settled = (async () => {
-      await publish(sourceId, sessionId, chunkIndex, chunk, seconds, chunkOnAir).catch(() => null);
-      uploads.delete(chunkIndex);
-    })();
+    if (chunk.bytes.length > 0) {
+      chunks.add(
+        async (signal) => await uploadChunk(sourceId, sessionId, chunk, signal),
+        async (stored, signal) => {
+          await registerChunk(sourceId, sessionId, chunk, stored.url, signal);
+        },
+      );
+    }
 
-    uploads.set(chunkIndex, settled);
     index += 1;
     pending = pending.slice(at);
     cursor -= at;
@@ -222,7 +242,7 @@ export const createRecorder = (stream: MediaStream, sourceId: string, onAir: OnA
   };
 
   const requestFile = async () => {
-    await Promise.all(uploads.values());
+    await chunks.settled();
     await fetch("/api/replay/file", jsonRequest("POST", { sessionId, sourceId }));
   };
 
