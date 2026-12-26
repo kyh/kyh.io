@@ -716,16 +716,112 @@ html[data-tint] {
 }
 
 /* What goes off behind every page in a theme that has it
-   (src/themes/sky.tsx): fireworks on a canvas fixed behind everything,
-   the page's own background under them, faint enough to read over. */
+   (src/themes/sky.tsx): fireworks on a canvas fixed behind everything, the
+   page's own background under them, held back behind the column of text so it
+   reads over them. */
 .theme-sky {
   position: fixed;
   inset: 0;
   z-index: -1;
   width: 100%;
   height: 100%;
-  opacity: 0.6;
   pointer-events: none;
+  mask-image: linear-gradient(to bottom, #000 6rem, rgb(0 0 0 / 45%) 12rem);
+
+  @media (width >= 60rem) {
+    mask-image: linear-gradient(
+      to right,
+      #000 calc(50% - 26rem),
+      rgb(0 0 0 / 42%) calc(50% - 15rem),
+      rgb(0 0 0 / 42%) calc(50% + 15rem),
+      #000 calc(50% + 26rem)
+    );
+  }
+}
+
+/* Where they're shot from: the rack along the foot of the screen, over the
+   page and under the dock, the page's own background coming up behind it so
+   that text scrolling by fades out before it gets there. */
+.theme-ground {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+  height: 190px;
+  pointer-events: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 84px;
+    backdrop-filter: blur(5px);
+    background: var(--bg-highlighted);
+    mask-image: linear-gradient(to top, rgb(0 0 0 / 94%) 36px, transparent 80px);
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.theme-matchbox {
+  position: absolute;
+  right: 11px;
+  bottom: 0;
+  width: 74px;
+  height: 64px;
+  border-radius: 8px;
+  cursor: pointer;
+  pointer-events: auto;
+
+  &:focus-visible {
+    outline: 1.5px solid var(--link-color-hover);
+  }
+
+  span {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 4px);
+    padding: 2px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--body-color);
+    font-size: 0.75rem;
+    white-space: pre;
+    background: var(--panel);
+    animation: matchbox-says 7s ease-out both;
+
+    @media (width < 40rem) {
+      right: -6px;
+      padding: 1px 7px;
+      font-size: 0.7rem;
+    }
+  }
+
+  &:is(:hover, :focus-visible) span {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+@keyframes matchbox-says {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  8%,
+  88% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 @theme inline {

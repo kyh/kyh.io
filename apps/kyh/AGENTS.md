@@ -94,6 +94,14 @@ The rest is by hand:
 - The themes menu (`components/theme-bloom.tsx`, Base UI's Menu with it) is
   lazy: the dock fetches it once the toggle's hovered or pressed, and draws it
   from the first bloom. Never import it statically.
+- The Lunar New Year fireworks (`sky.tsx`, `fireworks/`): `stage.ts` runs them
+  on two canvases, loaded only with the theme. `show.ts` and `shells.ts` are the
+  show itself, drawn from its clock with no state per star, so two windows can
+  draw one sky. Pressing the matchbox opens `/match` (`src/lib/match-html.ts`),
+  an empty page that hands itself to the page that opened it through
+  `window.opener.takeMatch`; `match-window.ts` runs it from there, and
+  `windows.ts` holds the geometry between the two. Where a second window can't
+  open (touch, a blocked popup), the fuse lights again on the page.
 - The homepage hat is pictured on the server (`themes/hat-pictures.ts` →
   `city/picture.ts`), so the page loads no town code.
 
