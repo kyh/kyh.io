@@ -51,6 +51,47 @@ const openThemes = async (page: Page) => {
   await page.getByRole("button", { name: /^(?:Switch|Back) to /u }).press("ArrowUp");
 };
 
+interface At {
+  x: number;
+  y: number;
+}
+
+const DRAG_STEPS = 24;
+
+const moveAlong: (page: Page, from: At, to: At, step?: number) => Promise<void> = async (
+  page,
+  from,
+  to,
+  step = 1,
+) => {
+  if (step <= DRAG_STEPS) {
+    const t = step / DRAG_STEPS;
+    await page.mouse.move(from.x + (to.x - from.x) * t, from.y + (to.y - from.y) * t);
+    await page.waitForTimeout(16);
+    await moveAlong(page, from, to, step + 1);
+  }
+};
+
+const centerOf = async (page: Page, selector: string) => {
+  const box = await page.locator(selector).first().boundingBox();
+
+  if (!box) {
+    throw new Error(`${selector} isn't on screen`);
+  }
+
+  return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+};
+
+const pull = async (page: Page, bulb: string, to: (from: At) => At) => {
+  const from = await centerOf(page, bulb);
+  await page.mouse.move(from.x, from.y);
+  await page.mouse.down();
+  await moveAlong(page, from, to(from));
+  await page.mouse.up();
+};
+
+const looseHooks = async (page: Page) => await page.locator("[data-hook][data-loose]").count();
+
 const WORDS_PLAYED_BY_NOW = 20;
 
 const backToFirstWord: (page: Page, left?: number) => Promise<void> = async (
@@ -215,6 +256,41 @@ export const FLOWS = {
       ];
     },
     summary: "Pick Halloween from the dock's themes menu and see the site wear it",
+  },
+  "kyh-lights": {
+    app: "kyh",
+    files: [
+      "apps/kyh/src/themes/garland.tsx",
+      "apps/kyh/src/themes/garland-pull.ts",
+      "apps/kyh/src/themes/strand.ts",
+    ],
+    route: "/",
+    run: async ({ page }) => {
+      await openThemes(page);
+      await page.getByRole("menuitemradio", { name: "Christmas" }).press("Enter");
+      await page.locator("[data-garland='lights']").waitFor();
+
+      const bulb = "[data-grab-bulb='9']";
+      await page.locator(bulb).hover();
+      await page.waitForTimeout(500);
+      await pull(page, bulb, ({ x, y }) => ({ x, y: y + 160 }));
+      await page.locator("[data-hook][data-loose]").first().waitFor();
+      const pulledOff = await looseHooks(page);
+      await page.waitForTimeout(1500);
+
+      const hook = await centerOf(page, "[data-hook][data-loose] .light-hook-catch");
+      await pull(page, bulb, () => ({ x: hook.x, y: hook.y + 4 }));
+      await page.waitForTimeout(800);
+      const afterRehook = await looseHooks(page);
+
+      if (afterRehook !== pulledOff - 1) {
+        throw new Error(`${pulledOff} hooks loose, then ${afterRehook} after putting one back`);
+      }
+
+      return [`hooks pulled off: ${pulledOff}`, `back on one, still off: ${afterRehook}`];
+    },
+    summary:
+      "Pull a bulb down to unhook the Christmas lights, then carry the wire back onto a hook",
   },
 } satisfies Record<string, Flow>;
 

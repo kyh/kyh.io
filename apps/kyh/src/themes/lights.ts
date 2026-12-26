@@ -41,6 +41,37 @@ const along = (t: number) => {
   return { slope, y };
 };
 
+/** Points along the wire a bulb's stretch of it is strung through: each bulb hangs from the second. */
+export const KNOTS_PER_BULB = 2;
+
+/** And a scallop's: each hook holds every `KNOTS_PER_SPAN`th. */
+export const KNOTS_PER_SPAN = PER_SPAN * KNOTS_PER_BULB;
+
+/** The wire as the points it's strung through, hook to hook, the last hook last. */
+export const knotsOf = (spans = SPANS) => [
+  ...Array.from({ length: spans * KNOTS_PER_SPAN }, (_, index) => {
+    const t = (index % KNOTS_PER_SPAN) / KNOTS_PER_SPAN;
+
+    return { x: round(Math.floor(index / KNOTS_PER_SPAN) * SPAN + t * SPAN), y: round(along(t).y) };
+  }),
+  { x: spans * SPAN, y: HOOK },
+];
+
+/** Degrees a bulb hanging from a knot tips, as the wire either side of it leans. */
+export const tiltOf = (knots: readonly { x: number; y: number }[], index: number) => {
+  const before = knots[index - 1];
+  const after = knots[index + 1];
+
+  if (!before || !after) {
+    return 0;
+  }
+
+  const across = after.x - before.x;
+  const lean = Math.atan2((after.y - before.y) * (Math.sign(across) || 1), Math.abs(across));
+
+  return ((lean * 180) / Math.PI) * 0.8;
+};
+
 /** The wire: one dipping curve per scallop, hook to hook. */
 export const wirePath = (spans = SPANS) =>
   Array.from({ length: spans }, (_, index) => {

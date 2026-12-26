@@ -523,11 +523,15 @@ html[data-tint] {
   top: 0;
   right: 0;
   left: 0;
-  overflow: hidden;
+  overflow: clip visible;
   pointer-events: none;
 
   @media (width < 40rem) {
     zoom: 0.75;
+  }
+
+  &[data-pulling] * {
+    cursor: grabbing;
   }
 }
 
@@ -669,6 +673,55 @@ html[data-tint] {
   stroke: #c7ccd1;
   stroke-width: 1.1;
   stroke-linecap: round;
+}
+
+/* What a hand takes hold of: the wire, a little either side, and each bulb. */
+.light-grab {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16;
+  pointer-events: stroke;
+  cursor: grab;
+  touch-action: none;
+}
+
+.light-hit {
+  fill: transparent;
+  pointer-events: fill;
+  cursor: grab;
+  touch-action: none;
+}
+
+/* A hook the wire's been pulled off shows itself, and lights up as the wire's carried over it. */
+.light-hook-catch {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    fill 0.2s,
+    stroke 0.2s,
+    scale 0.2s;
+}
+
+.light-hook[data-loose] {
+  stroke: #fff;
+
+  .light-hook-catch {
+    fill: rgb(255 219 137 / 0.08);
+    stroke: rgb(255 219 137 / 0.85);
+    stroke-width: 1.4;
+    stroke-dasharray: 3 3;
+    scale: 1.6;
+  }
+}
+
+.light-hook[data-target] .light-hook-catch {
+  fill: rgb(255 219 137 / 0.35);
+  stroke: #ffdb89;
+  stroke-dasharray: none;
+  scale: 2;
 }
 
 .light-socket-ribs {

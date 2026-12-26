@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
+import type { Pull } from "./garland-pull.ts";
 import type { Bulb } from "./lights.ts";
 import { useSvgId } from "#/lib/svg-id.ts";
 import { themeOf } from "./index.ts";
@@ -39,22 +40,32 @@ const Bulbs = ({
   children,
 }: {
   phase?: number;
-  children: (bulb: Bulb) => React.ReactNode;
+  children: (bulb: Bulb, index: number) => React.ReactNode;
 }) =>
-  BULBS.filter((bulb) => phase === undefined || bulb.phase === phase).map((bulb) => (
-    <g key={bulb.x} transform={placeOf(bulb)} className="light" data-color={bulb.color}>
-      {children(bulb)}
-    </g>
-  ));
+  BULBS.map((bulb, index) =>
+    phase === undefined || bulb.phase === phase ? (
+      <g
+        key={bulb.x}
+        transform={placeOf(bulb)}
+        className="light"
+        data-color={bulb.color}
+        data-bulb={index}
+      >
+        {children(bulb, index)}
+      </g>
+    ) : null,
+  );
 
 const Layer = ({
   children,
   phase,
   height = HEIGHT,
+  strand,
 }: {
   children: React.ReactNode;
   phase?: number;
   height?: number;
+  strand?: boolean;
 }) => (
   <svg
     width={WIDTH}
@@ -62,6 +73,7 @@ const Layer = ({
     viewBox={`0 0 ${WIDTH} ${height}`}
     className="theme-garland-layer"
     data-phase={phase}
+    data-strand={strand}
   >
     {children}
   </svg>
@@ -129,6 +141,81 @@ const usePausedOffscreen = (garland: React.RefObject<HTMLDivElement | null>, sho
   }, [garland, shown]);
 };
 
+const isGrip = (target: EventTarget | null) =>
+  target instanceof Element && target.closest("[data-grab], [data-grab-bulb]") !== null;
+
+const loadPull = async (root: HTMLElement) => {
+  const { createPull } = await import("./garland-pull.ts");
+
+  return createPull(root);
+};
+
+const stopPull = async (pending: Promise<Pull | null> | null) => {
+  const loaded = await pending;
+  loaded?.stop();
+};
+
+const useStrandPull = (garland: React.RefObject<HTMLDivElement | null>, shown: boolean) => {
+  useEffect(() => {
+    let cleanup: (() => void) | undefined;
+
+    const element = garland.current;
+
+    if (shown && element) {
+      let pull: Promise<Pull | null> | null = null;
+
+      const held = new Set<number>();
+
+      const load = async () => {
+        pull ??= loadPull(element).catch(() => null);
+
+        return await pull;
+      };
+
+      const pressOnceLoaded = async (event: PointerEvent) => {
+        const loaded = await load();
+
+        if (loaded && held.has(event.pointerId)) {
+          loaded.press(event);
+        }
+      };
+
+      const over = (event: PointerEvent) => {
+        if (isGrip(event.target)) {
+          void load();
+        }
+      };
+
+      const down = (event: PointerEvent) => {
+        if (isGrip(event.target)) {
+          event.preventDefault();
+          held.add(event.pointerId);
+          void pressOnceLoaded(event);
+        }
+      };
+
+      const up = (event: PointerEvent) => {
+        held.delete(event.pointerId);
+      };
+
+      element.addEventListener("pointerover", over);
+      element.addEventListener("pointerdown", down);
+      addEventListener("pointerup", up, true);
+      addEventListener("pointercancel", up, true);
+
+      cleanup = () => {
+        element.removeEventListener("pointerover", over);
+        element.removeEventListener("pointerdown", down);
+        removeEventListener("pointerup", up, true);
+        removeEventListener("pointercancel", up, true);
+        void stopPull(pull);
+      };
+    }
+
+    return cleanup;
+  }, [garland, shown]);
+};
+
 export const ThemeGarland = () => {
   const { garland } = themeOf(useTheme());
   const pathname = usePathname();
@@ -136,6 +223,7 @@ export const ThemeGarland = () => {
   const id = useSvgId("garland");
   const shown = garland !== null && !DRAWS_ITS_OWN.has(pathname);
   usePausedOffscreen(ref, shown);
+  useStrandPull(ref, shown);
 
   if (!shown) {
     return null;
@@ -225,20 +313,28 @@ export const ThemeGarland = () => {
             <Bulbs phase={phase}>{(bulb) => <LitGlass id={id} bulb={bulb} />}</Bulbs>
           </Layer>
         ))}
-        <Layer>
-          <path d={WIRE} className="light-cord" />
-          <path d={WIRE} className="light-cord-twist" />
-          {HOOKS.map((x) => (
-            <g key={x} transform={`translate(${x} ${HOOK})`} className="light-hook">
+        <Layer strand>
+          <path d={WIRE} className="light-cord" data-cord />
+          <path d={WIRE} className="light-cord-twist" data-cord />
+          <path d={WIRE} className="light-grab" data-cord data-grab />
+          {HOOKS.map((x, index) => (
+            <g
+              key={x}
+              transform={`translate(${x} ${HOOK})`}
+              className="light-hook"
+              data-hook={index}
+            >
+              <circle r={9} className="light-hook-catch" />
               <path d="M0-6.5V-2.4" />
               <circle r={2.4} />
             </g>
           ))}
           <Bulbs>
-            {() => (
+            {(_, index) => (
               <>
                 <path d={SOCKET} fill={`url(#${id}-socket)`} />
                 <path d={SOCKET_RIBS} className="light-socket-ribs" />
+                <circle cy={GLASS_Y - 3} r={9} className="light-hit" data-grab-bulb={index} />
               </>
             )}
           </Bulbs>
