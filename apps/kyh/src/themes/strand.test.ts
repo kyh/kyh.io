@@ -99,7 +99,7 @@ test("carried to a loose hook and let go, the wire goes back on it", () => {
   assert.equal(knot.y, hook.y);
 });
 
-test("a long pull down strips every hook on screen, one by one", () => {
+test("a long pull strips the hooks on screen one by one, but never the first or last", () => {
   const strand = createStrand({ floor: FLOOR, reduced: false, spans: 6, width: 3 * SPAN });
   const middle = strand.knots[KNOTS_PER_SPAN + 3];
   assert.ok(middle);
@@ -107,9 +107,10 @@ test("a long pull down strips every hook on screen, one by one", () => {
   const now = pullTo(strand, middle.x, 600, 0);
   run(strand, 120, now);
 
-  const onScreen = strand.hooks.filter(({ x }) => x <= 3 * SPAN);
-  assert.ok(onScreen.every(({ loose }) => loose));
-  assert.ok(strand.hooks.filter(({ x }) => x > 3 * SPAN).every(({ loose }) => !loose));
+  assert.deepEqual(
+    strand.hooks.map(({ loose }) => loose),
+    [false, true, true, false, false, false, false],
+  );
 });
 
 test("a bulb pressed and let go without moving was tapped", () => {

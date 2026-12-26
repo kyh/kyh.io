@@ -1,4 +1,4 @@
-import { KNOTS_PER_BULB, KNOTS_PER_SPAN, knotsOf, SPANS, tiltOf } from "./lights.ts";
+import { KNOTS_PER_BULB, KNOTS_PER_SPAN, knotsOf, SPAN, SPANS, tiltOf } from "./lights.ts";
 
 /** A point of the wire, where it is and where it was a step ago; held still while pinned. */
 export interface Knot {
@@ -183,7 +183,7 @@ export const looseCount = (strand: Strand) => strand.hooks.filter(({ loose }) =>
 export const isBusy = (strand: Strand) =>
   strand.grab !== null || strand.settle !== null || strand.strip !== null;
 
-const reachable = (strand: Strand, hook: Hook) => hook.x <= strand.width;
+const removable = (strand: Strand, hook: Hook) => hook.x > 0 && hook.x + SPAN <= strand.width;
 
 export const loosen = (strand: Strand, hook: Hook) => {
   const knot = strand.knots[hook.knot];
@@ -198,7 +198,7 @@ export const loosen = (strand: Strand, hook: Hook) => {
 };
 
 const strip = (strand: Strand, from: number) => {
-  const left = strand.hooks.filter((hook) => !hook.loose && reachable(strand, hook));
+  const left = strand.hooks.filter((hook) => !hook.loose && removable(strand, hook));
   left.sort((a, b) => Math.abs(a.knot - from) - Math.abs(b.knot - from));
   strand.strip = left.length > 0 ? left : null;
   strand.next = 0;
@@ -260,7 +260,7 @@ export const drag = (strand: Strand, x: number, y: number, now: number) => {
     null;
 
   const pulledDown = y - held.y > PULL_DOWN && held.y < strand.floor * 0.52;
-  const anyLeft = strand.hooks.some((hook) => !hook.loose && reachable(strand, hook));
+  const anyLeft = strand.hooks.some((hook) => !hook.loose && removable(strand, hook));
 
   if (strand.target === null && strand.strip === null && pulledDown && anyLeft) {
     if (y > strand.floor * 0.62 && y - held.y > STRIP_DOWN) {
@@ -289,7 +289,7 @@ const loosenStretched = (strand: Strand, from: number, x: number, y: number, now
   for (const hook of [before, after]) {
     const knot = hook ? strand.knots[hook.knot] : undefined;
 
-    if (hook && knot && held && reachable(strand, hook)) {
+    if (hook && knot && held && removable(strand, hook)) {
       const stretch = Math.hypot(x - hook.x, y - hook.y) - Math.abs(held.arc - knot.arc);
 
       if (stretch > most) {

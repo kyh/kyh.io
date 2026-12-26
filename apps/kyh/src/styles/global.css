@@ -705,18 +705,6 @@ html[data-tint] {
     scale 0.2s;
 }
 
-.light-hook[data-loose] {
-  stroke: #fff;
-
-  .light-hook-catch {
-    fill: rgb(255 219 137 / 0.08);
-    stroke: rgb(255 219 137 / 0.85);
-    stroke-width: 1.4;
-    stroke-dasharray: 3 3;
-    scale: 1.6;
-  }
-}
-
 .light-hook[data-target] .light-hook-catch {
   fill: rgb(255 219 137 / 0.35);
   stroke: #ffdb89;
