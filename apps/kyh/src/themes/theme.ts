@@ -26,7 +26,7 @@ export type Corners = "webs";
 /** What's strung along the top of the page: Christmas lights, twinkling. */
 export type Garland = "lights";
 
-/** What goes off behind every page: fireworks, bursting and falling. */
+/** What goes off behind every page: fireworks, shot from a fuse burning along its foot. */
 export type Sky = "fireworks";
 
 /** One side of a bit of confetti and its flip side. */
