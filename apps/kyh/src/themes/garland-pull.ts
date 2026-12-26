@@ -137,7 +137,6 @@ export const createPull = (root: HTMLElement) => {
     for (const [index, hook] of now.hooks.entries()) {
       for (const element of hooks.get(index) ?? []) {
         element.toggleAttribute("data-loose", hook.loose);
-        element.toggleAttribute("data-target", now.target === hook);
       }
     }
 

@@ -324,7 +324,6 @@ export const ThemeGarland = () => {
               className="light-hook"
               data-hook={index}
             >
-              <circle r={9} className="light-hook-catch" />
               <path d="M0-6.5V-2.4" />
               <circle r={2.4} />
             </g>

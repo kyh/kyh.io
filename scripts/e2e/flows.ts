@@ -278,7 +278,7 @@ export const FLOWS = {
       const pulledOff = await looseHooks(page);
       await page.waitForTimeout(1500);
 
-      const hook = await centerOf(page, "[data-hook][data-loose] .light-hook-catch");
+      const hook = await centerOf(page, "[data-hook][data-loose]");
       await pull(page, bulb, () => ({ x: hook.x, y: hook.y + 4 }));
       await page.waitForTimeout(800);
       const afterRehook = await looseHooks(page);
