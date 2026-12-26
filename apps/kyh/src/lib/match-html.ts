@@ -19,7 +19,7 @@ export const buildMatchHtml = () => `<!doctype html>
 <meta name="description" content="A match for the fireworks on ${siteConfig.siteName}.">
 <link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml">
 <style>
-html { --deep: var(--colors-gray1000, #0a0302); color-scheme: dark; height: 100%; background-color: var(--deep); background-image: linear-gradient(to top, color-mix(in srgb, var(--deep) 94%, transparent) 36px, transparent 80px), radial-gradient(var(--night-w, 150%) var(--night-h, 150%) at var(--night-x, 0%) var(--night-y, 20%), var(--deep) 20%, var(--colors-gray900, #2a0505)); }
+html { --deep: var(--colors-gray1000, #0a0302); color-scheme: dark; height: 100%; background-color: var(--deep); background-image: radial-gradient(var(--night-w, 150%) var(--night-h, 150%) at var(--night-x, 0%) var(--night-y, 20%), var(--deep) 20%, var(--colors-gray900, #2a0505)); }
 body { height: 100%; margin: 0; overflow: hidden; position: relative; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
 canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 button { position: absolute; width: 74px; height: 78px; padding: 0; border: 0; border-radius: 8px; background: none; cursor: grab; touch-action: none; }
@@ -33,9 +33,10 @@ p { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden;
 <button type="button" aria-label="Strike a match and light the fuse"></button>
 <p role="status"></p>
 <script>
-let lit = false;
-try { if (window.opener?.takeMatch) { window.opener.takeMatch(window); lit = true; } } catch {}
-if (!lit) location.replace("/");
+let takeMatch;
+try { takeMatch = window.opener?.takeMatch; } catch {}
+if (takeMatch) takeMatch(window);
+else location.replace("/");
 </script>
 </body>
 </html>

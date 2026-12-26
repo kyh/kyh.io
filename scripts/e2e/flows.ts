@@ -271,7 +271,7 @@ export const FLOWS = {
     run: async ({ page }) => {
       await openThemes(page);
       await page.getByRole("menuitemradio", { name: "Lunar New Year" }).press("Enter");
-      const matchbox = page.getByRole("button", { name: "Light it from the other side" });
+      const matchbox = page.getByRole("button", { name: "Light the fireworks again" });
       await matchbox.waitFor({ timeout: BURNT_OUT_WITHIN_MS });
 
       const opening = page.waitForEvent("popup");

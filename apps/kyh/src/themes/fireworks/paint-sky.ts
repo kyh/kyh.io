@@ -6,7 +6,12 @@ import { burnOf, carryOf } from "./shells.ts";
 import { climbAt } from "./show.ts";
 
 const LEVELS = 5;
-const JOINTS = 9;
+const JOINTS = 14;
+const PACKED = 6;
+const HOLLOW = 0.55;
+const SOME = 6;
+const DIMMED = 960;
+const CLEAR = 46;
 const FLASH = 0.22;
 const CRACKLES = 0.55;
 const THIN: Partial<Record<Kind, number>> = { blossom: 0.5, pop: 0.8 };
@@ -85,23 +90,71 @@ const paintCrackle = (
 
   const count = random.int(4, 10);
   const wide = random.range(5, 15);
-  context.fillStyle = css(HOT);
   stamp(context, glowOf(WARM), { alpha: 0.35, radius: wide * 0.8, x, y });
 
   for (let index = 0; index < count; index += 1) {
     const way = random.range(0, Math.PI * 2);
     const out = wide * Math.sqrt(random.next());
-    const size = random.range(0.7, 2);
-    context.globalAlpha = random.range(0.45, 1);
-    context.fillRect(x + Math.cos(way) * out, y + Math.sin(way) * out, size, size);
+
+    stamp(context, glowOf(WARM, true), {
+      alpha: random.range(0.5, 1),
+      radius: random.range(2.4, 6),
+      x: x + Math.cos(way) * out,
+      y: y + Math.sin(way) * out,
+    });
   }
 };
 
-const paintBurst = (context: CanvasRenderingContext2D, burst: Burst, time: number) => {
+const trailRing = (
+  context: CanvasRenderingContext2D,
+  burst: Burst,
+  {
+    age,
+    stars,
+    thin,
+  }: { age: number; thin: number; stars: readonly { star: Star; burning: number }[] },
+) => {
+  const from = carryOf(burst, Math.max(age - burst.tail, age * HOLLOW));
+  const to = carryOf(burst, age);
+  const color = colorAt(burst, age / burst.life, false);
+  context.lineWidth = burst.width;
+
+  for (const { burning, star } of stars) {
+    const [x, y] = [burst.x + star.vx * from.reach, burst.y + star.vy * from.reach + from.drop];
+    const [endX, endY] = [burst.x + star.vx * to.reach, burst.y + star.vy * to.reach + to.drop];
+    const fill = context.createLinearGradient(x, y, endX, endY);
+    fill.addColorStop(0, css(color, 0));
+    fill.addColorStop(1, css(color, 0.9));
+    context.globalAlpha = burning * thin;
+    context.strokeStyle = fill;
+    context.beginPath();
+    context.moveTo(x, y);
+    context.lineTo(endX, endY);
+    context.stroke();
+  }
+};
+
+const spreadOf = (stars: readonly { star: Star }[], reach: number) => {
+  const middle = Math.floor(stars.length / 2);
+  const some = stars.slice(Math.max(0, middle - SOME), middle + SOME);
+
+  return Math.max(0, ...some.map(({ star }) => Math.hypot(star.vx, star.vy))) * reach;
+};
+
+const roomOf = ({ width }: Burst, stars: readonly { star: Star }[], reach: number) => {
+  const spread = spreadOf(stars, reach);
+
+  return Math.min(1, 0.8 / stars.length + spread ** 2 / (stars.length * PACKED * width ** 2));
+};
+
+const paintBurst = (
+  context: CanvasRenderingContext2D,
+  burst: Burst,
+  { core, time }: { core: number; time: number },
+) => {
   const age = time - burst.at;
   const spent = age / burst.life;
   const size = burst.kind === "pop" ? 0.42 : 1;
-  const thin = Math.min(1, THIN[burst.kind] ?? 1, 0.12 + age / 0.3);
   const main = colorAt(burst, spent, false);
 
   stamp(context, glowOf(burst.colors.first), {
@@ -112,10 +165,8 @@ const paintBurst = (context: CanvasRenderingContext2D, burst: Burst, time: numbe
   });
 
   if (age < FLASH) {
-    const pop = burst.kind === "pop";
-
-    stamp(context, glowOf(pop ? burst.colors.first : WARM, !pop), {
-      alpha: (pop ? 0.55 : 1) * (1 - age / FLASH) ** 1.5,
+    stamp(context, glowOf(mix(burst.colors.first, WARM, 0.4)), {
+      alpha: 0.4 * (1 - age / FLASH) ** 1.5,
       radius: 170 * burst.scale * size * (0.6 + age / FLASH),
       x: burst.x,
       y: burst.y,
@@ -128,9 +179,20 @@ const paintBurst = (context: CanvasRenderingContext2D, burst: Burst, time: numbe
     if (stars.length > 0) {
       const color = heart ? burst.colors.heart : main;
       const now = carryOf(burst, age);
+      const thin = Math.min(THIN[burst.kind] ?? 1, roomOf(burst, stars, now.reach));
       const glow = glowOf(color, true);
       context.strokeStyle = css(mix(HOT, color, 0.3 + age * 4));
-      trailStars(context, burst, { age, stars, thin });
+      const trail = burst.kind === "ring" ? trailRing : trailStars;
+      trail(context, burst, { age, stars, thin });
+
+      if (!heart && burst.kind !== "ring") {
+        const wide = spreadOf(stars, now.reach);
+        const left = Math.max(0, 1 - roomOf(burst, stars, now.reach)) ** 0.7;
+        const at = { x: burst.x, y: burst.y + now.drop };
+        const lit = mix(color, WARM, 0.4);
+        stamp(context, glowOf(lit), { alpha: left * 0.34, radius: 18 + wide * 2.1, ...at });
+        stamp(context, glowOf(lit, true), { alpha: left * core, radius: 26 + wide * 1.5, ...at });
+      }
 
       if (GLITTERS.has(burst.kind)) {
         paintGlitter(context, burst, age, stars);
@@ -165,8 +227,6 @@ const paintGlitter = (
   age: number,
   stars: readonly { star: Star; burning: number }[],
 ) => {
-  context.fillStyle = css(HOT);
-
   for (const { burning, star } of stars) {
     for (let index = 1; index <= GLITTER; index += 1) {
       const beat = star.beat * 97 + index * 31;
@@ -176,13 +236,14 @@ const paintGlitter = (
       if (shed > 0 && wink > 0.45) {
         const at = carryOf(burst, shed);
         const sink = (age - shed) * 16;
-        context.globalAlpha = burning * wink * (1 - index / (GLITTER + 1));
-        context.fillRect(
-          burst.x + star.vx * at.reach + Math.sin(beat) * 5,
-          burst.y + star.vy * at.reach + at.drop + sink,
-          1.5,
-          1.5,
-        );
+        const out = Math.hypot(star.vx, star.vy) * at.reach;
+
+        stamp(context, glowOf(WARM, true), {
+          alpha: burning * wink * (1 - index / (GLITTER + 1)) * Math.min(1, out / CLEAR) ** 2,
+          radius: 3.6,
+          x: burst.x + star.vx * at.reach + Math.sin(beat) * 5,
+          y: burst.y + star.vy * at.reach + at.drop + sink,
+        });
       }
     }
   }
@@ -268,7 +329,7 @@ export const paintSky = (context: CanvasRenderingContext2D, show: Show) => {
   }
 
   for (const burst of show.bursts) {
-    paintBurst(context, burst, show.time);
+    paintBurst(context, burst, { core: show.width < DIMMED ? 0.35 : 0.8, time: show.time });
   }
 
   context.globalAlpha = 1;

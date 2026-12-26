@@ -100,8 +100,8 @@ The rest is by hand:
   draw one sky. Pressing the matchbox opens `/match` (`src/lib/match-html.ts`),
   an empty page that hands itself to the page that opened it through
   `window.opener.takeMatch`; `match-window.ts` runs it from there, and
-  `windows.ts` holds the geometry between the two. Where a second window can't
-  open (touch, a blocked popup), the fuse lights again on the page.
+  `windows.ts` holds the geometry between the two. On touch, with no
+  second window, the fuse lights again on the page; a blocked popup says so.
 - The homepage hat is pictured on the server (`themes/hat-pictures.ts` →
   `city/picture.ts`), so the page loads no town code.
 

@@ -15,12 +15,12 @@ export const CLIMB = 1.25;
 /** Seconds past the last shot before the show's called over, its smoke left to clear. */
 export const LINGER = 2.2;
 
-/** How far above the page's foot the rack stands, on the ground there. */
-export const FOOT = 9;
+/** How far above the page's foot the rack stands: all but on its edge. */
+export const FOOT = 1;
 
 const GAP = 108;
 const GAP_NARROW = 46;
-const LEAST = 4;
+const LEAST = 5;
 const EDGE = 40;
 const EDGE_NARROW = 18;
 const OVERRUN = 150;
@@ -30,7 +30,8 @@ const PACE = [34, 96] as const;
 const CAKE_SHOTS = 5;
 const CAKE = [31, 44] as const;
 const CAKE_NARROW = [25, 35] as const;
-const CAKE_EVERY = 0.2;
+const CAKE_EVERY = 0.15;
+const SUNK = 4;
 const DOCK = 128;
 const DOCK_NARROW = 100;
 const NARROW = 640;
@@ -38,14 +39,24 @@ const HELD = [0.5, 0.33, 0.14] as const;
 const HELD_AT = 0.72;
 const VOLLEY = 0.17;
 const TRIES = 7;
-const FRESH = 1.8;
-const REACH = 0.62;
-const HIGH = [0.17, 0.44] as const;
+const STEEPEST = 0.37;
+const COLUMN = 440;
+const WIDE = 960;
+const OUT = [0.58, 0.86] as const;
+const OUT_LAST = [0.61, 0.67] as const;
+const OUT_LAST_NARROW = [0.3, 0.42] as const;
+const HIGH = [0.2, 0.43] as const;
 const HIGH_NARROW = [0.12, 0.3] as const;
 const RESIZED = 0.25;
 const FULL = 780;
 
 const SHELLS = ["peony", "mum", "blossom", "crackle", "ring", "palm"] as const;
+
+/** Where a tube's big shell is to open: along the page in pixels, and down it as a share of its height. */
+export interface Aim {
+  x: number;
+  y: number;
+}
 
 /** One firework standing on the rack: a mortar fires one shell, a cake a quick fan of small ones and a big one after. */
 export interface Tube {
@@ -53,7 +64,10 @@ export interface Tube {
   x: number;
   width: number;
   height: number;
-  /** Tilt from upright, radians. */
+  aim: Aim;
+  /** For what it scatters as it goes off. */
+  seed: number;
+  /** Tilt from upright, radians: a mortar leans the way its shell goes. */
   tilt: number;
   /** The show's time when the long fuse reached it; null until then. */
   lit: number | null;
@@ -115,7 +129,58 @@ export interface Shot {
 const scaleOf = (width: number, height: number) =>
   Math.min(1.1, Math.max(0.5, Math.min(width * 1.15, height) / FULL));
 
-const rackOf = (width: number, finale: Show["finale"], random: Random) => {
+interface Aimed {
+  finale: Show["finale"];
+  height: number;
+  random: Random;
+  width: number;
+}
+
+const steepOf = (across: number, up: number) => Math.atan2(across, 2 * up);
+
+const outOf = (width: number, last: boolean) => {
+  if (last) {
+    return width < NARROW ? OUT_LAST_NARROW : OUT_LAST;
+  }
+
+  return [Math.min(OUT[0], (2 * COLUMN) / width), OUT[1]] as const;
+};
+
+const aimOf = (
+  { height, random, width }: Aimed,
+  { last, side, x }: { last: boolean; side: number; x: number },
+  recent: readonly Aim[],
+) => {
+  const [highest, lowest] = width < NARROW ? HIGH_NARROW : HIGH;
+  const [near, far] = outOf(width, last);
+  let best: Aim & { room: number } = { room: Number.NEGATIVE_INFINITY, x, y: highest };
+
+  for (let index = 0; index < TRIES; index += 1) {
+    const toX = width / 2 + side * random.range(near, far) * (width / 2);
+
+    const y = last
+      ? random.range(highest, lowest) * 0.5 + lowest * 0.45
+      : random.range(highest, lowest);
+
+    const steep = Math.abs(steepOf(toX - x, height * (1 - y)));
+
+    const clear = Math.min(
+      width,
+      ...recent.map((other) => Math.hypot(other.x - toX, (other.y - y) * height)),
+    );
+
+    const room = steep > STEEPEST ? -steep * width : clear;
+
+    if (room > best.room) {
+      best = { room, x: toX, y };
+    }
+  }
+
+  return { x: best.x, y: best.y } satisfies Aim;
+};
+
+const rackOf = (at: Aimed) => {
+  const { finale, height, random, width } = at;
   const narrow = width < NARROW;
   const edge = narrow ? EDGE_NARROW : EDGE;
   const room = width - edge - CLOSE;
@@ -124,24 +189,56 @@ const rackOf = (width: number, finale: Show["finale"], random: Random) => {
   const [slim, broad] = narrow ? CAKE_NARROW : CAKE;
   const dock = narrow ? DOCK_NARROW : DOCK;
 
-  const held = new Set(HELD.map((share) => Math.floor((finale === 1 ? share : 1 - share) * count)));
+  const [last, ...volley] = HELD.map((share) =>
+    Math.min(count - 3, Math.max(2, Math.floor((finale === 1 ? share : 1 - share) * count))),
+  );
 
-  return Array.from({ length: count }, (_, index) => {
+  const tubes: Tube[] = [];
+
+  for (let index = 0; index < count; index += 1) {
     const x = edge + step * (index + 0.5) + random.range(-0.16, 0.16) * step;
-    const cake = Math.abs(x - width / 2) < dock || (!held.has(index) && random.chance(0.16));
+    const held = index === last || volley.includes(index);
+    const under = Math.abs(x - width / 2) < dock;
 
-    return {
+    const cake =
+      index === last || (under ? !narrow || index % 2 === 0 : !held && random.chance(0.16));
+
+    const own = x < width / 2 ? -1 : 1;
+    const crossed = index % 2 === 0 ? 1 : -1;
+    const free = under && cake && !narrow ? crossed : own;
+    const side = index === last ? finale : free;
+
+    const aim = aimOf(
+      at,
+      { last: index === last, side, x },
+      tubes.slice(-2).map((tube) => tube.aim),
+    );
+
+    tubes.push({
+      aim,
       fired: 0,
-      height: cake ? random.range(17, 23) : random.range(34, 47),
-      held: held.has(index),
-      kind: cake ? "cake" : "mortar",
+      held,
       lit: null,
+      seed: random.int(1, 1_000_000),
       shotAt: Number.NEGATIVE_INFINITY,
-      tilt: cake ? 0 : random.range(-0.05, 0.05),
-      width: cake ? random.range(slim, broad) : random.range(13, 17),
       x,
-    } satisfies Tube;
-  });
+      ...(cake
+        ? {
+            height: random.range(17, 23),
+            kind: "cake",
+            tilt: 0,
+            width: random.range(slim, broad),
+          }
+        : {
+            height: under ? random.range(20, 24) : random.range(34, 47),
+            kind: "mortar",
+            tilt: steepOf(aim.x - x, height * (1 - aim.y)),
+            width: under ? random.range(18, 22) : random.range(13, 17),
+          }),
+    });
+  }
+
+  return tubes;
 };
 
 const shotsOf = (tube: Tube) => (tube.kind === "cake" ? CAKE_SHOTS : 1);
@@ -149,7 +246,7 @@ const shotsOf = (tube: Tube) => (tube.kind === "cake" ? CAKE_SHOTS : 1);
 /** A fresh rack across the page, its fuse yet to be run out. Whatever's still in the sky stays up. */
 export const lay = (show: Show) => {
   show.finale = show.random.chance(0.5) ? 1 : -1;
-  show.tubes = rackOf(show.width, show.finale, show.random);
+  show.tubes = rackOf(show);
   show.burnt = null;
   show.allLit = null;
   show.laidAt = show.time;
@@ -185,6 +282,7 @@ export const resize = (show: Show, width: number, height: number) => {
 
   for (const tube of show.tubes) {
     tube.x *= ratio;
+    tube.aim.x *= ratio;
   }
 
   if (show.burnt) {
@@ -238,55 +336,19 @@ const nextKind = (show: Show) => {
   return show.deck.splice(show.random.int(0, show.deck.length), 1)[0] ?? "peony";
 };
 
-const sideOf = ({ allLit, finale }: Show, tube: Tube, last: boolean) => {
-  if (last) {
-    return finale;
-  }
-
-  return tube.held && allLit !== null ? -finale : null;
-};
-
-const aimFrom = (show: Show, tube: Tube, opens: Kind) => {
-  const { bursts, climbs, height, random, time, width } = show;
-
-  const taken = [
-    ...bursts.filter(({ at, kind }) => kind !== "pop" && time - at < FRESH),
-    ...climbs.filter(({ kind }) => kind !== "pop").map(({ toX: x, toY: y }) => ({ x, y })),
-  ];
-
-  const own = tube.x < width / 2 ? -1 : 1;
-  const last = opens === "willow";
-  const [highest, lowest] = width < NARROW ? HIGH_NARROW : HIGH;
-  let best = { room: Number.NEGATIVE_INFINITY, x: tube.x, y: height * 0.3 };
-
-  for (let index = 0; index < TRIES; index += 1) {
-    const either = index % 2 === 0 ? own : -own;
-    const side = sideOf(show, tube, last) ?? either;
-    const x = width / 2 + side * random.range(0.58, 0.88) * (width / 2);
-    const y = height * random.range(highest, last ? (highest + lowest) / 2 : lowest);
-    const clear = Math.min(width, ...taken.map((other) => Math.hypot(other.x - x, other.y - y)));
-    const lean = Math.abs(x - tube.x);
-    const room = lean > REACH * width ? 0 : clear - lean * 0.35;
-
-    if (room > best.room) {
-      best = { room, x, y };
-    }
-  }
-
-  return best;
-};
+/** How far above the page's foot a tube's own foot is: a mortar's is sunk in sand. */
+export const footOf = ({ kind }: Tube) => (kind === "mortar" ? FOOT - SUNK : FOOT);
 
 const mortarShot = (show: Show, tube: Tube) => {
   const { height, random, width } = show;
   const kind = nextKind(show);
-  const { x, y } = aimFrom(show, tube, kind);
 
   return {
     kind,
     scale: scaleOf(width, height) * (kind === "willow" ? 1.15 : random.range(0.82, 1.08)),
     seconds: CLIMB * random.range(0.92, 1.1),
-    toX: x,
-    toY: y,
+    toX: tube.aim.x,
+    toY: height * tube.aim.y,
   };
 };
 
@@ -294,6 +356,18 @@ const cakeShot = (show: Show, tube: Tube) => {
   const { height, random, width } = show;
   const fan = tube.fired / (CAKE_SHOTS - 2) - 0.5;
   const scale = scaleOf(width, height);
+
+  if (width >= WIDE && Math.abs(tube.x - width / 2) < COLUMN) {
+    const side = tube.fired % 2 === 0 ? 1 : -1;
+
+    return {
+      kind: "pop" as const,
+      scale: scale * random.range(1, 1.35),
+      seconds: 0.95,
+      toX: width / 2 + side * (COLUMN + random.range(-10, Math.min(200, width / 2 - COLUMN))),
+      toY: height * random.range(0.4, 0.62),
+    };
+  }
 
   return {
     kind: "pop" as const,
@@ -353,6 +427,9 @@ const goesAt = ({ allLit, tubes }: Pick<Show, "allLit" | "tubes">, tube: Tube) =
     : tube.lit + LEADER;
 };
 
+/** Whether a tube has nothing left in it. */
+export const isSpent = (tube: Tube) => tube.fired === shotsOf(tube);
+
 /** Whether a tube's short fuse only glows, waiting for the finale. */
 export const isWaiting = (show: Show, tube: Tube) =>
   tube.held && tube.lit !== null && leaderBurnt(show, tube) === HELD_AT;
@@ -398,7 +475,7 @@ export const stepShow = (show: Show, seconds: number) => {
 
   for (const tube of show.tubes) {
     if (isDue(show, tube)) {
-      shots.push(fire(show, tube, tube.height + FOOT));
+      shots.push(fire(show, tube, Math.cos(tube.tilt) * tube.height + footOf(tube)));
     }
   }
 

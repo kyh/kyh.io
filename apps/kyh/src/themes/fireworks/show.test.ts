@@ -105,10 +105,29 @@ test("the willow has a side of the page to itself, whatever the seed", () => {
       const finale = shots.filter(({ climb, tube }) => tube.held && climb.kind !== "pop");
 
       assert.equal(willow?.kind, "willow");
-      assert.ok(((willow?.toX ?? 0) - width / 2) * show.finale > width * 0.28);
+      assert.ok(
+        ((willow?.toX ?? 0) - width / 2) * show.finale > width * (width < 640 ? 0.14 : 0.28),
+      );
 
       for (const { climb } of finale.slice(0, -1)) {
         assert.ok((climb.toX - width / 2) * show.finale < 0);
+      }
+    }
+  }
+});
+
+test("a shell leaves the way its tube leans, never far from upright", () => {
+  for (const width of [390, 1000, 1512, 2560]) {
+    for (let seed = 1; seed <= 25; seed += 1) {
+      const show = ready(width, seed);
+      light(show, 0);
+
+      for (const { climb, tube } of until(show, isOver)) {
+        if (tube.kind === "mortar") {
+          const way = Math.atan2(climb.toX - tube.x, 2 * (HEIGHT - climb.toY));
+          assert.ok(Math.abs(way - tube.tilt) < 0.04, `${width}: ${way} from ${tube.tilt}`);
+          assert.ok(Math.abs(tube.tilt) < 0.46, `${width}: ${tube.tilt}`);
+        }
       }
     }
   }

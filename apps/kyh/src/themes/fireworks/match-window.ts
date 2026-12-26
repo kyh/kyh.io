@@ -9,13 +9,14 @@ import { createMooring } from "./mooring.ts";
 import { paintScene } from "./paint-match.ts";
 import { BOX, STICK } from "./paint-props.ts";
 import { paintSky } from "./paint-sky.ts";
-import { paceOf } from "./show.ts";
+import { flamesOf, paceOf } from "./show.ts";
 import { createSurface } from "./surface.ts";
 import { alongTail, lengthOf, tailIn } from "./tail.ts";
 import { across } from "./windows.ts";
 
 const BOX_X = 238;
-const FLOOR = 3;
+const FLOOR = 0;
+const GLOWS = 130;
 const MATCH_X = 2;
 const TOUCH = 17;
 const CATCH = 0.14;
@@ -343,7 +344,7 @@ export const createMatchWindow = (view: Window, { fix, onClose, onCross, show }:
       burnFuse(seconds);
     }
 
-    const lamp = now.caught ? 0 : 1 - now.match.flame;
+    const lamp = now.caught ? 0 : 1;
     now.lamp += (lamp - now.lamp) * Math.min(1, seconds * 4);
 
     stepAir(air, seconds, sized().height - 2);
@@ -377,10 +378,14 @@ export const createMatchWindow = (view: Window, { fix, onClose, onCross, show }:
 
     const { height, width } = surface.fit();
     surface.wipe();
+    let beside: number[] = [];
 
     if (mooring.isTold()) {
       const { match, page: theirs } = mooring.panes();
       const { x, y } = across(theirs, match, 0, 0);
+      beside = flamesOf(show)
+        .map((at) => across(theirs, match, at, 0).x)
+        .filter((at) => at < 0 && at > -GLOWS);
       setNight({ height: theirs.height / match.zoom, width: theirs.width / match.zoom, x, y });
 
       surface.draw(
@@ -394,6 +399,7 @@ export const createMatchWindow = (view: Window, { fix, onClose, onCross, show }:
     surface.draw((context) => {
       paintScene(context, {
         air,
+        beside,
         box: { x: BOX_X, y: height - FLOOR },
         burning: now.caught && !now.crossed,
         burnt: now.burnt,
@@ -431,7 +437,9 @@ export const createMatchWindow = (view: Window, { fix, onClose, onCross, show }:
 
   listen();
 
-  return { close, draw, focus, reset, step, view };
+  const isOpen = () => !view.closed;
+
+  return { close, draw, focus, isOpen, reset, step, view };
 };
 
 export type MatchWindow = ReturnType<typeof createMatchWindow>;

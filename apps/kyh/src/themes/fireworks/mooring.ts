@@ -4,6 +4,7 @@ import { areTold, fixFrom, isBeyond, isJoined, paneOf, pullOf, seamOf } from "./
 
 const NEAR = 76;
 const REST_MS = 170;
+const ARRIVES_MS = 700;
 const GLIDE_MS = 240;
 
 interface Point {
@@ -67,7 +68,7 @@ export const createMooring = (view: Window, pageFix: () => Fix | null) => {
   };
 
   const slide = ({ at, from, to }: Glide, now: number) => {
-    const share = Math.min(1, (now - at) / GLIDE_MS);
+    const share = Math.min(1, (now - at) / (arriving ? ARRIVES_MS : GLIDE_MS));
     const eased = 1 - (1 - share) ** 3;
 
     view.moveTo(

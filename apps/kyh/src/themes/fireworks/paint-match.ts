@@ -4,7 +4,8 @@ import type { Show } from "./show.ts";
 import type { Tail } from "./tail.ts";
 import { headOf } from "./match.ts";
 import { paintAir, paintFlame, paintFuseFire } from "./paint-fire.ts";
-import { lightProps, paintFloor } from "./paint-ground.ts";
+import { FUSE, lightProps } from "./paint-ground.ts";
+import { glowOf, stamp, WARM } from "./light.ts";
 import { paintAsh, paintBoxBack, paintBoxFront, paintCord, paintMatch } from "./paint-props.ts";
 import { alongTail, partOf } from "./tail.ts";
 
@@ -12,7 +13,7 @@ const CORD = 3;
 const CHARS = 0.06;
 const CHARRED = 0.6;
 const LEAN = 9;
-const ASH = 0.5;
+const ASH = 0.24;
 const ASHES = 7;
 
 /** The match window's scene, as it is this frame. */
@@ -24,6 +25,8 @@ export interface Scene {
   burning: boolean;
   /** How much of the fuse has been run out, 0 to 1. */
   grown: number;
+  /** The page's own flames about to come in, or just gone out, at this window's left edge: how far along from it. */
+  beside: readonly number[];
   height: number;
   /** How bright the box and the fuse's end are lit, to be found by, 0 to 1. */
   lamp: number;
@@ -72,7 +75,9 @@ const paintBox = (context: CanvasRenderingContext2D, { box, match }: Scene) => {
 };
 
 export const paintScene = (context: CanvasRenderingContext2D, scene: Scene) => {
-  const { air, box, burning, burnt, grown, height, lamp, match, show, tail, time, width } = scene;
+  const { air, beside, box, burning, burnt, grown, height, lamp, match, show, tail, time, width } =
+    scene;
+
   const fire = burning ? [{ fierce: 1, ...alongTail(tail, 1 - burnt) }] : [];
   const flame = match.flame > 0.02 ? [{ fierce: match.flame, ...headOf(match) }] : [];
 
@@ -80,8 +85,6 @@ export const paintScene = (context: CanvasRenderingContext2D, scene: Scene) => {
     { fierce: 0.95 * lamp, x: box.x, y: box.y - 34 },
     { fierce: 0.7 * lamp * grown, ...alongTail(tail, 1) },
   ];
-
-  paintFloor(context, width, height);
 
   for (let step = 0; step < ASHES; step += 1) {
     const from = 1 - burnt + (step / ASHES) * ASH;
@@ -98,6 +101,14 @@ export const paintScene = (context: CanvasRenderingContext2D, scene: Scene) => {
 
   paintBox(context, scene);
   lightProps(context, show, { fires: [...flame, ...fire, ...lamps], floor: height, width });
+
+  context.globalCompositeOperation = "lighter";
+
+  for (const x of beside) {
+    stamp(context, glowOf(WARM), { alpha: 0.24, radius: 120, x, y: height - FUSE });
+  }
+
+  context.globalCompositeOperation = "source-over";
 
   for (const { x, y } of fire) {
     paintFuseFire(context, { time, x, y });

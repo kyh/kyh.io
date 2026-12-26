@@ -137,7 +137,7 @@ const HEARTS = {
   palm: 0,
   peony: 48,
   pop: 0,
-  ring: 80,
+  ring: 0,
   willow: 0,
 };
 
@@ -175,12 +175,20 @@ const UNEVEN: Partial<Record<Kind, number>> = { blossom: 0.02, ring: 0.06 };
 const PETALS = 5;
 const SMALL = 0.7;
 
-const directionOf = (kind: Kind, index: number, count: number, random: Random) => {
+const directionOf = (
+  kind: Kind,
+  {
+    count,
+    index,
+    random,
+    squash,
+  }: { count: number; index: number; random: Random; squash: number },
+) => {
   const loose = kind === "ring" ? random.range(-0.45, 0.45) : 0;
   const around = ((index + loose) / count) * Math.PI * 2;
 
   if (kind === "ring") {
-    return { near: 0.5 + Math.sin(around) / 2, x: Math.cos(around), y: Math.sin(around) * 0.42 };
+    return { near: 0.5 + Math.sin(around) / 2, x: Math.cos(around), y: Math.sin(around) * squash };
   }
 
   if (kind === "blossom") {
@@ -225,10 +233,11 @@ export const openShell = (
   const cos = Math.cos(lean);
   const sin = Math.sin(lean);
   const uneven = UNEVEN[kind] ?? 0.07;
+  const squash = random.range(0.28, 0.92);
 
   const thrown = (count: number, pattern: Kind, pace: number, heart: boolean) =>
     Array.from({ length: count }, (_, index) => {
-      const way = directionOf(pattern, index, count, random);
+      const way = directionOf(pattern, { count, index, random, squash });
       const speed = flight.pace * scale * pace * random.range(1 - uneven, 1 + uneven);
 
       return {
@@ -243,7 +252,7 @@ export const openShell = (
 
   const stars = [
     ...thrown(flight.stars, kind, 1, false),
-    ...thrown(HEARTS[kind], "pop", kind === "ring" ? 0.34 : 0.46, true),
+    ...thrown(HEARTS[kind], "pop", 0.46, true),
   ];
 
   return {

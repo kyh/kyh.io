@@ -17,6 +17,7 @@ const Fireworks = () => {
   const ground = useRef<HTMLCanvasElement>(null);
   const stage = useRef<Stage>(null);
   const [box, setBox] = useState(false);
+  const [blocked, setBlocked] = useState(false);
 
   useEffect(() => {
     let gone = false;
@@ -25,7 +26,12 @@ const Fireworks = () => {
       const { createStage } = await loadStage();
 
       if (!gone && sky.current && ground.current) {
-        stage.current = createStage({ ground: ground.current, onBox: setBox, sky: sky.current });
+        stage.current = createStage({
+          ground: ground.current,
+          onBlocked: setBlocked,
+          onBox: setBox,
+          sky: sky.current,
+        });
       }
     };
 
@@ -47,16 +53,15 @@ const Fireworks = () => {
           <button
             type="button"
             className="theme-matchbox"
+            aria-label="Light the fireworks again"
             onClick={() => stage.current?.press()}
             onPointerEnter={() => stage.current?.hover(true)}
             onPointerLeave={() => stage.current?.hover(false)}
             onFocus={() => stage.current?.hover(true)}
             onBlur={() => stage.current?.hover(false)}
-          >
-            <span className="max-sm:hidden">Light it from the other side</span>
-            <span className="sm:hidden">Light it again</span>
-          </button>
+          />
         )}
+        <output>{box && blocked ? "Allow the pop-up, then press again" : null}</output>
       </div>
     </>
   );

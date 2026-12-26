@@ -8,7 +8,7 @@ import { paintAir } from "./paint-fire.ts";
 import { firesOf, paintGround, STRIP } from "./paint-ground.ts";
 import { BOX, paintBoxBack, paintBoxFront } from "./paint-props.ts";
 import { paintSky } from "./paint-sky.ts";
-import { createShow, isUp, lay, light, resize, stepShow } from "./show.ts";
+import { createShow, footOf, isSpent, isUp, lay, light, resize, stepShow } from "./show.ts";
 import { createSurface } from "./surface.ts";
 import { fixFrom, paneOf } from "./windows.ts";
 
@@ -24,8 +24,11 @@ export const BOX_IN = 48;
 
 const APART = 24;
 const BARS = 58;
+const DROP = 150;
+const SETTLES_MS = 110;
+const SLACK = 90;
 const AGAIN = 1.4;
-const FLOOR = 2;
+const FLOOR = 0;
 const BECKON_MS = 5000;
 const HOP = 0.7;
 
@@ -34,10 +37,23 @@ interface Setup {
   ground: HTMLCanvasElement;
   /** Told when the matchbox is there to be pressed, and when it isn't. */
   onBox: (out: boolean) => void;
+  /** Told when the browser wouldn't open the other window, and when it since has. */
+  onBlocked: (blocked: boolean) => void;
 }
 
+const fitTo = (view: Window) => {
+  const { height, width } = MATCH_WINDOW;
+
+  if (!view.closed && (view.innerWidth > width + SLACK || view.innerHeight > height + SLACK)) {
+    view.resizeTo(
+      width + view.outerWidth - view.innerWidth,
+      height + view.outerHeight - view.innerHeight,
+    );
+  }
+};
+
 /** Runs the fireworks on the page's two canvases: the sky behind it, and the rack along its foot. */
-export const createStage = ({ ground, onBox, sky }: Setup) => {
+export const createStage = ({ ground, onBlocked, onBox, sky }: Setup) => {
   const above = createSurface(sky);
   const below = createSurface(ground);
   const seed = Math.floor(Math.random() * 1_000_000) + 1;
@@ -137,8 +153,10 @@ export const createStage = ({ ground, onBox, sky }: Setup) => {
     below.wipe();
     below.draw(
       (context) => {
-        paintGround(context, show);
-        paintBox(context);
+        paintGround(context, show, {
+          lamps: [{ fierce: 0.95 * box, x: show.width - BOX_IN, y: show.height - 36 }],
+          stand: paintBox,
+        });
         paintAir(context, air);
       },
       { top: STRIP - show.height },
@@ -188,8 +206,20 @@ export const createStage = ({ ground, onBox, sky }: Setup) => {
     }
   };
 
+  const smoke = () => {
+    const spent = show.tubes.filter(isSpent);
+    const tube = spent[Math.floor(Math.random() * spent.length)];
+
+    if (tube) {
+      const y = show.height - footOf(tube) - tube.height;
+      loose(air, tube.x + Math.sin(tube.tilt) * tube.height, y, 0.7);
+      loose(air, tube.x + Math.sin(tube.tilt) * tube.height, y - 5, 0.9);
+    }
+  };
+
   const beckon = () => {
     hop = 1;
+    smoke();
     wake();
   };
 
@@ -214,7 +244,7 @@ export const createStage = ({ ground, onBox, sky }: Setup) => {
     const page = paneOf(window, fix);
     const { height, width } = MATCH_WINDOW;
     const left = Math.round(page.left + page.width + APART);
-    const top = Math.round(page.top + page.height - height - BARS);
+    const top = Math.round(page.top + page.height - height - BARS - DROP);
     window.takeMatch = (view) => {
       other?.close();
       other = createMatchWindow(view, {
@@ -233,20 +263,33 @@ export const createStage = ({ ground, onBox, sky }: Setup) => {
     };
 
     const view = window.open(
-      "/match#take-a-match",
+      new URL("/match#take-a-match", location.href),
       "_blank",
       `popup,width=${width},height=${height},left=${left},top=${top}`,
     );
 
-    if (!view) {
-      lightHere();
+    onBlocked(!view);
+
+    if (view) {
+      window.setTimeout(() => {
+        fitTo(view);
+      }, SETTLES_MS);
     }
+
+    return view !== null;
   };
 
   const press = () => {
-    if (other) {
+    if (other?.isOpen() === true) {
       other.focus();
 
+      return;
+    }
+
+    other = null;
+    const touch = matchMedia("(hover: none) and (pointer: coarse)").matches;
+
+    if (!touch && !open()) {
       return;
     }
 
@@ -254,10 +297,8 @@ export const createStage = ({ ground, onBox, sky }: Setup) => {
       lay(show);
     }
 
-    if (matchMedia("(hover: none) and (pointer: coarse)").matches) {
+    if (touch) {
       lightHere();
-    } else {
-      open();
     }
 
     wake();

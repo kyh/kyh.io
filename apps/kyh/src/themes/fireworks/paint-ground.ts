@@ -1,11 +1,11 @@
 import type { Show, Tube } from "./show.ts";
 import { EMBER, glowOf, stamp, WARM } from "./light.ts";
 import { paintFuseFire } from "./paint-fire.ts";
-import { paintAsh, paintCord, paintTube } from "./paint-props.ts";
-import { flamesOf, FOOT, isWaiting, LAY, leaderBurnt } from "./show.ts";
+import { paintAsh, paintCord, paintSand, paintScraps, paintTube } from "./paint-props.ts";
+import { flamesOf, FOOT, footOf, isSpent, isWaiting, LAY, leaderBurnt } from "./show.ts";
 
 /** How far above the page's foot its fuse runs, the same in every window, so that two side by side meet. */
-export const FUSE = 6;
+export const FUSE = 4;
 
 /** How tall a strip along the page's foot the rack's drawn on. */
 export const STRIP = 190;
@@ -13,7 +13,6 @@ export const STRIP = 190;
 const CORD = 3;
 const LEADER_CORD = 1.7;
 const STEP = 9;
-const FLOOR = 17;
 const POP = 0.38;
 const WAITING = 0.08;
 const ASH = 140;
@@ -24,7 +23,7 @@ const KICK = 0.22;
 export const fuseAt = ({ height, width }: Pick<Show, "height" | "width">, x: number) => {
   const near = Math.min(1, Math.max(0, (width - x) / 60));
 
-  return height - FUSE + near * (1.5 * Math.sin(x / 57) + 0.7 * Math.sin(x / 19 + 1));
+  return height - FUSE + near * (1.1 * Math.sin(x / 57) + 0.5 * Math.sin(x / 19 + 1));
 };
 
 const cordBetween = (show: Show, from: number, to: number) => {
@@ -46,7 +45,7 @@ const mouthOf = ({ height, tilt, x }: Tube, floor: number) => ({
 });
 
 const leaderOf = (show: Show, tube: Tube, share: number) => {
-  const mouth = mouthOf(tube, show.height - FOOT);
+  const mouth = mouthOf(tube, show.height - footOf(tube));
   const side = tube.width / 2 + 3.5;
 
   const points = [
@@ -122,42 +121,26 @@ const kickOf = (show: Show, tube: Tube) => {
   return since < 1 ? Math.sin(since * Math.PI) * (tube.kind === "cake" ? 1.6 : 4) : 0;
 };
 
-/** The ground along a window's foot, where the fire's light falls. */
-export const paintFloor = (context: CanvasRenderingContext2D, width: number, foot: number) => {
-  const fill = context.createLinearGradient(0, foot - FLOOR, 0, foot);
-  fill.addColorStop(0, "rgb(46 16 12 / 0)");
-  fill.addColorStop(0.35, "rgb(46 16 12 / 0.75)");
-  fill.addColorStop(1, "rgb(26 8 7 / 0.95)");
-  context.fillStyle = fill;
-  context.fillRect(0, foot - FLOOR, width, FLOOR);
-};
-
-const paintShadow = (context: CanvasRenderingContext2D, x: number, y: number, half: number) => {
-  context.fillStyle = "rgb(0 0 0 / 0.3)";
-
-  for (const spread of [1.5, 1.25, 1.05]) {
-    context.beginPath();
-    context.ellipse(x, y, half * spread, 2.6 * spread, 0, 0, Math.PI * 2);
-    context.fill();
-  }
-};
-
 const paintTubes = (context: CanvasRenderingContext2D, show: Show) => {
   for (const tube of show.tubes) {
     const rise = riseOf(show, tube);
 
-    if (rise > 0.05) {
-      paintShadow(context, tube.x, show.height - FOOT + 0.5, (tube.width / 2) * Math.min(1, rise));
-    }
-
     context.save();
     context.translate(
       tube.x,
-      show.height - FOOT + kickOf(show, tube) + (1 - rise) * (tube.height + 8),
+      show.height - footOf(tube) + kickOf(show, tube) + (1 - rise) * (tube.height + 8),
     );
     context.rotate(tube.tilt);
-    paintTube(context, tube);
+    paintTube(context, tube, isSpent(tube));
     context.restore();
+
+    if (tube.kind === "mortar" && rise > 0.05) {
+      context.save();
+      context.translate(tube.x, show.height - FOOT - 3);
+      context.scale(1, Math.min(1, rise));
+      paintSand(context, tube.width / 2, tube.seed);
+      context.restore();
+    }
 
     if (show.time - show.laidAt > LAY && leaderBurnt(show, tube) < 1) {
       paintCord(context, leaderPath(show, tube, leaderBurnt(show, tube)), LEADER_CORD);
@@ -231,7 +214,7 @@ const paintEmbers = (context: CanvasRenderingContext2D, show: Show) => {
 };
 
 const SHADE = 4;
-const NIGHT = 0.56;
+const NIGHT = 0.5;
 
 let shade: HTMLCanvasElement | null = null;
 
@@ -301,7 +284,7 @@ const paintMuzzles = (context: CanvasRenderingContext2D, show: Show) => {
     const since = show.time - tube.shotAt;
 
     if (since < 0.16) {
-      const mouth = mouthOf(tube, show.height - FOOT);
+      const mouth = mouthOf(tube, show.height - footOf(tube));
 
       stamp(context, glowOf(WARM, true), {
         alpha: 1 - since / 0.16,
@@ -315,22 +298,35 @@ const paintMuzzles = (context: CanvasRenderingContext2D, show: Show) => {
   context.globalCompositeOperation = "source-over";
 };
 
-/** The rack along the page's foot: tubes, fuse, what's burning, and their light on each other. */
-export const paintGround = (context: CanvasRenderingContext2D, show: Show) => {
+const paintLitter = (context: CanvasRenderingContext2D, show: Show) => {
+  for (const { height, seed, shotAt, x } of show.tubes.filter(isSpent)) {
+    if (show.time > shotAt) {
+      paintScraps(context, { ago: show.time - shotAt, seed, x, y: show.height - FOOT - 4 }, height);
+    }
+  }
+};
+
+/** The rack along the page's foot: tubes, fuse, what's burning, and their light on each other. `stand` puts something else on the ground with them, lit by its own `lamps`. */
+export const paintGround = (
+  context: CanvasRenderingContext2D,
+  show: Show,
+  { lamps, stand }: { lamps: readonly Fire[]; stand: (context: CanvasRenderingContext2D) => void },
+) => {
   const fires = firesOf(show);
-  paintFloor(context, show.width, show.height);
   paintTubes(context, show);
   paintFuse(context, show);
+  paintLitter(context, show);
+  stand(context);
 
   const shots = show.tubes
     .filter(({ shotAt }) => show.time - shotAt < 0.2)
     .map((tube) => ({
       fierce: 1 - (show.time - tube.shotAt) / 0.2,
-      ...mouthOf(tube, show.height - FOOT),
+      ...mouthOf(tube, show.height - footOf(tube)),
     }));
 
   lightProps(context, show, {
-    fires: [...fires, ...shots],
+    fires: [...fires, ...shots, ...lamps],
     floor: show.height,
     width: show.width,
   });
