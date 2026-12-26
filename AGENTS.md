@@ -31,6 +31,17 @@ Apps with an `.env.example` read a `.env`, loaded per-app by `dotenv-cli` (a mis
 
 `pnpm dev` starts _everything_ at once via `turbo watch`. Prefer a single `pnpm dev:<app>` — `dev:kyh` and `dev:policingice` both bind :3000 and cannot run together.
 
+## Cloud sessions
+
+The same text in every kyh repo: change it in `kyh/init` first, then copy it out.
+
+A Claude Code cloud session, on this repo alone or on several in a project thread, is set up by the
+"kyh" cloud environment's setup script. It installs dependencies, writes `.env` from each
+`.env.example` with fresh secrets, adds the user Postgres runs as (sessions run as root) and links
+the Vercel Blob stores, with no real key in the session. It starts no process, so carry on from the
+quickstart as on a laptop. Anything else a cloud session needs goes in that script: a `SessionStart`
+hook doesn't run in project threads.
+
 ## Databases and credentials
 
 **policingice develops against a local file.** `TURSO_DATABASE_URL="file:local.db"` in its `.env`, through the native `@libsql/client`. `src/lib/env.ts` refuses any other URL off Vercel (`VERCEL_ENV` `production`/`preview`) unless `ALLOW_REMOTE_DATABASE=1` is set, so `dev`, `build`, `db:push`, `db:studio` and `scripts/` fail fast on a stale remote URL instead of reaching production. Production credentials live only in `apps/policingice/.env.production.local`. A local `next build`/`next start` loads that file too ([Next's env load order](https://nextjs.org/docs/app/guides/environment-variables#environment-variable-load-order)), but `.env`, loaded first by `dotenv-cli`, wins for every key it sets, and the guard refuses the remote URL either way. Only two commands set the flag:
