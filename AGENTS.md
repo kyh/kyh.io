@@ -41,6 +41,11 @@ with fresh secrets, adds the user Postgres runs as (sessions are root) and links
 stores without a real key. It starts no process: carry on from the quickstart. Whatever else a cloud
 session needs goes there, not in a `SessionStart` hook, which project threads never run.
 
+An app with a Vercel Blob store names it in a `vercel-blob.json` beside its `.env.example`:
+`projectId`, `orgId` and `storeId`, ids and not secrets. The setup script links every one it finds,
+so a new store needs that file and no change to the environment. A repo made from `kyh/init` starts
+with init's copy: replace the ids, or delete the file.
+
 ## Databases and credentials
 
 **policingice develops against a local file.** `TURSO_DATABASE_URL="file:local.db"` in its `.env`, through the native `@libsql/client`. `src/lib/env.ts` refuses any other URL off Vercel (`VERCEL_ENV` `production`/`preview`) unless `ALLOW_REMOTE_DATABASE=1` is set, so `dev`, `build`, `db:push`, `db:studio` and `scripts/` fail fast on a stale remote URL instead of reaching production. Production credentials live only in `apps/policingice/.env.production.local`. A local `next build`/`next start` loads that file too ([Next's env load order](https://nextjs.org/docs/app/guides/environment-variables#environment-variable-load-order)), but `.env`, loaded first by `dotenv-cli`, wins for every key it sets, and the guard refuses the remote URL either way. Only two commands set the flag:
