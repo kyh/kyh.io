@@ -41,6 +41,8 @@ export interface Flow {
 
 const TOWN_WITHIN_MS = 120_000;
 
+const BURNT_OUT_WITHIN_MS = 120_000;
+
 const see = async (page: Page, text: string) => {
   await page.getByText(text).first().waitFor();
 
@@ -256,6 +258,39 @@ export const FLOWS = {
       ];
     },
     summary: "Pick Halloween from the dock's themes menu and see the site wear it",
+  },
+  "kyh-fireworks": {
+    app: "kyh",
+    files: [
+      "apps/kyh/src/themes/sky.tsx",
+      "apps/kyh/src/themes/fireworks/stage.ts",
+      "apps/kyh/src/themes/fireworks/match-window.ts",
+      "apps/kyh/src/app/match/route.ts",
+    ],
+    route: "/",
+    run: async ({ page }) => {
+      await openThemes(page);
+      await page.getByRole("menuitemradio", { name: "Lunar New Year" }).press("Enter");
+      const matchbox = page.getByRole("button", { name: "Light the fireworks again" });
+      await matchbox.waitFor({ timeout: BURNT_OUT_WITHIN_MS });
+
+      const opening = page.waitForEvent("popup");
+      await matchbox.click();
+      const other = await opening;
+      await other.waitForFunction(() => document.title === "Take a match.");
+      await matchbox.waitFor({ state: "detached" });
+
+      await other.getByRole("button", { name: /^Strike a match/u }).press("Enter");
+      await other.waitForFunction(() => document.title === "Stand back.");
+      await other.waitForFunction(() => document.title === "Happy new year.", undefined, {
+        timeout: BURNT_OUT_WITHIN_MS,
+      });
+      await other.close();
+      await matchbox.waitFor();
+
+      return ["Take a match.", "Stand back.", "Happy new year.", "matchbox back once it's closed"];
+    },
+    summary: "Let the fireworks burn out, then light them again with a match in the other window",
   },
   "kyh-lights": {
     app: "kyh",
