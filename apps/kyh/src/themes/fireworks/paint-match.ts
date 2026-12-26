@@ -60,7 +60,9 @@ const paintStick = (context: CanvasRenderingContext2D, match: Match) => {
 };
 
 const paintBox = (context: CanvasRenderingContext2D, { box, match }: Scene) => {
-  const inside = match.state === "boxed" || (match.state === "held" && match.lit === null);
+  const inside =
+    match.state === "boxed" || (match.state === "held" && match.lit === null && !match.dud);
+
   context.save();
   context.translate(box.x, box.y);
   paintShadow(context, BOX.width / 2 + 3);

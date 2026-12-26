@@ -26,6 +26,9 @@ const RELAY = 0.9;
 const GRIP = { above: 84, half: 37 } as const;
 const LIFT = { over: 0.7, seconds: 0.4, waits: 0.6, x: -8, y: -52 } as const;
 const HOLDS = 1.6;
+const GIVES_UP = 2.6;
+const DIM = 0.25;
+const HOP = 2;
 const GONE = 1.3;
 const OUT = 0.45;
 const BECKONS = 4;
@@ -35,6 +38,7 @@ const SAYS = {
   away: { hash: "come-closer", title: "A little closer…" },
   burning: { hash: "stand-back", title: "Stand back." },
   idle: { hash: "take-a-match", title: "Take a match." },
+  beyond: { hash: "bring-the-page-up", title: "Bring the page up a little." },
   over: { hash: "happy-new-year", title: "Happy new year." },
   struck: { hash: "light-the-fuse", title: "Light the fuse." },
 } as const;
@@ -136,7 +140,7 @@ export const createMatchWindow = (view: Window, { fix, onClose, onCross, show }:
     if (now.crossed) {
       say(show.phase === "over" ? SAYS.over : SAYS.burning);
     } else if (!mooring.isMet()) {
-      say(SAYS.away);
+      say(mooring.isOutOfReach() ? SAYS.beyond : SAYS.away);
     } else if (now.caught) {
       say(SAYS.burning);
     } else {
@@ -236,9 +240,15 @@ export const createMatchWindow = (view: Window, { fix, onClose, onCross, show }:
     box.addEventListener(
       "click",
       () => {
-        if (now.match.state === "boxed" && !now.caught) {
+        if (now.match.state !== "boxed" || now.caught) {
+          return;
+        }
+
+        if (mooring.isMet()) {
           pickUp(handAt(0));
           now.act = 0;
+        } else {
+          now.match.peek = HOP;
         }
       },
       { signal },
@@ -280,7 +290,9 @@ export const createMatchWindow = (view: Window, { fix, onClose, onCross, show }:
     const { height } = sized();
     const rest = restAt();
 
-    if (stepMatch(match, { floor: height - FLOOR - 1, hand, near, rest, seconds })) {
+    const dry = !mooring.isMet();
+
+    if (stepMatch(match, { dry, floor: height - FLOOR - 1, hand, near, rest, seconds })) {
       const head = headOf(match);
       throwSparks(air, { count: 34, pace: 230, spread: 1.4, up: 0.3, ...head });
       loose(air, head.x, head.y, 0.8);
@@ -301,7 +313,10 @@ export const createMatchWindow = (view: Window, { fix, onClose, onCross, show }:
     const end = alongTail(tailIn(sized().height), 1);
     const head = headOf(match);
     const burning = match.state === "held" && match.lit !== null;
-    const close = burning && Math.hypot(head.x - end.x, head.y - 6 - end.y) < TOUCH;
+
+    const close =
+      burning && mooring.isMet() && Math.hypot(head.x - end.x, head.y - 6 - end.y) < TOUCH;
+
     now.touching = close ? now.touching + seconds : 0;
 
     if (now.touching > CATCH) {
@@ -330,7 +345,7 @@ export const createMatchWindow = (view: Window, { fix, onClose, onCross, show }:
       now.act += seconds;
       now.hand = handAt(now.act);
 
-      if (now.caught && now.act > HOLDS) {
+      if (now.match.dud || now.act > (now.caught ? HOLDS : GIVES_UP)) {
         letGo();
       }
     }
@@ -345,7 +360,8 @@ export const createMatchWindow = (view: Window, { fix, onClose, onCross, show }:
       burnFuse(seconds);
     }
 
-    const lamp = now.caught ? 0 : 1;
+    const ready = mooring.isMet() ? 1 : DIM;
+    const lamp = now.caught ? 0 : ready;
     now.lamp += (lamp - now.lamp) * Math.min(1, seconds * 4);
 
     stepAir(air, seconds, sized().height - FUSE + 2);

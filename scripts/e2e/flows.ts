@@ -36,6 +36,8 @@ export interface Flow {
   readonly summary: string;
   readonly route: string;
   readonly files: readonly string[];
+  /** Drive it in real windows, which say where they are on screen, and not at the usual viewport. */
+  readonly windowed?: boolean;
   readonly run: (context: FlowContext) => Promise<readonly string[]>;
 }
 
@@ -277,10 +279,29 @@ export const FLOWS = {
       const opening = page.waitForEvent("popup");
       await matchbox.click();
       const other = await opening;
+      const strike = other.getByRole("button", { name: /^Strike a match/u });
+      await other.waitForFunction(
+        ({ bottom, right }) => screenX === right && screenY + outerHeight === bottom,
+        await page.evaluate(() => ({
+          bottom: screenY + outerHeight,
+          right: screenX + outerWidth,
+        })),
+      );
       await other.waitForFunction(() => document.title === "Take a match.");
       await matchbox.waitFor({ state: "detached" });
 
-      await other.getByRole("button", { name: /^Strike a match/u }).press("Enter");
+      const docked = await other.evaluate(() => ({ x: screenX, y: screenY }));
+      await other.waitForFunction(({ x, y }) => {
+        moveTo(x - 300, y - 200);
+
+        return document.title === "A little closer…";
+      }, docked);
+      await strike.press("Enter");
+      await other.evaluate(({ x, y }) => {
+        moveTo(x + 20, y - 20);
+      }, docked);
+      await other.waitForFunction(() => document.title === "Take a match.");
+      await strike.press("Enter");
       await other.waitForFunction(() => document.title === "Stand back.");
       await other.waitForFunction(() => document.title === "Happy new year.", undefined, {
         timeout: BURNT_OUT_WITHIN_MS,
@@ -288,9 +309,17 @@ export const FLOWS = {
       await other.close();
       await matchbox.waitFor();
 
-      return ["Take a match.", "Stand back.", "Happy new year.", "matchbox back once it's closed"];
+      return [
+        "Take a match.",
+        "A little closer… (apart: the match won't strike)",
+        "Stand back.",
+        "Happy new year.",
+        "matchbox back once it's closed",
+      ];
     },
-    summary: "Let the fireworks burn out, then light them again with a match in the other window",
+    summary:
+      "Let the fireworks burn out, then light them again from the other window, once it lines up",
+    windowed: true,
   },
   "kyh-lights": {
     app: "kyh",

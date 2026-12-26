@@ -25,6 +25,8 @@ export interface Match {
   vy: number;
   /** Seconds since it was lit; null while it isn't. */
   lit: number | null;
+  /** Whether it came out of its box without striking. It won't light now: it has to go back. */
+  dud: boolean;
   /** How much of its flame there is, 0 to 1. */
   flame: number;
   /** How far it stands out of the box, for a hand near it. */
@@ -38,6 +40,7 @@ export interface Match {
 /** A match in its box, its foot at rest at a point. */
 export const createMatch = (rest: Point) => {
   const match: Match = {
+    dud: false,
     flame: 0,
     foot: { ...rest },
     lean: 0,
@@ -112,16 +115,24 @@ const fall = (match: Match, seconds: number, floor: number) => {
   }
 };
 
-/** The match a moment on: to its hand if it's held, down to the floor if it's dropped. Returns whether it has just struck. */
+/** The match a moment on: to its hand if it's held, down to the floor if it's dropped. It strikes as it leaves its box, unless it's `dry`. Returns whether it has just struck. */
 export const stepMatch = (
   match: Match,
   {
+    dry,
     floor,
     hand,
     near,
     rest,
     seconds,
-  }: { seconds: number; hand: Point | null; rest: Point; near: boolean; floor: number },
+  }: {
+    dry: boolean;
+    seconds: number;
+    hand: Point | null;
+    rest: Point;
+    near: boolean;
+    floor: number;
+  },
 ) => {
   const dt = Math.min(seconds, 1 / 30);
   match.since += dt;
@@ -144,11 +155,17 @@ export const stepMatch = (
 
   const out = Math.hypot(match.foot.x - rest.x, match.foot.y - rest.y);
 
-  if (match.state === "held" && match.lit === null && out > STRIKE) {
-    match.lit = 0;
-
-    return true;
+  if (match.state !== "held" || match.lit !== null || match.dud || out <= STRIKE) {
+    return false;
   }
 
-  return false;
+  if (dry) {
+    match.dud = true;
+
+    return false;
+  }
+
+  match.lit = 0;
+
+  return true;
 };
