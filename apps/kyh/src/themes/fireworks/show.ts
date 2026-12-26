@@ -15,8 +15,8 @@ export const CLIMB = 1.25;
 /** Seconds past the last shot before the show's called over, its smoke left to clear. */
 export const LINGER = 2.2;
 
-/** How far above the page's foot the rack stands: all but on its edge. */
-export const FOOT = 1;
+/** How far above the page's foot the rack stands, back from the paving's near edge. */
+export const FOOT = 15;
 
 const GAP = 108;
 const GAP_NARROW = 46;

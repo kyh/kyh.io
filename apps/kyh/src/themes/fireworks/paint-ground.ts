@@ -2,10 +2,11 @@ import type { Show, Tube } from "./show.ts";
 import { EMBER, glowOf, stamp, WARM } from "./light.ts";
 import { paintFuseFire } from "./paint-fire.ts";
 import { paintAsh, paintCord, paintSand, paintScraps, paintTube } from "./paint-props.ts";
+import { paintPaving, paintShadow } from "./paint-paving.ts";
 import { flamesOf, FOOT, footOf, isSpent, isWaiting, LAY, leaderBurnt } from "./show.ts";
 
 /** How far above the page's foot its fuse runs, the same in every window, so that two side by side meet. */
-export const FUSE = 4;
+export const FUSE = 9;
 
 /** How tall a strip along the page's foot the rack's drawn on. */
 export const STRIP = 190;
@@ -123,20 +124,22 @@ const kickOf = (show: Show, tube: Tube) => {
 
 const paintTubes = (context: CanvasRenderingContext2D, show: Show) => {
   for (const tube of show.tubes) {
-    const rise = riseOf(show, tube);
+    const rise = Math.max(0, riseOf(show, tube));
 
     context.save();
-    context.translate(
-      tube.x,
-      show.height - footOf(tube) + kickOf(show, tube) + (1 - rise) * (tube.height + 8),
-    );
+    context.translate(tube.x, show.height - FOOT + (tube.kind === "mortar" ? 3 : 0));
+    paintShadow(context, (tube.width / 2 + (tube.kind === "mortar" ? 7 : 0)) * rise);
+    context.restore();
+    context.save();
+    context.translate(tube.x, show.height - footOf(tube) + kickOf(show, tube));
     context.rotate(tube.tilt);
+    context.scale(rise, rise);
     paintTube(context, tube, isSpent(tube));
     context.restore();
 
     if (tube.kind === "mortar" && rise > 0.05) {
       context.save();
-      context.translate(tube.x, show.height - FOOT - 3);
+      context.translate(tube.x, show.height - FOOT);
       context.scale(1, Math.min(1, rise));
       paintSand(context, tube.width / 2, tube.seed);
       context.restore();
@@ -301,7 +304,7 @@ const paintMuzzles = (context: CanvasRenderingContext2D, show: Show) => {
 const paintLitter = (context: CanvasRenderingContext2D, show: Show) => {
   for (const { height, seed, shotAt, x } of show.tubes.filter(isSpent)) {
     if (show.time > shotAt) {
-      paintScraps(context, { ago: show.time - shotAt, seed, x, y: show.height - FOOT - 4 }, height);
+      paintScraps(context, { ago: show.time - shotAt, seed, x, y: show.height - FOOT }, height);
     }
   }
 };
@@ -312,7 +315,9 @@ export const paintGround = (
   show: Show,
   { lamps, stand }: { lamps: readonly Fire[]; stand: (context: CanvasRenderingContext2D) => void },
 ) => {
+  const { height, width } = show;
   const fires = firesOf(show);
+  paintPaving(context, { along: { from: 0, middle: width / 2 }, height, width });
   paintTubes(context, show);
   paintFuse(context, show);
   paintLitter(context, show);

@@ -5,7 +5,8 @@ import { createRandom } from "#/lib/random.ts";
 import { createAir, isClear, loose, smolder, stepAir, throwSparks } from "./air.ts";
 import { createMatchWindow } from "./match-window.ts";
 import { paintAir } from "./paint-fire.ts";
-import { firesOf, paintGround, STRIP } from "./paint-ground.ts";
+import { firesOf, FUSE, paintGround, STRIP } from "./paint-ground.ts";
+import { paintShadow } from "./paint-paving.ts";
 import { BOX, paintBoxBack, paintBoxFront } from "./paint-props.ts";
 import { paintSky } from "./paint-sky.ts";
 import { createShow, footOf, isSpent, isUp, lay, light, resize, stepShow } from "./show.ts";
@@ -28,7 +29,7 @@ const DROP = 150;
 const SETTLES_MS = 110;
 const SLACK = 90;
 const AGAIN = 1.4;
-const FLOOR = 0;
+const FLOOR = 6;
 const BECKON_MS = 5000;
 const HOP = 0.7;
 
@@ -121,7 +122,7 @@ export const createStage = ({ ground, onBlocked, onBox, sky }: Setup) => {
       other.reset();
     }
 
-    stepAir(air, seconds, show.height);
+    stepAir(air, seconds, show.height - FUSE + 2);
     showBox();
     box += ((boxed ? 1 : 0) - box) * Math.min(1, seconds * 7);
     peek += ((near && boxed ? 1 : 0) - peek) * Math.min(1, seconds * 12);
@@ -133,7 +134,10 @@ export const createStage = ({ ground, onBlocked, onBox, sky }: Setup) => {
     if (box > 0.01) {
       const { height, width } = show;
       context.save();
-      context.translate(width - BOX_IN, height - FLOOR + (1 - box) * (BOX.height + 24) - peek * 3);
+      context.translate(width - BOX_IN, height - FLOOR);
+      context.scale(box, box);
+      paintShadow(context, BOX.width / 2 + 3);
+      context.translate(0, -peek * 3);
       const up = Math.sin(hop * Math.PI) * 9 + peek * 6;
       paintBoxBack(context, up);
       paintBoxFront(context);
@@ -154,7 +158,7 @@ export const createStage = ({ ground, onBlocked, onBox, sky }: Setup) => {
     below.draw(
       (context) => {
         paintGround(context, show, {
-          lamps: [{ fierce: 0.95 * box, x: show.width - BOX_IN, y: show.height - 36 }],
+          lamps: [{ fierce: 0.95 * box, x: show.width - BOX_IN, y: show.height - 42 }],
           stand: paintBox,
         });
         paintAir(context, air);

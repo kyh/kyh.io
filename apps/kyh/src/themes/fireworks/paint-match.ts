@@ -1,4 +1,5 @@
 import type { Air } from "./air.ts";
+import type { Along } from "./paint-paving.ts";
 import type { Match } from "./match.ts";
 import type { Show } from "./show.ts";
 import type { Tail } from "./tail.ts";
@@ -6,7 +7,15 @@ import { headOf } from "./match.ts";
 import { paintAir, paintFlame, paintFuseFire } from "./paint-fire.ts";
 import { FUSE, lightProps } from "./paint-ground.ts";
 import { glowOf, stamp, WARM } from "./light.ts";
-import { paintAsh, paintBoxBack, paintBoxFront, paintCord, paintMatch } from "./paint-props.ts";
+import { paintPaving, paintShadow } from "./paint-paving.ts";
+import {
+  BOX,
+  paintAsh,
+  paintBoxBack,
+  paintBoxFront,
+  paintCord,
+  paintMatch,
+} from "./paint-props.ts";
 import { alongTail, partOf } from "./tail.ts";
 
 const CORD = 3;
@@ -19,6 +28,8 @@ const ASHES = 7;
 /** The match window's scene, as it is this frame. */
 export interface Scene {
   air: Air;
+  /** Where this window is along the page, for the paving to run on into it. */
+  along: Along;
   box: { x: number; y: number };
   /** How much of the fuse has burnt, from its loose end, and whether it's burning yet. */
   burnt: number;
@@ -52,6 +63,7 @@ const paintBox = (context: CanvasRenderingContext2D, { box, match }: Scene) => {
   const inside = match.state === "boxed" || (match.state === "held" && match.lit === null);
   context.save();
   context.translate(box.x, box.y);
+  paintShadow(context, BOX.width / 2 + 3);
   paintBoxBack(context);
   context.restore();
 
@@ -75,8 +87,22 @@ const paintBox = (context: CanvasRenderingContext2D, { box, match }: Scene) => {
 };
 
 export const paintScene = (context: CanvasRenderingContext2D, scene: Scene) => {
-  const { air, beside, box, burning, burnt, grown, height, lamp, match, show, tail, time, width } =
-    scene;
+  const {
+    air,
+    along,
+    beside,
+    box,
+    burning,
+    burnt,
+    grown,
+    height,
+    lamp,
+    match,
+    show,
+    tail,
+    time,
+    width,
+  } = scene;
 
   const fire = burning ? [{ fierce: 1, ...alongTail(tail, 1 - burnt) }] : [];
   const flame = match.flame > 0.02 ? [{ fierce: match.flame, ...headOf(match) }] : [];
@@ -85,6 +111,8 @@ export const paintScene = (context: CanvasRenderingContext2D, scene: Scene) => {
     { fierce: 0.95 * lamp, x: box.x, y: box.y - 34 },
     { fierce: 0.7 * lamp * grown, ...alongTail(tail, 1) },
   ];
+
+  paintPaving(context, { along, height, width });
 
   for (let step = 0; step < ASHES; step += 1) {
     const from = 1 - burnt + (step / ASHES) * ASH;

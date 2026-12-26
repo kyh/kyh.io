@@ -760,7 +760,7 @@ html[data-tint] {
   output {
     position: absolute;
     right: 11px;
-    bottom: 72px;
+    bottom: 78px;
     padding: 2px 8px;
     border: 1px solid var(--border-color);
     border-radius: 6px;
@@ -778,7 +778,7 @@ html[data-tint] {
 .theme-matchbox {
   position: absolute;
   right: 11px;
-  bottom: 0;
+  bottom: 6px;
   width: 74px;
   height: 64px;
   border-radius: 8px;

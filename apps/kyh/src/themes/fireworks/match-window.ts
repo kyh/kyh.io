@@ -6,6 +6,7 @@ import { createRandom } from "#/lib/random.ts";
 import { createAir, loose, smolder, stepAir, throwSparks } from "./air.ts";
 import { createMatch, drop, handFor, headOf, stepMatch, take } from "./match.ts";
 import { createMooring } from "./mooring.ts";
+import { FUSE } from "./paint-ground.ts";
 import { paintScene } from "./paint-match.ts";
 import { BOX, STICK } from "./paint-props.ts";
 import { paintSky } from "./paint-sky.ts";
@@ -15,14 +16,14 @@ import { alongTail, lengthOf, tailIn } from "./tail.ts";
 import { across } from "./windows.ts";
 
 const BOX_X = 238;
-const FLOOR = 0;
+const FLOOR = 6;
 const GLOWS = 130;
 const MATCH_X = 2;
 const TOUCH = 17;
 const CATCH = 0.14;
 const MOVED = 4;
 const RELAY = 0.9;
-const GRIP = { above: 82, half: 37 } as const;
+const GRIP = { above: 84, half: 37 } as const;
 const LIFT = { over: 0.7, seconds: 0.4, waits: 0.6, x: -8, y: -52 } as const;
 const HOLDS = 1.6;
 const GONE = 1.3;
@@ -347,7 +348,7 @@ export const createMatchWindow = (view: Window, { fix, onClose, onCross, show }:
     const lamp = now.caught ? 0 : 1;
     now.lamp += (lamp - now.lamp) * Math.min(1, seconds * 4);
 
-    stepAir(air, seconds, sized().height - 2);
+    stepAir(air, seconds, sized().height - FUSE + 2);
     mooring.step(performance.now());
     tell();
   };
@@ -379,10 +380,12 @@ export const createMatchWindow = (view: Window, { fix, onClose, onCross, show }:
     const { height, width } = surface.fit();
     surface.wipe();
     let beside: number[] = [];
+    let from = show.width;
 
     if (mooring.isTold()) {
       const { match, page: theirs } = mooring.panes();
       const { x, y } = across(theirs, match, 0, 0);
+      from = -x;
       beside = flamesOf(show)
         .map((at) => across(theirs, match, at, 0).x)
         .filter((at) => at < 0 && at > -GLOWS);
@@ -399,6 +402,7 @@ export const createMatchWindow = (view: Window, { fix, onClose, onCross, show }:
     surface.draw((context) => {
       paintScene(context, {
         air,
+        along: { from, middle: show.width / 2 },
         beside,
         box: { x: BOX_X, y: height - FLOOR },
         burning: now.caught && !now.crossed,
