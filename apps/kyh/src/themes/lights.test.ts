@@ -15,7 +15,10 @@ test("bulbs hang on the wire, between its hooks and its lowest dip", () => {
 });
 
 test("the middle bulb of a scallop hangs lowest and straight, the outer ones lean out", () => {
-  const [left, middle, right] = bulbsOf(1);
+  const bulbs = bulbsOf(1);
+  const [left] = bulbs;
+  const middle = bulbs[(PER_SPAN - 1) / 2];
+  const right = bulbs.at(-1);
   assert.ok(left && middle && right);
   assert.equal(middle.y, HOOK + SAG);
   assert.equal(middle.tilt, 0);

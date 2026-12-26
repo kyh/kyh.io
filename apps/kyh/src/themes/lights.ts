@@ -2,22 +2,22 @@ import { createRandom } from "#/lib/random.ts";
 import { point, round } from "./art.ts";
 
 /** One scallop of the string, wide, in px. */
-export const SPAN = 88;
+export const SPAN = 224;
 
 /** How far a scallop dips below its hooks. */
-export const SAG = 14;
+export const SAG = 30;
 
 /** Where the hooks sit, below the top of the page. */
-export const HOOK = 4;
+export const HOOK = 6;
 
 /** Bulbs on each scallop. */
-export const PER_SPAN = 3;
+export const PER_SPAN = 7;
 
 /** Enough scallops for the widest screen; the rest is clipped. */
-export const SPANS = 48;
+export const SPANS = 20;
 
 /** How many colors the bulbs take turns in. */
-export const COLORS = 5;
+export const COLORS = 6;
 
 export interface Bulb {
   x: number;
@@ -27,6 +27,8 @@ export interface Bulb {
   color: number;
   /** Which of the twinkles it dims with; never its neighbor's. */
   phase: number;
+  /** Catches the eye with a starburst of glints, as a few bulbs on a real strand do. */
+  glint: boolean;
 }
 
 /** Bulbs twinkle in this many groups, each its own layer, so the twinkling is the compositor's work, not the page's. */
@@ -60,8 +62,9 @@ export const bulbsOf = (spans = SPANS, seed = 25) => {
 
     return {
       color: index % COLORS,
+      glint: random.chance(0.18),
       phase,
-      tilt: round((Math.atan(slope) * 180) / Math.PI / 2),
+      tilt: round(((Math.atan(slope) * 180) / Math.PI) * 0.8),
       x: round(Math.floor(index / PER_SPAN) * SPAN + t * SPAN),
       y: round(y),
     } satisfies Bulb;

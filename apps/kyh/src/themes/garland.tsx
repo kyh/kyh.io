@@ -4,44 +4,35 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 import type { Bulb } from "./lights.ts";
-import { themeOf } from "./index.ts";
 import { useSvgId } from "#/lib/svg-id.ts";
+import { themeOf } from "./index.ts";
 import { bulbsOf, COLORS, HOOK, PHASES, SAG, SPAN, SPANS, wirePath } from "./lights.ts";
-import { ShadeDots } from "./piece.tsx";
 import { useTheme } from "./store.ts";
 
 const WIRE = wirePath();
 const BULBS = bulbsOf();
 const WIDTH = SPAN * SPANS;
-const HEIGHT = HOOK + SAG + 24;
-const GLOW_HEIGHT = HOOK + SAG + 72;
+const HEIGHT = HOOK + SAG + 36;
+const GLOW_HEIGHT = HOOK + SAG + 120;
+const POOL = 320;
+const SPILL_HEIGHT = HOOK + SAG + POOL;
 const DRAWS_ITS_OWN = new Set(["/showcase"]);
 const PHASE_LIST = Array.from({ length: PHASES }, (_, phase) => phase);
+const COLOR_LIST = Array.from({ length: COLORS }, (_, color) => color);
+const HOOKS = Array.from({ length: SPANS + 1 }, (_, index) => index * SPAN);
 
-const BULB =
-  "M0 4.5C-4.6 4.5-5.3 9.2-4.4 12.6-3.6 15.8-1.8 19-.6 19.7Q0 20 .6 19.7C1.8 19 3.6 15.8 4.4 12.6 5.3 9.2 4.6 4.5 0 4.5Z";
+const GLASS_Y = 11;
 
-const BULB_SHADE =
-  "M0 4.5C4.6 4.5 5.3 9.2 4.4 12.6 3.6 15.8 1.8 19 .6 19.7Q0 20 0 19.6C2.4 16.4 3.2 9.4 0 4.5Z";
+const GLASS =
+  "M0 4.6C-4 4.6-4.6 8.4-3.8 11.3-3.1 14-1.6 16.6-.5 17.2Q0 17.5.5 17.2C1.6 16.6 3.1 14 3.8 11.3 4.6 8.4 4 4.6 0 4.6Z";
 
-const BULB_CORE =
-  "M-.4 7.4C-2.4 7.6-2.7 10.6-2.2 12.6-1.8 14.2-1 15.4-.4 15.4.4 15.4 1.1 13.6 1.2 11.6 1.3 9.4.9 7.3-.4 7.4Z";
+const GLINT =
+  "M0-11Q.55-.55 0 0-.55-.55 0-11ZM0 11Q.55.55 0 0-.55.55 0 11ZM-11 0Q-.55.55 0 0-.55-.55-11 0ZM11 0Q.55.55 0 0 .55-.55 11 0Z";
 
-const SOCKET = "M-2.9-1.2H2.9V4.4Q2.9 5.6 1.7 5.6H-1.7Q-2.9 5.6-2.9 4.4Z";
-const SOCKET_SHADE = "M.9-1.2H2.9V4.4Q2.9 5.6 1.7 5.6H.9Z";
-const SOCKET_RIBS = "M-2.9 1.4H2.9M-2.9 3.4H2.9";
+const SOCKET = "M-2.6-.6H2.6V4.6Q2.6 5.8 1.4 5.8H-1.4Q-2.6 5.8-2.6 4.6Z";
+const SOCKET_RIBS = "M-2.6 1.6H2.6M-2.6 3.4H2.6";
 
 const placeOf = (bulb: Bulb) => `translate(${bulb.x} ${bulb.y}) rotate(${bulb.tilt})`;
-
-const Glass = ({ dots, lit }: { dots: string; lit: boolean }) => (
-  <>
-    <path d={BULB} className={lit ? "light-lit" : "light-unlit"} />
-    <path d={BULB_SHADE} className={lit ? "light-lit-shade" : "light-unlit-shade"} />
-    <path d={BULB_SHADE} fill={`url(#${dots})`} />
-    {lit && <path d={BULB_CORE} className="light-core" />}
-    <path d={BULB} className="light-ink" />
-  </>
-);
 
 const Bulbs = ({
   phase,
@@ -74,6 +65,46 @@ const Layer = ({
   >
     {children}
   </svg>
+);
+
+const Falloffs = ({
+  id,
+  stops,
+}: {
+  id: string;
+  stops: readonly (readonly [number, number, string])[];
+}) =>
+  COLOR_LIST.map((color) => (
+    <radialGradient key={color} id={`${id}-${color}`}>
+      {stops.map(([offset, opacity, className]) => (
+        <stop
+          key={offset}
+          offset={offset}
+          stopOpacity={opacity}
+          className={className}
+          data-color={color}
+        />
+      ))}
+    </radialGradient>
+  ));
+
+const Pool = ({ id, bulb }: { id: string; bulb: Bulb }) => (
+  <circle cy={GLASS_Y} r={POOL} fill={`url(#${id}-pool-${bulb.color})`} />
+);
+
+const LitGlass = ({ id, bulb }: { id: string; bulb: Bulb }) => (
+  <>
+    <circle cy={GLASS_Y} r={17} fill={`url(#${id}-halo-${bulb.color})`} />
+    <path d={GLASS} fill={`url(#${id}-glass-${bulb.color})`} />
+    <path d={GLASS} className="light-rim" />
+    {bulb.glint && (
+      <path
+        d={GLINT}
+        transform={`translate(0 ${GLASS_Y}) rotate(${-bulb.tilt})`}
+        className="light-glint"
+      />
+    )}
+  </>
 );
 
 const usePausedOffscreen = (garland: React.RefObject<HTMLDivElement | null>, shown: boolean) => {
@@ -115,64 +146,99 @@ export const ThemeGarland = () => {
       ref={ref}
       className="theme-garland"
       data-garland={garland}
-      style={{ height: GLOW_HEIGHT }}
+      style={{ height: SPILL_HEIGHT }}
       aria-hidden="true"
     >
-      <div className="theme-garland-glow">
+      <div className="theme-garland-glow" style={{ height: GLOW_HEIGHT }}>
         <Layer height={GLOW_HEIGHT}>
           <defs>
-            {Array.from({ length: COLORS }, (_, color) => (
-              <radialGradient key={color} id={`${id}-glow-${color}`}>
-                <stop offset="0" className="light-glow-stop" data-color={color} />
-                <stop
-                  offset="0.14"
-                  className="light-glow-stop"
-                  data-color={color}
-                  stopOpacity={0.75}
-                />
-                <stop
-                  offset="0.42"
-                  className="light-glow-stop"
-                  data-color={color}
-                  stopOpacity={0.28}
-                />
-                <stop offset="1" className="light-glow-stop" data-color={color} stopOpacity={0} />
-              </radialGradient>
-            ))}
+            <Falloffs
+              id={`${id}-glow`}
+              stops={[
+                [0, 1, "light-stop"],
+                [0.18, 0.55, "light-stop"],
+                [0.5, 0.16, "light-stop"],
+                [1, 0, "light-stop"],
+              ]}
+            />
           </defs>
+          <Bulbs>
+            {(bulb) => (
+              <ellipse cy={GLASS_Y + 6} rx={36} ry={44} fill={`url(#${id}-glow-${bulb.color})`} />
+            )}
+          </Bulbs>
         </Layer>
-        {PHASE_LIST.map((phase) => (
-          <Layer key={phase} phase={phase} height={GLOW_HEIGHT}>
-            <Bulbs phase={phase}>
-              {(bulb) => (
-                <ellipse cx={0} cy={13} rx={34} ry={40} fill={`url(#${id}-glow-${bulb.color})`} />
-              )}
-            </Bulbs>
-          </Layer>
-        ))}
+      </div>
+      <div className="theme-garland-spill" style={{ height: SPILL_HEIGHT }}>
+        <Layer height={SPILL_HEIGHT}>
+          <defs>
+            <Falloffs
+              id={`${id}-pool`}
+              stops={[
+                [0, 0.85, "light-stop-hot"],
+                [0.14, 0.75, "light-stop"],
+                [0.42, 0.4, "light-stop"],
+                [0.7, 0.12, "light-stop"],
+                [1, 0, "light-stop"],
+              ]}
+            />
+          </defs>
+          <Bulbs>{(bulb) => <Pool id={id} bulb={bulb} />}</Bulbs>
+        </Layer>
+      </div>
+      <div className="theme-garland-tint" style={{ height: SPILL_HEIGHT }}>
+        <Layer height={SPILL_HEIGHT}>
+          <Bulbs>{(bulb) => <Pool id={id} bulb={bulb} />}</Bulbs>
+        </Layer>
       </div>
       <div className="theme-garland-lights" style={{ height: HEIGHT }}>
         <Layer>
           <defs>
-            <ShadeDots id={`${id}-dots`} size={0.75} />
+            <Falloffs
+              id={`${id}-halo`}
+              stops={[
+                [0, 0.9, "light-stop"],
+                [0.2, 0.32, "light-stop"],
+                [0.5, 0.07, "light-stop"],
+                [1, 0, "light-stop"],
+              ]}
+            />
+            {COLOR_LIST.map((color) => (
+              <radialGradient key={color} id={`${id}-glass-${color}`} cx="0.42" cy="0.48" r="0.62">
+                <stop offset="0" className="light-stop-hot" data-color={color} />
+                <stop offset="0.3" className="light-stop-bright" data-color={color} />
+                <stop offset="0.75" className="light-stop" data-color={color} />
+                <stop offset="1" className="light-stop-deep" data-color={color} />
+              </radialGradient>
+            ))}
+            <linearGradient id={`${id}-socket`}>
+              <stop offset="0" stopColor="#0b0c0e" />
+              <stop offset="0.28" stopColor="#4a4d52" />
+              <stop offset="0.5" stopColor="#24262a" />
+              <stop offset="1" stopColor="#08090a" />
+            </linearGradient>
           </defs>
-          <path d={WIRE} className="light-wire" />
-          <Bulbs>{() => <Glass dots={`${id}-dots`} lit={false} />}</Bulbs>
+          <Bulbs>{() => <path d={GLASS} className="light-unlit" />}</Bulbs>
         </Layer>
         {PHASE_LIST.map((phase) => (
           <Layer key={phase} phase={phase}>
-            <Bulbs phase={phase}>{() => <Glass dots={`${id}-dots`} lit />}</Bulbs>
+            <Bulbs phase={phase}>{(bulb) => <LitGlass id={id} bulb={bulb} />}</Bulbs>
           </Layer>
         ))}
         <Layer>
+          <path d={WIRE} className="light-cord" />
+          <path d={WIRE} className="light-cord-twist" />
+          {HOOKS.map((x) => (
+            <g key={x} transform={`translate(${x} ${HOOK})`} className="light-hook">
+              <path d="M0-6.5V-2.4" />
+              <circle r={2.4} />
+            </g>
+          ))}
           <Bulbs>
             {() => (
               <>
-                <path d={SOCKET} className="light-socket" />
-                <path d={SOCKET_SHADE} className="light-socket-shade" />
-                <path d={SOCKET_SHADE} fill={`url(#${id}-dots)`} />
+                <path d={SOCKET} fill={`url(#${id}-socket)`} />
                 <path d={SOCKET_RIBS} className="light-socket-ribs" />
-                <path d={SOCKET} className="light-ink" />
               </>
             )}
           </Bulbs>
