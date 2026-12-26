@@ -23,6 +23,8 @@ export interface Fix {
 const SAME = 10;
 const BARE = 14;
 const REACH = 10;
+const MEETS = 9;
+const PARTS = 13;
 const TALLEST_BARS = 380;
 
 const keyOf = (view: View) =>
@@ -89,9 +91,9 @@ export const seamOf = (page: Pane, match: Pane, fuse: number) => {
   return { off: lift - (page.top + page.height - fuse * page.zoom), x };
 };
 
-/** Whether the two windows' fuses meet: end to end at the page's edge, or the match window lying over the page's. */
-export const isJoined = ({ off, x }: { off: number; x: number }, width: number) =>
-  Math.abs(off) <= REACH && x > REACH && x <= width + REACH;
+/** Whether the match window is where it's pulled to, so that the two fuses are one. Once they've met it takes a little more to part them. */
+export const isJoined = ({ x, y }: { x: number; y: number }, met: boolean) =>
+  Math.max(Math.abs(x), Math.abs(y)) <= (met ? PARTS : MEETS);
 
 /** The step on screen that brings the match window's fuse to the page's: up against its edge, or over it where the screen has no room beside it. */
 export const pullOf = (

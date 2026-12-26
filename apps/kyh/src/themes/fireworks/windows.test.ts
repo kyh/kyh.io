@@ -25,6 +25,15 @@ const MATCH = {
   screenY: 600,
 } as const satisfies View;
 
+const joined = (page: View, match: View, met = false) =>
+  isJoined(pullOf(paneOf(page), paneOf(match), FUSE, SCREEN), met);
+
+const nudged = (match: View, x: number, y: number) => ({
+  ...match,
+  screenX: match.screenX + x,
+  screenY: match.screenY + y,
+});
+
 const pulled = (page: View, match: View) => {
   const { x, y } = pullOf(paneOf(page), paneOf(match), FUSE, SCREEN);
 
@@ -40,8 +49,7 @@ test("pulled in, the match window sits against the page's edge with its fuse on 
   const seam = seamOf(paneOf(PAGE), paneOf(match), FUSE);
 
   assert.deepEqual(seam, { off: 0, x: 1000 });
-  assert.ok(isJoined(seam, PAGE.innerWidth));
-  assert.ok(!isJoined(seamOf(paneOf(PAGE), paneOf(MATCH), FUSE), PAGE.innerWidth));
+  assert.ok(joined(PAGE, match));
 });
 
 test("with no room beside the page, it lies over the page's own fuse", () => {
@@ -51,7 +59,24 @@ test("with no room beside the page, it lies over the page's own fuse", () => {
 
   assert.equal(match.screenX, 1140);
   assert.deepEqual(seam, { off: 0, x: 1140 });
-  assert.ok(isJoined(seam, wide.innerWidth));
+  assert.ok(joined(wide, match));
+  assert.ok(!joined(wide, nudged(match, -200, 0)));
+});
+
+test("the fuses only meet with the match window up against the page, level with it", () => {
+  const match = pulled(PAGE, MATCH);
+
+  assert.ok(!joined(PAGE, MATCH));
+  assert.ok(!joined(PAGE, nudged(match, 24, 0)));
+  assert.ok(!joined(PAGE, nudged(match, 0, -24)));
+  assert.ok(!joined(PAGE, nudged(match, -300, 0)));
+});
+
+test("once they've met, it takes a little more to part them", () => {
+  const match = nudged(pulled(PAGE, MATCH), 11, 0);
+
+  assert.ok(!joined(PAGE, match));
+  assert.ok(joined(PAGE, match, true));
 });
 
 test("a page hanging off the bottom of the screen can't be reached, and a page on it can", () => {
@@ -69,7 +94,7 @@ test("a page zoomed in still meets it", () => {
   const page = paneOf(zoomed);
 
   assert.ok(Math.abs(page.zoom - 1.5) < 0.01);
-  assert.ok(isJoined(seamOf(page, paneOf(match), FUSE), zoomed.innerWidth));
+  assert.ok(joined(zoomed, match));
 
   const corner = across(page, paneOf(match), 667, 0);
   assert.ok(Math.abs(corner.x) < 1);

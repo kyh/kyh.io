@@ -19,6 +19,8 @@ const ACTION_WITHIN_MS = 15_000;
 const COMPILED_WITHIN_MS = 60_000;
 
 const SOFTWARE_WEBGL = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
+const ROOMY_SCREEN = "--screen-info={0,0 1920x1200}";
+const LAUNCH_ARGS = [...SOFTWARE_WEBGL, ROOMY_SCREEN];
 
 const USAGE = `pnpm e2e --list          the feature map: every flow, its app, route and files
 pnpm e2e <flow> [flow...]  drive those flows; an app's name drives all of its flows
@@ -78,8 +80,8 @@ const launch = async () => {
   try {
     return await chromium.launch(
       executablePath === undefined
-        ? { args: SOFTWARE_WEBGL }
-        : { args: SOFTWARE_WEBGL, executablePath },
+        ? { args: LAUNCH_ARGS, channel: "chromium" }
+        : { args: LAUNCH_ARGS, executablePath },
     );
   } catch (error) {
     const reason = error instanceof Error ? error.message.split("\n")[0] : String(error);
@@ -97,8 +99,15 @@ interface Watched {
   readonly consoleErrors: string[];
 }
 
-const openPage = async (browser: Browser, { blocked, consoleErrors }: Watched) => {
-  const context = await browser.newContext({ serviceWorkers: "block", viewport: VIEWPORT });
+const openPage = async (
+  browser: Browser,
+  { windowed = false }: Flow,
+  { blocked, consoleErrors }: Watched,
+) => {
+  const context = await browser.newContext({
+    serviceWorkers: "block",
+    viewport: windowed ? null : VIEWPORT,
+  });
 
   context.setDefaultTimeout(ACTION_WITHIN_MS);
   context.setDefaultNavigationTimeout(COMPILED_WITHIN_MS);
@@ -200,7 +209,7 @@ const runOne = async (browser: Browser, name: FlowName) => {
   await rm(dir, { force: true, recursive: true });
   await mkdir(dir, { recursive: true });
 
-  const page = await openPage(browser, watched);
+  const page = await openPage(browser, flow, watched);
 
   try {
     const { error, seen } = await drive(page, flow, dir);

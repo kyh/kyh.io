@@ -44,6 +44,7 @@ export const createMooring = (view: Window, pageFix: () => Fix | null) => {
   let arriving = true;
   let placed = "";
   let rested: number | null = null;
+  let met = false;
   let held: { cursor: Point; window: Point } | null = null;
 
   const panes = () => ({ match: paneOf(view, own), page: paneOf(window, pageFix()) });
@@ -51,20 +52,26 @@ export const createMooring = (view: Window, pageFix: () => Fix | null) => {
 
   const crossing = () => {
     const { match, page } = panes();
-    const met = seamOf(page, match, FUSE);
 
-    return isTold() && isJoined(met, innerWidth) ? met.x : innerWidth;
+    return isTold() ? Math.min(innerWidth, seamOf(page, match, FUSE).x) : innerWidth;
+  };
+
+  const pull = () => {
+    const { match, page } = panes();
+
+    return pullOf(page, match, FUSE, edgesOf(view.screen));
   };
 
   const isMet = () => {
-    if (!isTold()) {
-      return true;
-    }
+    met = !isTold() || isJoined(pull(), met);
 
+    return met;
+  };
+
+  const isOutOfReach = () => {
     const { match, page } = panes();
-    const met = seamOf(page, match, FUSE);
 
-    return isJoined(met, innerWidth) || isBeyond(match, met, edgesOf(view.screen));
+    return isTold() && isBeyond(match, seamOf(page, match, FUSE), edgesOf(view.screen));
   };
 
   const slide = ({ at, from, to }: Glide, now: number) => {
@@ -83,13 +90,12 @@ export const createMooring = (view: Window, pageFix: () => Fix | null) => {
   };
 
   const setOff = (now: number) => {
-    const { match, page } = panes();
-    const pull = pullOf(page, match, FUSE, edgesOf(view.screen));
-    const far = Math.hypot(pull.x, pull.y);
+    const { x, y } = pull();
+    const far = Math.hypot(x, y);
 
     if (far > 1 && (arriving || far <= NEAR)) {
       const from = { x: view.screenX, y: view.screenY };
-      glide = { at: now, from, to: { x: from.x + pull.x, y: from.y + pull.y } };
+      glide = { at: now, from, to: { x: from.x + x, y: from.y + y } };
     }
   };
 
@@ -139,6 +145,7 @@ export const createMooring = (view: Window, pageFix: () => Fix | null) => {
     carry,
     crossing,
     isMet,
+    isOutOfReach,
     isTold,
     letGo,
     panes,
