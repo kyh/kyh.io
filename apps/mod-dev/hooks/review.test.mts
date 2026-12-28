@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { SYSTEM } from "../hooks/grade.ts";
-import type { Look } from "../hooks/look.ts";
-import { LOOK_SYSTEM, reviewChange } from "../hooks/review.ts";
-import type { Answer, Ports } from "../hooks/review.ts";
+import { SYSTEM } from "./grade.ts";
+import type { Look } from "./look.ts";
+import { LOOK_SYSTEM, reviewChange } from "./review.ts";
+import type { Answer, Ports } from "./review.ts";
 
 const SCORECARD = `confidence: 8 | tests fresh
 idiomatic: 8 | follows src/a.ts

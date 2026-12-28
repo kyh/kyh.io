@@ -29,7 +29,7 @@
     "cn": "catalog:",
     "drizzle-kit": "catalog:",
     "drizzle-orm": "catalog:",
-    "fast-xml-parser": "^5.12.1",
+    "fast-xml-parser": "^5.12.2",
     "next": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",

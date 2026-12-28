@@ -300,20 +300,15 @@ test("the gate passes the reviewer's cited fixes back to Claude", async ($, on) 
 test("the gate lets go after three tries", async ($, on) => {
   const { toasts } = world(on, { answers: [NOT_READY] });
 
-  const tryStop: (left: number) => Promise<void> = async (left) => {
-    if (left === 0) {
-      return;
-    }
+  const first = await $.classic.Stop(stop());
+  const second = await $.classic.Stop(stop());
+  const third = await $.classic.Stop(stop());
+  const fourth = await $.classic.Stop(stop());
 
-    const { block } = await $.classic.Stop(stop());
-    expect(block).toContain("the reviewer says fix first");
-    await tryStop(left - 1);
-  };
-
-  await tryStop(3);
-
-  const { block } = await $.classic.Stop(stop());
-  expect(block).toBe(undefined);
+  expect(first.block).toContain("the reviewer says fix first");
+  expect(second.block).toContain("the reviewer says fix first");
+  expect(third.block).toContain("the reviewer says fix first");
+  expect(fourth.block).toBe(undefined);
   expect(toasts).toEqual(["mod-dev: still not proven; /score shows what's missing"]);
 });
 

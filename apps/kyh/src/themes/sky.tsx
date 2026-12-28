@@ -23,19 +23,23 @@ const Fireworks = () => {
     let gone = false;
 
     const start = async () => {
-      const { createStage } = await loadStage();
+      try {
+        const { createStage } = await loadStage();
 
-      if (!gone && sky.current && ground.current) {
-        stage.current = createStage({
-          ground: ground.current,
-          onBlocked: setBlocked,
-          onBox: setBox,
-          sky: sky.current,
-        });
+        if (!gone && sky.current && ground.current) {
+          stage.current = createStage({
+            ground: ground.current,
+            onBlocked: setBlocked,
+            onBox: setBox,
+            sky: sky.current,
+          });
+        }
+      } catch (error) {
+        console.warn("The fireworks did not load:", error);
       }
     };
 
-    void start().catch(() => null);
+    void start();
 
     return () => {
       gone = true;

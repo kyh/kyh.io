@@ -67,7 +67,7 @@ Static gate — run before every push:
 pnpm verify       # typecheck · lint · format · test
 ```
 
-`typecheck` runs `tsrs --noEmit` per app via turbo, `format` is `oxfmt --check` (use `pnpm format:fix` to write), `test` is plain `node --test` in `apps/{autoplay,cli,commuting-clawders,commuting-clawders/mod,kyh,mod-dev,policingice,vis-ml}` — the only apps with tests (the mods' node tests are `test/*.test.mts`; see Apps → Claude Code mods).
+`typecheck` runs `tsrs --noEmit` per app via turbo, `format` is `oxfmt --check` (use `pnpm format:fix` to write), `test` is plain `node --test` in `apps/{autoplay,cli,commuting-clawders,commuting-clawders/mod,kyh,mod-dev,policingice,vis-ml}` — the only apps with tests (the mods' node tests are `*.test.mts` beside their modules; see Apps → Claude Code mods).
 
 **Node runs the TypeScript.** Every test and script runs on plain `node` (`node file.ts`, `node --test`, type stripping): no tsx, no loader, no build step. Type stripping resolves nothing for you, so an import names the file: relative and `#/` imports carry `.ts`/`.tsx` (`import/extensions` and `tsrs`, via `allowImportingTsExtensions`, enforce it everywhere), and syntax must be erasable (`erasableSyntaxOnly` where Node runs code). A package with no `exports` map needs its file path where Node loads it: `next/headers.js` in autoplay's and policingice's `src/lib/auth.ts`. Node runs no JSX either: a test imports only `.ts` modules, so logic a component needs lives in a `.ts` beside it (vis-ml's `route-table.ts`; `router.tsx` only turns it into elements). Nothing renders a component under test, so there is no vitest; add it, beside `node:test`, only for a test that must. The CLI is plain `.ts` on [tui](https://tui-sdk.dev): `pnpm dev:cli` is `node --watch src/index.ts`, and npm gets [scriptc](https://scriptc.dev)-compiled native binaries (`pnpm -F kyh build:native`, one `@kyh/cli-<platform>` package each) behind an esbuild-bundled launcher with a JS fallback, since Node strips no types under `node_modules` (`apps/cli/README.md` → Distribution). The two mods also have `validate` and a `test:mod` that runs their hooks against Claude Code itself (`claude plugin test`), local only. `apps/kyh`'s tests cover `src/lib/`: the markdown/`llms.txt`/404 bodies, the JSON-LD graph and `Accept` negotiation, all of which are pure functions on purpose so they can be asserted without a server.
 
@@ -385,8 +385,8 @@ way when adding a mod.
 - Load: `pnpm dev:<mod>` (`claude --plugin-dir apps/<mod>`), or
   `CLAUDE_CODE_PLUGIN_DIRS` in `~/.claude/settings.json` for every session and
   the desktop app. An interactive session hot-reloads the folder on save.
-- Tests split by extension. `test/*.test.mts`: the pure modules under node
-  (`pnpm test`, CI). `test/*.test.ts`: the hooks under `claude plugin test`
+- Tests split by extension. `*.test.mts`, each beside its module: the pure
+  modules under node (`pnpm test`, CI). `test/*.test.ts`: the hooks under `claude plugin test`
   with the engine mocked beneath (`test:mod`, local; needs `claude`). The kit
   loads every `*.test.ts` and `*.test.tsx` (never `.mts`) and refuses
   `node:` imports, so node tests can't share the extension. Both names pass

@@ -4,12 +4,12 @@
     "types": ["node"]
   },
   "include": [
+    "hooks/*.test.mts",
     "hooks/game.ts",
     "hooks/run.ts",
     "hooks/screen.ts",
     "hooks/sfx.ts",
     "stream",
-    "test/*.test.mts",
     "vite.config.ts",
     "vite.stream.config.ts"
   ]

@@ -62,6 +62,14 @@ interface At {
 
 const DRAG_STEPS = 24;
 
+const nextFrame = async (page: Page) => {
+  await page.evaluate(async () => {
+    const { promise, resolve } = Promise.withResolvers<number>();
+    requestAnimationFrame(resolve);
+    await promise;
+  });
+};
+
 const moveAlong: (page: Page, from: At, to: At, step?: number) => Promise<void> = async (
   page,
   from,
@@ -71,7 +79,7 @@ const moveAlong: (page: Page, from: At, to: At, step?: number) => Promise<void> 
   if (step <= DRAG_STEPS) {
     const t = step / DRAG_STEPS;
     await page.mouse.move(from.x + (to.x - from.x) * t, from.y + (to.y - from.y) * t);
-    await page.waitForTimeout(16);
+    await nextFrame(page);
     await moveAlong(page, from, to, step + 1);
   }
 };
@@ -84,6 +92,28 @@ const centerOf = async (page: Page, selector: string) => {
   }
 
   return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+};
+
+const STILL_FRAMES = 12;
+
+const STILL_WITHIN_PX = 0.5;
+
+const untilStill: (
+  page: Page,
+  selector: string,
+  last: At,
+  still?: number,
+) => Promise<void> = async (page, selector, last, still = 0) => {
+  if (still < STILL_FRAMES) {
+    await nextFrame(page);
+    const at = await centerOf(page, selector);
+    const moved = Math.hypot(at.x - last.x, at.y - last.y);
+    await untilStill(page, selector, at, moved < STILL_WITHIN_PX ? still + 1 : 0);
+  }
+};
+
+const atRest = async (page: Page, selector: string) => {
+  await untilStill(page, selector, await centerOf(page, selector));
 };
 
 const pull = async (page: Page, bulb: string, to: (from: At) => At) => {
@@ -336,15 +366,15 @@ export const FLOWS = {
 
       const bulb = "[data-grab-bulb='9']";
       await page.locator(bulb).hover();
-      await page.waitForTimeout(500);
+      await atRest(page, bulb);
       await pull(page, bulb, ({ x, y }) => ({ x, y: y + 160 }));
       await page.locator("[data-hook][data-loose]").first().waitFor();
+      await atRest(page, bulb);
       const pulledOff = await looseHooks(page);
-      await page.waitForTimeout(1500);
 
       const hook = await centerOf(page, "[data-hook][data-loose]");
       await pull(page, bulb, () => ({ x: hook.x, y: hook.y + 4 }));
-      await page.waitForTimeout(800);
+      await atRest(page, bulb);
       const afterRehook = await looseHooks(page);
 
       if (afterRehook !== pulledOff - 1) {
