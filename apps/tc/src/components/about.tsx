@@ -121,7 +121,7 @@ export const useAbout = () => {
       setRun(false);
       setStepIndex(0);
       window.scrollTo({
-        behavior: "smooth",
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
         left: 0,
         top: 0,
       });
@@ -162,7 +162,7 @@ const Tooltip = ({
           <div
             key={i}
             className={cn(
-              "h-2 w-2 rounded-full border border-slate-200",
+              "size-2 rounded-full border border-slate-200",
               i === index ? "bg-slate-200" : "bg-transparent",
             )}
             aria-hidden="true"

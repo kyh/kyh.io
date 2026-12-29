@@ -290,6 +290,9 @@ importers:
       node:
         specifier: runtime:26.x
         version: runtime:26.15.1
+      outtrue:
+        specifier: ^1.1.1
+        version: 1.1.1(oxlint@1.99.0)
       oxfmt:
         specifier: ^0.84.0
         version: 0.84.0
@@ -390,6 +393,9 @@ importers:
       '@base-ui/react':
         specifier: 'catalog:'
         version: 1.10.0(@types/react@19.3.4)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      cn:
+        specifier: 'catalog:'
+        version: 0.5.2
       next:
         specifier: 'catalog:'
         version: 16.5.3(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -525,6 +531,9 @@ importers:
 
   apps/covid-19:
     dependencies:
+      cn:
+        specifier: 'catalog:'
+        version: 0.5.2
       d3:
         specifier: ^7.9.2
         version: 7.9.2
@@ -4465,6 +4474,22 @@ packages:
     resolution: {integrity: sha512-wrAwOeXp1RRMFfQY8Sy7VaGVmPocaLwSFOYCGKSyo8qmJ+/yaafCl5BCA1IQZWqFSRBrKDYFeR9d/VyQzfH/jg==}
     engines: {node: '>= 6.0'}
 
+  outtrue@1.1.1:
+    resolution: {integrity: sha512-0pqQGviKkiPdgUXwXPckDGhrmndYUFQVJhJo3+ISaeIi3Om0z0gPC6byvmo1bvFCJggaKOaZVvtiI1MB9rsw3A==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    hasBin: true
+    peerDependencies:
+      '@typescript-eslint/parser': '>=8.40.0'
+      eslint: '>=9.30.0'
+      oxlint: '>=1.92.0 <2'
+    peerDependenciesMeta:
+      '@typescript-eslint/parser':
+        optional: true
+      eslint:
+        optional: true
+      oxlint:
+        optional: true
+
   oxc-resolver@11.24.2:
     resolution: {integrity: sha512-FY91FiDBj7ls5MsFS9jN3tjz2o0/zsdSsymlakySaBwVJZorHhkWyICLZMKxlu1R9vYo+sd3z1jwb4J8x7bNDw==}
 
@@ -7593,6 +7618,10 @@ snapshots:
       mimic-function: 5.0.1
 
   os-paths@4.4.0: {}
+
+  outtrue@1.1.1(oxlint@1.99.0):
+    optionalDependencies:
+      oxlint: 1.99.0
 
   oxc-resolver@11.24.2:
     optionalDependencies:

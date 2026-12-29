@@ -114,7 +114,7 @@ export const SourcesDialog = (props: SourcesDialogProps) => {
 
   return (
     <WindowDialog open onClose={props.onClose} title="Sources" tone="cyan">
-      <div className="bevel-in m-3 min-h-0 flex-1 space-y-3 overflow-y-auto bg-white/70 p-2 text-[11px]">
+      <div className="bevel-in m-3 min-h-0 flex-1 space-y-3 overflow-y-auto bg-white/70 p-2 text-2xs">
         <ul className="space-y-1">
           {props.channels.map((channel, index) => (
             <li
@@ -124,7 +124,7 @@ export const SourcesDialog = (props: SourcesDialogProps) => {
               <span className="w-12 shrink-0 tracking-widest uppercase">
                 CH {String(channel.number).padStart(2, "0")}
               </span>
-              <span className="w-20 shrink-0 text-[10px] tracking-widest uppercase opacity-60">
+              <span className="w-20 shrink-0 text-3xs tracking-widest uppercase opacity-60">
                 {SOURCE_KIND_NAMES[channel.kind]}
               </span>
               <span className="min-w-0 flex-1 truncate">{channel.label}</span>
@@ -169,7 +169,7 @@ export const SourcesDialog = (props: SourcesDialogProps) => {
         </ul>
 
         <div className="space-y-2 border-t-2 border-outline pt-2">
-          <p className="text-[10px] tracking-[0.3em] uppercase opacity-60">Connect</p>
+          <p className="text-3xs tracking-[0.3em] uppercase opacity-60">Connect</p>
           {props.google === "ready" && (
             <div className="flex flex-wrap gap-1">
               {GOOGLE_SOURCES.map((entry) => (
@@ -180,7 +180,7 @@ export const SourcesDialog = (props: SourcesDialogProps) => {
                   onClick={() => {
                     connectGoogle(entry.scope);
                   }}
-                  className="y2k-btn cursor-pointer px-3 py-1 text-[10px] tracking-widest uppercase disabled:cursor-default"
+                  className="y2k-btn cursor-pointer px-3 py-1 text-3xs tracking-widest uppercase disabled:cursor-default"
                 >
                   {has(entry.kind)
                     ? `${entry.label} ✓`
@@ -190,12 +190,12 @@ export const SourcesDialog = (props: SourcesDialogProps) => {
             </div>
           )}
           {props.google === "owner-only" && (
-            <p className="text-[10px] opacity-60">
+            <p className="text-3xs opacity-60">
               Gmail and YouTube open to everyone once Google has verified the app.
             </p>
           )}
           {props.google === "unconfigured" && (
-            <p className="text-[10px] opacity-60">
+            <p className="text-3xs opacity-60">
               Google isn&apos;t configured on this station — GOOGLE_CLIENT_ID /
               GOOGLE_CLIENT_SECRET.
             </p>
@@ -216,17 +216,17 @@ export const SourcesDialog = (props: SourcesDialogProps) => {
               }}
               placeholder="https://example.com/feed.xml"
               aria-label="Feed URL"
-              className="bevel-in min-w-0 flex-1 bg-white px-2 py-1 text-[11px] outline-none"
+              className="bevel-in min-w-0 flex-1 bg-white px-2 py-1 text-2xs focus-visible:outline-2 focus-visible:outline-accent"
             />
             <button
               type="submit"
               disabled={busy}
-              className="y2k-btn cursor-pointer px-3 py-1 text-[10px] tracking-widest uppercase disabled:cursor-default"
+              className="y2k-btn cursor-pointer px-3 py-1 text-3xs tracking-widest uppercase disabled:cursor-default"
             >
               add feed
             </button>
           </form>
-          {error !== undefined && <p className="text-[10px] text-red-700 select-text">{error}</p>}
+          {error !== undefined && <p className="text-3xs text-red-700 select-text">{error}</p>}
         </div>
       </div>
     </WindowDialog>

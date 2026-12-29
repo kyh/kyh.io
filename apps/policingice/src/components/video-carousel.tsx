@@ -166,7 +166,7 @@ export const VideoCarousel = ({
                     type="button"
                     onClick={() => emblaApi?.scrollTo(index)}
                     className={cn(
-                      "h-1.5 rounded-full transition-all",
+                      "h-1.5 rounded-full transition-[width,background-color]",
                       index === selectedIndex
                         ? "w-4 bg-foreground"
                         : "w-1.5 bg-muted-foreground/30 hover:bg-muted-foreground/50",
@@ -186,7 +186,7 @@ export const VideoCarousel = ({
                   )}
                   aria-label="Previous"
                 >
-                  <ChevronLeft className="h-4 w-4" />
+                  <ChevronLeft className="size-4" />
                 </button>
                 <button
                   type="button"
@@ -199,7 +199,7 @@ export const VideoCarousel = ({
                   }
                   aria-label="Next"
                 >
-                  <ChevronRight className="h-4 w-4" />
+                  <ChevronRight className="size-4" />
                 </button>
               </div>
             )}

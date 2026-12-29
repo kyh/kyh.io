@@ -36,6 +36,7 @@
   --panel: var(--colors-gray0);
   --dock-bg: color-mix(in srgb, var(--colors-gray900) 12%, transparent);
   --dock-shadow: color-mix(in srgb, var(--colors-gray900) 12%, transparent);
+  --app-icon-shadow: 0 4px 12px rgb(0 0 0 / 10%), 0 0 0 1px rgb(0 0 0 / 3%);
 
   /* Misc */
   --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' %3E%3Cline x1='5' y1='12' x2='19' y2='12'%3E%3C/line%3E%3Cpolyline points='12 5 19 12 12 19'%3E%3C/polyline%3E%3C/svg%3E");
@@ -53,6 +54,7 @@
   --panel: var(--colors-gray950);
   --dock-bg: color-mix(in srgb, var(--colors-gray600) 12%, transparent);
   --link-color-hover: var(--colors-gray0);
+  --app-icon-shadow: 0 4px 12px rgb(0 0 0 / 30%), 0 0 0 1px rgb(255 255 255 / 15%);
 }
 
 /* A theme's greys (src/themes): Tailwind's slate in oklch, turned to
@@ -692,6 +694,18 @@ html[data-tint] {
   touch-action: none;
 }
 
+.light-socket-edge {
+  stop-color: #0a0b0d;
+}
+
+.light-socket-shine {
+  stop-color: #4a4d52;
+}
+
+.light-socket-face {
+  stop-color: #24262a;
+}
+
 .light-socket-ribs {
   fill: none;
   stroke: #000;
@@ -799,6 +813,14 @@ html[data-tint] {
   --color-background-hover: color-mix(in srgb, var(--bg-color) 50%, transparent);
   --color-border: var(--border-color);
   --color-panel: var(--panel);
+  /* Text on a player's bright gradient, the same in both schemes. */
+  --color-ink: #111;
+
+  --text-2xs: 0.6875rem;
+  --text-3xs: 0.625rem;
+  --radius-dock: 1.25rem;
+  --radius-app-icon: 0.875rem;
+  --shadow-app-icon: var(--app-icon-shadow);
 }
 
 /* Nothing fixed past the screen's edge (a visitor's chat bubble) may pan the page sideways. */
@@ -1093,38 +1115,38 @@ button.link {
 }
 
 /* Social SVG hover fills */
-.social-github,
-.social-dribbble,
-.social-twitter,
-.social-linkedin {
+[data-social="github"],
+[data-social="dribbble"],
+[data-social="twitter"],
+[data-social="linkedin"] {
   path {
     fill: var(--colors-gray400);
     transition: fill 0.15s ease-out;
   }
 }
 
-.social-github {
+[data-social="github"] {
   &:hover path,
   &:focus-visible path {
     fill: var(--logo-gh);
   }
 }
 
-.social-twitter {
+[data-social="twitter"] {
   &:hover path,
   &:focus-visible path {
     fill: var(--logo-tw);
   }
 }
 
-.social-linkedin {
+[data-social="linkedin"] {
   &:hover path,
   &:focus-visible path {
     fill: var(--logo-in);
   }
 }
 
-.social-dribbble {
+[data-social="dribbble"] {
   &:hover path,
   &:focus-visible path {
     fill: var(--logo-dr);
@@ -1463,21 +1485,6 @@ body[data-city] {
   }
 }
 
-/* Side Quests Grid */
-.side-quests-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  justify-items: center;
-  align-items: start;
-  padding: 20px 0;
-
-  @media screen and (max-width: 480px) {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-  }
-}
-
 /* Edit mode: long-press an icon and the grid wiggles, iOS style, until a click elsewhere. */
 [data-slot="tile"][data-editing] [data-slot="tile-wiggle"] {
   animation: wiggle 0.28s ease-in-out infinite alternate;
@@ -1558,5 +1565,20 @@ body[data-city] {
 @media (prefers-reduced-motion: reduce) {
   .chat-bubble[data-typing="true"]::after {
     animation: none;
+  }
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 }

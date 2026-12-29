@@ -183,3 +183,23 @@
   --tweet-color-blue-primary: hsl(0 0% 98%);
   --tweet-color-blue-primary-hover: hsl(240 5% 64.9%);
 }
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Outside the layers, where it can beat react-tweet's own margin. */
+.tweet-embed .react-tweet-theme {
+  margin: 0;
+}

@@ -1,14 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Field } from "@base-ui/react/field";
-import { Form } from "@base-ui/react/form";
-import { Menu } from "@base-ui/react/menu";
-import { Popover } from "@base-ui/react/popover";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { MoreHorizontal, Search, X } from "lucide-react";
 
+import { Field, FieldInput, FieldLabel } from "#/components/field.tsx";
+import { Form } from "#/components/form.tsx";
+import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "#/components/menu.tsx";
+import { Popover, PopoverContent, PopoverTrigger } from "#/components/popover.tsx";
 import { IncidentCardContent } from "#/components/incident-card-content.tsx";
 import { useConfirmDelete } from "#/components/confirm-delete.tsx";
 import { IncidentModal } from "#/components/incident-modal.tsx";
@@ -97,7 +97,7 @@ const LazyIncidentCard = ({
 
   return (
     <article ref={ref} className="py-6 first:pt-0">
-      {isVisible ? children : <div className="h-[300px] animate-pulse bg-muted" />}
+      {isVisible ? children : <div className="h-75 animate-pulse bg-muted" />}
     </article>
   );
 };
@@ -118,39 +118,24 @@ const SearchForm = ({
   isSearching: boolean;
 }) => (
   <Form ref={formRef} onSubmit={onSubmit} className="space-y-3">
-    <Field.Root name="q">
-      <Field.Label className="mb-1 block text-xs text-muted-foreground">
-        Location or description
-      </Field.Label>
-      <Field.Control
-        type="text"
-        defaultValue={q ?? ""}
-        placeholder="Minneapolis, arrest..."
-        className="w-full border-b border-input bg-transparent py-1 text-sm focus:border-foreground focus:outline-none"
-      />
-    </Field.Root>
-    <Field.Root name="start">
-      <Field.Label className="mb-1 block text-xs text-muted-foreground">From date</Field.Label>
-      <Field.Control
-        type="date"
-        defaultValue={start ?? ""}
-        className="w-full border-b border-input bg-transparent py-1 text-sm focus:border-foreground focus:outline-none"
-      />
-    </Field.Root>
-    <Field.Root name="end">
-      <Field.Label className="mb-1 block text-xs text-muted-foreground">To date</Field.Label>
-      <Field.Control
-        type="date"
-        defaultValue={end ?? ""}
-        className="w-full border-b border-input bg-transparent py-1 text-sm focus:border-foreground focus:outline-none"
-      />
-    </Field.Root>
+    <Field name="q">
+      <FieldLabel size="sm">Location or description</FieldLabel>
+      <FieldInput size="sm" type="text" defaultValue={q ?? ""} placeholder="Minneapolis, arrest…" />
+    </Field>
+    <Field name="start">
+      <FieldLabel size="sm">From date</FieldLabel>
+      <FieldInput size="sm" type="date" defaultValue={start ?? ""} />
+    </Field>
+    <Field name="end">
+      <FieldLabel size="sm">To date</FieldLabel>
+      <FieldInput size="sm" type="date" defaultValue={end ?? ""} />
+    </Field>
     <button
       type="submit"
       disabled={isSearching}
       className="w-full cursor-pointer text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground disabled:opacity-50"
     >
-      {isSearching ? "Searching..." : "Search"}
+      {isSearching ? "Searching…" : "Search"}
     </button>
   </Form>
 );
@@ -501,33 +486,26 @@ export const IncidentFeed = ({
 
   return (
     <KeyboardShortcutsProvider>
-      <main id="main-content" className="min-h-screen bg-background px-4 py-8 sm:px-6">
+      <main id="main-content" className="min-h-dvh bg-background px-4 py-8 sm:px-6">
         <div className="max-w-xl">
           <header className="mb-12">
             <div className="flex items-center justify-between">
               <h1 className="text-base font-normal">Policing ICE</h1>
-              <Popover.Root open={isSearchOpen} onOpenChange={setIsSearchOpen}>
-                <Popover.Trigger
-                  className="cursor-pointer text-muted-foreground hover:text-foreground"
-                  aria-label="Search incidents"
-                >
-                  <Search className="h-4 w-4" />
-                </Popover.Trigger>
-                <Popover.Portal>
-                  <Popover.Positioner side="bottom" align="end" sideOffset={8}>
-                    <Popover.Popup className="z-20 w-64 rounded border border-border bg-background p-4">
-                      <SearchForm
-                        formRef={searchFormRef}
-                        onSubmit={handleSearch}
-                        q={q}
-                        start={start}
-                        end={end}
-                        isSearching={isSearching}
-                      />
-                    </Popover.Popup>
-                  </Popover.Positioner>
-                </Popover.Portal>
-              </Popover.Root>
+              <Popover open={isSearchOpen} onOpenChange={setIsSearchOpen}>
+                <PopoverTrigger aria-label="Search incidents">
+                  <Search className="size-4" />
+                </PopoverTrigger>
+                <PopoverContent>
+                  <SearchForm
+                    formRef={searchFormRef}
+                    onSubmit={handleSearch}
+                    q={q}
+                    start={start}
+                    end={end}
+                    isSearching={isSearching}
+                  />
+                </PopoverContent>
+              </Popover>
             </div>
             <p className="mt-1 text-sm text-muted-foreground">
               Documenting incidents of ICE overreach.{" "}
@@ -555,7 +533,7 @@ export const IncidentFeed = ({
                 onClick={clearSearch}
                 className="inline-flex cursor-pointer items-center gap-1 text-muted-foreground hover:text-foreground"
               >
-                <X className="h-3 w-3" />
+                <X className="size-3" />
                 Clear
               </button>
             </div>
@@ -587,77 +565,64 @@ export const IncidentFeed = ({
                       }}
                       pinned={incident.pinned}
                       headerRight={
-                        <Menu.Root>
-                          <Menu.Trigger
-                            className="cursor-pointer text-muted-foreground hover:text-foreground"
-                            aria-label="Incident actions"
-                          >
-                            <MoreHorizontal className="h-4 w-4" />
-                          </Menu.Trigger>
-                          <Menu.Portal>
-                            <Menu.Positioner side="bottom" align="end" sideOffset={6}>
-                              <Menu.Popup className="z-10 min-w-32 rounded border border-border bg-background py-1 text-sm">
-                                <Menu.Item
-                                  className="block w-full px-3 py-1.5 text-left hover:bg-muted data-[highlighted]:bg-muted"
-                                  render={<Link href={`/incident/${incident.id}`} />}
+                        <Menu>
+                          <MenuTrigger aria-label="Incident actions">
+                            <MoreHorizontal className="size-4" />
+                          </MenuTrigger>
+                          <MenuContent>
+                            <MenuItem render={<Link href={`/incident/${incident.id}`} />}>
+                              View
+                            </MenuItem>
+                            <MenuItem
+                              variant="destructive"
+                              onClick={() => {
+                                void (async () => {
+                                  await handleReport(incident.id);
+                                })();
+                              }}
+                            >
+                              Report
+                            </MenuItem>
+                            {isAdmin && (
+                              <>
+                                <MenuSeparator />
+                                <MenuItem
+                                  onClick={() => {
+                                    setEditingIncident(incident);
+                                  }}
                                 >
-                                  View
-                                </Menu.Item>
-                                <Menu.Item
-                                  className="block w-full cursor-pointer px-3 py-1.5 text-left text-destructive hover:bg-muted data-[highlighted]:bg-muted"
+                                  Edit
+                                </MenuItem>
+                                <MenuItem
                                   onClick={() => {
                                     void (async () => {
-                                      await handleReport(incident.id);
+                                      await handlePin(incident.id);
                                     })();
                                   }}
                                 >
-                                  Report
-                                </Menu.Item>
-                                {isAdmin && (
-                                  <>
-                                    <Menu.Separator className="my-1 border-t border-border" />
-                                    <Menu.Item
-                                      className="block w-full cursor-pointer px-3 py-1.5 text-left hover:bg-muted data-[highlighted]:bg-muted"
-                                      onClick={() => {
-                                        setEditingIncident(incident);
-                                      }}
-                                    >
-                                      Edit
-                                    </Menu.Item>
-                                    <Menu.Item
-                                      className="block w-full cursor-pointer px-3 py-1.5 text-left hover:bg-muted data-[highlighted]:bg-muted"
-                                      onClick={() => {
-                                        void (async () => {
-                                          await handlePin(incident.id);
-                                        })();
-                                      }}
-                                    >
-                                      {incident.pinned ? "Unpin" : "Pin"}
-                                    </Menu.Item>
-                                    <Menu.Item
-                                      className="block w-full cursor-pointer px-3 py-1.5 text-left hover:bg-muted data-[highlighted]:bg-muted"
-                                      onClick={() => {
-                                        void (async () => {
-                                          await handleHide(incident.id);
-                                        })();
-                                      }}
-                                    >
-                                      Hide
-                                    </Menu.Item>
-                                    <Menu.Item
-                                      className="block w-full cursor-pointer px-3 py-1.5 text-left text-destructive hover:bg-muted data-[highlighted]:bg-muted"
-                                      onClick={() => {
-                                        askDelete(incident.id);
-                                      }}
-                                    >
-                                      Delete
-                                    </Menu.Item>
-                                  </>
-                                )}
-                              </Menu.Popup>
-                            </Menu.Positioner>
-                          </Menu.Portal>
-                        </Menu.Root>
+                                  {incident.pinned ? "Unpin" : "Pin"}
+                                </MenuItem>
+                                <MenuItem
+                                  onClick={() => {
+                                    void (async () => {
+                                      await handleHide(incident.id);
+                                    })();
+                                  }}
+                                >
+                                  Hide
+                                </MenuItem>
+                                <MenuItem
+                                  variant="destructive"
+                                  onClick={() => {
+                                    askDelete(incident.id);
+                                  }}
+                                >
+                                  Delete
+                                </MenuItem>
+                              </>
+                            )}
+                          </MenuContent>
+                        </Menu>
                       }
                     />
                   </LazyIncidentCard>
@@ -668,7 +633,7 @@ export const IncidentFeed = ({
 
           {searchResults === null && (
             <div ref={loadMoreRef} className="py-8">
-              {isLoading && <span className="text-sm text-muted-foreground">Loading...</span>}
+              {isLoading && <span className="text-sm text-muted-foreground">Loading…</span>}
               {(nextOffset === undefined || nextOffset === 0) && allIncidents.length > 0 && (
                 <span className="text-sm text-muted-foreground/40">&mdash;</span>
               )}

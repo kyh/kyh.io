@@ -1,4 +1,5 @@
 import { defineConfig } from "oxlint";
+import outtrue from "outtrue/configs/strict.json" with { type: "json" };
 import antiSlop from "ultracite/oxlint/anti-slop";
 import core from "ultracite/oxlint/core";
 import landmines from "ultracite/oxlint/landmines";
@@ -20,7 +21,13 @@ const nextMetadataImages = [
 
 export default defineConfig({
   extends: [core, react, antiSlop, landmines],
-  jsPlugins: landmines.jsPlugins,
+  jsPlugins: [...landmines.jsPlugins, ...outtrue.jsPlugins],
+  settings: {
+    outtrue: {
+      alias: { "#/": "src/" },
+      primitives: ["src/components"],
+    },
+  },
   options: { denyWarnings: true, reportUnusedDisableDirectives: "error", typeAware: true },
   ignorePatterns: [
     ...(core.ignorePatterns ?? []),
@@ -30,6 +37,21 @@ export default defineConfig({
     "packages/claude-code-types/claude-code.d.ts",
   ],
   overrides: [
+    {
+      files: ["apps/**", "packages/**"],
+      rules: {
+        ...outtrue.rules,
+        "outtrue/index-in-sync": "off",
+        "outtrue/layout-only-classname": [
+          "error",
+          {
+            allow: ["^capitalize$", "^cursor-"],
+          },
+        ],
+        "outtrue/logical-properties": "off",
+        "outtrue/text-contrast": ["error", { level: "AA" }],
+      },
+    },
     { files: ["**/env.ts"], rules: { "node/no-process-env": "off" } },
     { files: nextApps, plugins: next.plugins, rules: next.rules },
     {

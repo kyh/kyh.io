@@ -117,7 +117,7 @@ export const KwadrantCanvas = ({ ref, width, height }: KwadrantCanvasProps) => {
   const isRightEdgeLabel = editingLabel?.key === "xPositive" && state.layoutType === "axis";
 
   return (
-    <div className="relative h-full w-full">
+    <div className="relative size-full">
       <Stage width={width} height={height} ref={ref}>
         <Layer>
           <QuadrantGrid

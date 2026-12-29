@@ -157,10 +157,10 @@ const Chart = ({ data, width, height, margin = defaultMargin }: BarStackProps) =
           top={yMax + margin.top}
           scale={xScale}
           tickFormat={(d) => `Year ${d}`}
-          stroke="#64748b"
-          tickStroke="#64748b"
+          stroke="var(--color-slate-500)"
+          tickStroke="var(--color-slate-500)"
           tickLabelProps={() => ({
-            fill: "#64748b",
+            fill: "var(--color-slate-500)",
             fontSize: 10,
             textAnchor: "middle",
           })}

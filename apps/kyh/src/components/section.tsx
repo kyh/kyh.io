@@ -16,7 +16,7 @@ export const SectionHeading = ({ children, id }: { children: string; id?: string
       id={id}
       as="h2"
       trigger="hover"
-      className="text-foreground-highlighted relative scroll-mt-[120px] leading-none font-medium sm:scroll-mt-[100px]"
+      className="relative scroll-mt-30 sm:scroll-mt-25"
       data-hat-perch={`title:${children}`}
       data-hat-sits="text"
     >
@@ -33,8 +33,7 @@ interface SectionProps {
 }
 
 export const Section = ({ children, className, id, delay = 0 }: SectionProps) => {
-  const scrollMarginClasses =
-    id !== undefined && id !== "" ? "scroll-mt-[120px] sm:scroll-mt-[100px]" : "";
+  const scrollMarginClasses = id !== undefined && id !== "" ? "scroll-mt-30 sm:scroll-mt-25" : "";
 
   const combinedClasses = ["flex flex-col gap-4", scrollMarginClasses, className]
     .filter(Boolean)
@@ -55,7 +54,7 @@ export const Separator = () => <hr className="bg-border h-px border-0" />;
 export const SubHeading = ({ children, id }: { children: string; id?: string }) => (
   <h3
     id={id}
-    className="text-foreground-highlighted mt-2 scroll-mt-[120px] text-sm leading-none font-medium sm:scroll-mt-[100px]"
+    className="text-foreground-highlighted mt-2 scroll-mt-30 text-sm leading-none font-medium sm:scroll-mt-25"
   >
     {children}
   </h3>

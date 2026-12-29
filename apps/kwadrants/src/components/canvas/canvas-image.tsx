@@ -2,6 +2,8 @@ import type Konva from "konva";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Circle, Group, Image, Text } from "react-konva";
 
+import { CANVAS_COLORS } from "#/lib/constants.ts";
+
 interface CanvasImageProps {
   id: string;
   src: string;
@@ -151,14 +153,14 @@ export const CanvasImage = ({
             onRemove(id);
           }}
         >
-          <Circle radius={10} fill="#ef4444" />
+          <Circle radius={10} fill={CANVAS_COLORS.remove} />
           <Text
             text="×"
             x={-5}
             y={-7}
             fontSize={14}
             fontFamily="system-ui, sans-serif"
-            fill="#ffffff"
+            fill={CANVAS_COLORS.onSolid}
             fontStyle="bold"
           />
         </Group>

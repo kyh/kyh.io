@@ -23,6 +23,9 @@ export const TAG_COLORS = [
   "#f97316",
 ] as const;
 
+/** The canvas draws with plain colours: it can't read the theme's classes. */
+export const CANVAS_COLORS = { onSolid: "#ffffff", remove: "#ef4444" } as const;
+
 export const [DEFAULT_TAG_COLOR] = TAG_COLORS;
 
 export const STORAGE_KEY = "kwadrants-state";

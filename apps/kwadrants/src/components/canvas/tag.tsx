@@ -2,6 +2,8 @@ import type Konva from "konva";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Circle, Group, Rect, Text } from "react-konva";
 
+import { CANVAS_COLORS } from "#/lib/constants.ts";
+
 const measureText = (text: string, fontSize: number, fontFamily: string) => {
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
@@ -147,7 +149,7 @@ export const Tag = ({ id, text, x, y, color, onDragEnd, onRemove }: TagProps) =>
         y={-7}
         fontSize={14}
         fontFamily="system-ui, -apple-system, sans-serif"
-        fill="#ffffff"
+        fill={CANVAS_COLORS.onSolid}
       />
 
       {isHovered && !isDragging && (
@@ -161,14 +163,14 @@ export const Tag = ({ id, text, x, y, color, onDragEnd, onRemove }: TagProps) =>
             onRemove(id);
           }}
         >
-          <Circle radius={8} fill="#ef4444" />
+          <Circle radius={8} fill={CANVAS_COLORS.remove} />
           <Text
             text="×"
             x={-4}
             y={-6}
             fontSize={12}
             fontFamily="system-ui, sans-serif"
-            fill="#ffffff"
+            fill={CANVAS_COLORS.onSolid}
             fontStyle="bold"
           />
         </Group>

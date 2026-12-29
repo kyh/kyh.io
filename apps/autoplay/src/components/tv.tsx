@@ -123,9 +123,9 @@ const Ticker = (props: { program: OnAir }) => {
           collisionPadding={8}
           className="z-30"
         >
-          <PreviewCard.Popup className="win w-72 font-mono text-[11px] outline-none transition-[opacity,translate] duration-150 ease-out data-starting-style:translate-y-1 data-starting-style:opacity-0 data-ending-style:translate-y-1 data-ending-style:opacity-0">
+          <PreviewCard.Popup className="win w-72 font-mono text-2xs outline-none transition-[opacity,translate] duration-150 ease-out data-starting-style:translate-y-1 data-starting-style:opacity-0 data-ending-style:translate-y-1 data-ending-style:opacity-0">
             <div className="win-title px-2 py-1">
-              <p className="text-[10px] font-bold tracking-[0.2em] uppercase">
+              <p className="text-3xs font-bold tracking-[0.2em] uppercase">
                 {SOURCE_KIND_NAMES[program.kind]}
               </p>
             </div>
@@ -140,7 +140,7 @@ const Ticker = (props: { program: OnAir }) => {
                   href={program.link}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-1.5 pt-1 text-[10px] tracking-widest uppercase hover:underline"
+                  className="flex items-center gap-1.5 pt-1 text-3xs tracking-widest uppercase hover:underline"
                 >
                   <Glyph name="open" size={9} />
                   {host}
@@ -166,7 +166,7 @@ const OffAirPanel = ({ reason, missingKeys, onSignIn }: OffAirPanelProps) => (
   <div className="absolute inset-0 grid place-items-center p-4">
     <div className="win w-full max-w-sm">
       <div className="win-title flex items-center justify-between px-2 py-1">
-        <p className="text-[10px] font-bold tracking-[0.2em] uppercase">Off air</p>
+        <p className="text-3xs font-bold tracking-[0.2em] uppercase">Off air</p>
         <span className="title-btn">
           <Glyph name="close" size={8} />
         </span>
@@ -178,7 +178,7 @@ const OffAirPanel = ({ reason, missingKeys, onSignIn }: OffAirPanelProps) => (
         <div className="min-w-0 space-y-2">
           <p className="text-xs leading-relaxed select-text">{reason}</p>
           {missingKeys.length > 0 && (
-            <div className="bevel-in bg-white/70 p-2 text-[10px] leading-relaxed">
+            <div className="bevel-in bg-white/70 p-2 text-3xs leading-relaxed">
               <p>missing from apps/autoplay/.env:</p>
               {missingKeys.map((key) => (
                 <p key={key}>· {key}</p>
@@ -189,7 +189,7 @@ const OffAirPanel = ({ reason, missingKeys, onSignIn }: OffAirPanelProps) => (
             <button
               type="button"
               onClick={onSignIn}
-              className="y2k-btn cursor-pointer px-3 py-1 text-[10px] tracking-widest uppercase"
+              className="y2k-btn cursor-pointer px-3 py-1 text-3xs tracking-widest uppercase"
             >
               Sign in with X
             </button>
@@ -373,7 +373,7 @@ const TvScreen = (props: ScreenProps) => {
 
           {screen.status === "tuning" && (
             <div className="absolute inset-0 grid place-items-center">
-              <p className="animate-pulse text-xs tracking-[0.4em] text-white [text-shadow:0_0_12px_rgba(0,0,0,0.9)]">
+              <p className="animate-pulse text-xs tracking-[0.4em] text-white text-shadow-screen">
                 TUNING…
               </p>
             </div>
@@ -501,7 +501,7 @@ export const Tv = (props: TvProps) => {
             <p className="text-xs font-bold tracking-[0.2em] uppercase">autoplay</p>
           </div>
           <div className="space-y-2 p-4">
-            <p className="text-[11px] tracking-widest uppercase">Tuning…</p>
+            <p className="text-2xs tracking-widest uppercase">Tuning…</p>
             <div className="bevel-in h-4 bg-white/70 p-0.5">
               <div className="h-full w-1/3 animate-pulse bg-accent" />
             </div>

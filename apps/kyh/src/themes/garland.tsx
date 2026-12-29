@@ -300,10 +300,10 @@ export const ThemeGarland = () => {
               </radialGradient>
             ))}
             <linearGradient id={`${id}-socket`}>
-              <stop offset="0" stopColor="#0b0c0e" />
-              <stop offset="0.28" stopColor="#4a4d52" />
-              <stop offset="0.5" stopColor="#24262a" />
-              <stop offset="1" stopColor="#08090a" />
+              <stop offset="0" className="light-socket-edge" />
+              <stop offset="0.28" className="light-socket-shine" />
+              <stop offset="0.5" className="light-socket-face" />
+              <stop offset="1" className="light-socket-edge" />
             </linearGradient>
           </defs>
           <Bulbs>{() => <path d={GLASS} className="light-unlit" />}</Bulbs>

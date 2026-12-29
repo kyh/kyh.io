@@ -19,7 +19,7 @@ const swrConfig = { refreshInterval: 300_000 };
 const AppLayout = () => (
   <SWRConfig value={swrConfig}>
     <section
-      className="grid min-h-screen bg-gray-900 text-gray-300 antialiased"
+      className="grid min-h-dvh bg-gray-900 text-gray-300"
       style={{ gridTemplateRows: "auto 1fr auto" }}
     >
       <Navigation />

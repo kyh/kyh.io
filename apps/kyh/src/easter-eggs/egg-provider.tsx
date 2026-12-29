@@ -102,7 +102,7 @@ export const EggCatcher = ({ children }: { children: React.ReactNode }) => {
       }
     >
       {children}
-      {gilded && <span className="absolute text-xs text-[#111]">✦</span>}
+      {gilded && <span className="absolute text-xs text-ink">✦</span>}
     </span>
   );
 };
@@ -148,7 +148,7 @@ const BurstLabel = ({ label }: { label: string }) => {
       <AnimatePresence>
         {shown && (
           <motion.span
-            className="block origin-bottom rounded-full px-2 py-0.5 text-xs leading-snug font-medium whitespace-nowrap text-[#111] shadow-lg"
+            className="block origin-bottom rounded-full px-2 py-0.5 text-xs leading-snug font-medium whitespace-nowrap text-ink shadow-lg"
             style={{ background: GOLD_BACKGROUND }}
             initial={{ scale: 0 }}
             animate={{
@@ -311,10 +311,7 @@ export const EasterEggProvider = ({ children }: { children: React.ReactNode }) =
     <EggsContext value={value}>
       {children}
       {catching && (
-        <div
-          className="pointer-events-none fixed inset-0 z-[60] overflow-hidden"
-          aria-hidden="true"
-        >
+        <div className="pointer-events-none fixed inset-0 z-60 overflow-hidden" aria-hidden="true">
           <svg className="absolute size-0">
             <defs>
               {themes.map((theme) => (

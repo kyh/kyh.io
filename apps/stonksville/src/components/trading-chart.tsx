@@ -27,6 +27,7 @@ import { findBarIndex, formatTradingDate, loadSpxHistory } from "#/lib/spx-data.
 import type { DailyBar } from "#/lib/spx-data.ts";
 
 const CHART_WINDOW = 60;
+const LINE_COLOR = "#34d399";
 const FUTURE_RATIO_MOBILE = 0.5;
 const FUTURE_RATIO_DESKTOP = 0.35;
 const MOBILE_BREAKPOINT = 768;
@@ -729,8 +730,8 @@ export const TradingChart = () => {
   }, []);
 
   return (
-    <div ref={containerRef} className="relative h-full w-full">
-      <canvas ref={overlayRef} className="absolute inset-0 h-full w-full" />
+    <div ref={containerRef} className="relative size-full">
+      <canvas ref={overlayRef} className="absolute inset-0 size-full" />
 
       <div className="absolute inset-0 z-10">
         <Liveline
@@ -740,7 +741,7 @@ export const TradingChart = () => {
           emptyText=""
           window={CHART_WINDOW}
           theme="dark"
-          color="#34d399"
+          color={LINE_COLOR}
           grid={true}
           badge={false}
           scrub={false}
@@ -798,7 +799,7 @@ export const TradingChart = () => {
             <button
               type="button"
               onClick={handleReset}
-              className="pointer-events-auto rounded bg-emerald-500 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-emerald-400"
+              className="pointer-events-auto rounded bg-emerald-700 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-emerald-800"
             >
               Play Again ($1,000)
             </button>

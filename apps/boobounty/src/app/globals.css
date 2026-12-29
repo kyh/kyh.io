@@ -19,6 +19,24 @@
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
   --font-headline: var(--font-anton), Impact, sans-serif;
   --font-masthead: var(--font-blackletter), serif;
+
+  /* The paper's own type scale. Each size leaves its line height to the text it sets. */
+  --text-*: initial;
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.125rem;
+  --text-5xl: 2.75rem;
+  --text-6xl: 3rem;
+  --text-7xl: 4rem;
+  --text-8xl: 5rem;
+
+  --perspective-card: 900px;
 }
 
 @layer base {
@@ -44,9 +62,14 @@
     background: #f6c75a;
   }
   h1,
-  h2 {
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     text-wrap: balance;
   }
+
   p {
     text-wrap: pretty;
   }

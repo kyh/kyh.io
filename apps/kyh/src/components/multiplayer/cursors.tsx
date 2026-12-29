@@ -48,7 +48,7 @@ const OwnChat = ({ line, color, hue }: OwnChatProps) => {
   return (
     <div
       ref={ref}
-      className="pointer-events-none fixed top-0 left-0 z-[2]"
+      className="pointer-events-none fixed top-0 left-0 z-2"
       style={{ transform: "translate(50vw, 50vh)" }}
       aria-live="polite"
     >
@@ -125,7 +125,7 @@ const Cursors = () => {
 
 export const Multiplayer = () => (
   <>
-    <div className="fixed top-6 right-6 z-[1]">
+    <div className="fixed top-6 right-6 z-1">
       <AvatarGroup />
     </div>
     <Cursors />

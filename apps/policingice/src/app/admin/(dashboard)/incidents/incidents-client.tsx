@@ -1,12 +1,12 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Dialog } from "@base-ui/react/dialog";
-import { Form } from "@base-ui/react/form";
 import { useRouter } from "next/navigation";
 
 import type { VideoPlatform } from "#/db/drizzle-schema.ts";
 import { useConfirmDelete } from "#/components/confirm-delete.tsx";
+import { Dialog, DialogContent, DialogTitle } from "#/components/dialog.tsx";
+import { Form } from "#/components/form.tsx";
 import { toast } from "#/components/toast.tsx";
 import { VideoCarousel } from "#/components/video-carousel.tsx";
 import { formString } from "#/lib/form-utils.ts";
@@ -281,7 +281,7 @@ export const AdminIncidentsClient = ({ initialIncidents }: AdminIncidentsClientP
         <p className="text-sm text-muted-foreground">No incidents.</p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[900px] text-sm select-text">
+          <table className="w-full min-w-225 text-sm select-text">
             <thead>
               <tr className="border-b border-border text-left text-muted-foreground">
                 <th className="py-2 pr-3 font-normal">ID</th>
@@ -401,7 +401,7 @@ export const AdminIncidentsClient = ({ initialIncidents }: AdminIncidentsClientP
         </div>
       )}
 
-      <Dialog.Root
+      <Dialog
         open={!!previewingIncident}
         onOpenChange={(open) => {
           if (!open) {
@@ -409,29 +409,23 @@ export const AdminIncidentsClient = ({ initialIncidents }: AdminIncidentsClientP
           }
         }}
       >
-        <Dialog.Portal>
-          <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/50" />
-          <Dialog.Popup className="fixed top-1/2 left-1/2 z-50 max-h-[90vh] w-full max-w-xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-lg border border-border bg-background p-6">
-            <Dialog.Title className="sr-only">Preview incident</Dialog.Title>
-            <Dialog.Close className="absolute top-4 right-4 cursor-pointer text-muted-foreground hover:text-foreground">
-              ×
-            </Dialog.Close>
-            {previewingIncident && (
-              <>
-                <div className="mb-4 text-sm text-muted-foreground">
-                  #{previewingIncident.id}
-                  {previewingIncident.location !== null &&
-                    previewingIncident.location !== "" &&
-                    ` · ${previewingIncident.location}`}
-                  {previewingIncident.incidentDate &&
-                    ` · ${formatDate(previewingIncident.incidentDate) ?? "—"}`}
-                </div>
-                <VideoCarousel videos={previewingIncident.videos} />
-              </>
-            )}
-          </Dialog.Popup>
-        </Dialog.Portal>
-      </Dialog.Root>
+        <DialogContent>
+          <DialogTitle className="sr-only">Preview incident</DialogTitle>
+          {previewingIncident && (
+            <>
+              <div className="mb-4 text-sm text-muted-foreground">
+                #{previewingIncident.id}
+                {previewingIncident.location !== null &&
+                  previewingIncident.location !== "" &&
+                  ` · ${previewingIncident.location}`}
+                {previewingIncident.incidentDate &&
+                  ` · ${formatDate(previewingIncident.incidentDate) ?? "—"}`}
+              </div>
+              <VideoCarousel videos={previewingIncident.videos} />
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
       {deleteDialog}
     </div>
   );

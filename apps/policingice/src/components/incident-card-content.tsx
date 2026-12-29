@@ -66,7 +66,7 @@ export const IncidentCardContent = ({
         headerRight={
           <>
             {pinned === true && (
-              <Pin className="h-4 w-4 fill-yellow-500 text-yellow-500" aria-label="Pinned" />
+              <Pin className="size-4 fill-yellow-500 text-yellow-500" aria-label="Pinned" />
             )}
             {headerRight}
           </>
@@ -117,7 +117,7 @@ export const IncidentCardContent = ({
             aria-label={`Open video on ${currentVideo.platform === "twitter" ? "X" : currentVideo.platform} (opens in new tab)`}
           >
             open on {currentVideo.platform === "twitter" ? "x" : currentVideo.platform}
-            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            <ExternalLink className="size-3 shrink-0" aria-hidden="true" />
           </a>
           {onReport && (
             <button

@@ -1,6 +1,6 @@
 "use client";
 
-import { EasterEggProvider } from "#/easter-eggs/provider.tsx";
+import { EasterEggProvider } from "#/easter-eggs/egg-provider.tsx";
 
 import { MultiplayerProvider } from "./multiplayer/provider.tsx";
 import { TooltipProvider } from "./tooltip.tsx";

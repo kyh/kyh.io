@@ -10,7 +10,7 @@ const AdminContent = async ({ children }: { children: React.ReactNode }) => {
   }
 
   return (
-    <div className="min-h-screen bg-background px-4 py-8 sm:px-6">
+    <div className="min-h-dvh bg-background px-4 py-8 sm:px-6">
       <div className="max-w-6xl">
         <header className="mb-8 flex items-center justify-between">
           <h1 className="text-base font-normal">Admin</h1>
@@ -38,8 +38,8 @@ const AdminContent = async ({ children }: { children: React.ReactNode }) => {
 const AdminLayout = ({ children }: { children: React.ReactNode }) => (
   <Suspense
     fallback={
-      <div className="flex min-h-screen items-center justify-center">
-        <span className="text-sm text-muted-foreground">Loading...</span>
+      <div className="flex min-h-dvh items-center justify-center">
+        <span className="text-sm text-muted-foreground">Loading…</span>
       </div>
     }
   >

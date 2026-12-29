@@ -40,6 +40,6 @@ export const TvVideo = ({ videoRef, muted }: TvVideoProps) => (
     autoPlay
     playsInline
     muted={muted}
-    className="absolute inset-0 h-full w-full object-contain"
+    className="absolute inset-0 size-full object-contain"
   />
 );

@@ -42,7 +42,7 @@ export const InviteDialog = (props: InviteDialogProps) => {
   return (
     <WindowDialog open onClose={props.onClose} title="Invite only">
       <form
-        className="m-3 space-y-2 text-[11px]"
+        className="m-3 space-y-2 text-2xs"
         onSubmit={(event) => {
           event.preventDefault();
 
@@ -66,21 +66,21 @@ export const InviteDialog = (props: InviteDialogProps) => {
             }}
             placeholder="invite code"
             aria-label="Invite code"
-            className="bevel-in min-w-0 flex-1 bg-white px-2 py-1 text-[11px] outline-none"
+            className="bevel-in min-w-0 flex-1 bg-white px-2 py-1 text-2xs focus-visible:outline-2 focus-visible:outline-accent"
           />
           <button
             type="submit"
             disabled={busy || code.trim() === ""}
-            className="y2k-btn cursor-pointer px-3 py-1 text-[10px] tracking-widest uppercase disabled:cursor-default"
+            className="y2k-btn cursor-pointer px-3 py-1 text-3xs tracking-widest uppercase disabled:cursor-default"
           >
             enter
           </button>
         </div>
-        {error !== undefined && <p className="text-[10px] text-red-700 select-text">{error}</p>}
+        {error !== undefined && <p className="text-3xs text-red-700 select-text">{error}</p>}
         <button
           type="button"
           onClick={props.onInvited}
-          className="text-[10px] tracking-widest uppercase underline decoration-dotted"
+          className="text-3xs tracking-widest uppercase underline decoration-dotted"
         >
           I already have an account — sign in
         </button>

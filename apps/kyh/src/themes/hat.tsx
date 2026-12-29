@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import { useReducedMotion } from "motion/react";
 import {
   useEffect,
@@ -316,7 +317,10 @@ export const ThemeHat = ({ pictures }: { pictures: HatPictures }) => {
   const worn = (
     <span
       ref={hat}
-      className={`pointer-events-none absolute z-[2] size-0 ${held || wornByFollower ? "invisible" : ""}`}
+      className={cn(
+        "pointer-events-none absolute z-2 size-0",
+        held || wornByFollower ? "invisible" : "",
+      )}
       style={{ right: seat.right, rotate: `${TILT}deg`, top: seat.top }}
       aria-hidden="true"
     >
@@ -331,7 +335,7 @@ export const ThemeHat = ({ pictures }: { pictures: HatPictures }) => {
         createPortal(
           <span
             ref={carriedHat}
-            className="pointer-events-none fixed z-[60] size-0 cursor-grabbing"
+            className="pointer-events-none fixed z-60 size-0 cursor-grabbing"
             style={{
               left: held.x,
               rotate: `${TILT + held.lean}deg`,

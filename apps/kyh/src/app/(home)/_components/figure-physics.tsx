@@ -479,7 +479,7 @@ export const FigurePhysics = () => {
   return (
     <div
       ref={containerRef}
-      className="h-[480px] w-full touch-pan-y"
+      className="h-120 w-full touch-pan-y"
       style={{ touchAction: "pan-y" }}
       aria-hidden="true"
     />

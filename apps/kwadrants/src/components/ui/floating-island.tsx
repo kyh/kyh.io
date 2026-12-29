@@ -404,7 +404,7 @@ export const FloatingIsland = ({ stageRef, canvasSize }: FloatingIslandProps) =>
                   handleAddTag();
                 }
               }}
-              placeholder="Tag name..."
+              placeholder="Tag name…"
               autoFocus
               className={cn(
                 "w-full rounded-md border px-2 py-1.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none",
@@ -424,7 +424,7 @@ export const FloatingIsland = ({ stageRef, canvasSize }: FloatingIslandProps) =>
                   aria-label={`Use ${c} tag color`}
                   aria-pressed={tagColor === c}
                   className={cn(
-                    "h-5 w-5 rounded-full transition-transform",
+                    "size-5 rounded-full transition-transform",
                     tagColor === c && "scale-110 ring-2 ring-gray-400 ring-offset-1",
                   )}
                   style={{ backgroundColor: c }}
@@ -469,7 +469,7 @@ export const FloatingIsland = ({ stageRef, canvasSize }: FloatingIslandProps) =>
                   : "border-gray-300 text-gray-700 hover:bg-gray-50",
               )}
             >
-              Choose image...
+              Choose image…
             </button>
           </div>
         );
@@ -486,7 +486,7 @@ export const FloatingIsland = ({ stageRef, canvasSize }: FloatingIslandProps) =>
                   onChange={(e) => {
                     setQuadrantColor(key, e.target.value);
                   }}
-                  className="h-6 w-6 cursor-pointer rounded border-0"
+                  className="size-6 cursor-pointer rounded border-0"
                 />
                 <span className={cn("text-xs", isDark ? "text-gray-400" : "text-gray-600")}>
                   {label}
@@ -700,7 +700,7 @@ export const FloatingIsland = ({ stageRef, canvasSize }: FloatingIslandProps) =>
           scale: 1.03,
         }}
         className={cn(
-          "fixed top-0 left-0 z-50 min-w-[140px] cursor-grab rounded-xl border p-2 shadow-lg active:cursor-grabbing",
+          "fixed top-0 left-0 z-50 min-w-35 cursor-grab rounded-xl border p-2 shadow-lg active:cursor-grabbing",
           isDark ? "border-gray-700 bg-gray-800" : "border-gray-200 bg-white",
         )}
       >

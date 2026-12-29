@@ -46,7 +46,7 @@ export const Modal = ({ isOpen, closeModal, title, children }: Props) => (
             leaveFrom="opacity-100 scale-100"
             leaveTo="opacity-0 scale-95"
           >
-            <DialogPanel className="w-full max-w-xl transform overflow-hidden rounded-2xl bg-black p-6 text-left text-sm text-slate-300 shadow-xl transition-all">
+            <DialogPanel className="w-full max-w-xl transform overflow-hidden rounded-2xl bg-black p-6 text-left text-sm text-slate-300 shadow-xl transition">
               {title !== undefined && (
                 <DialogTitle as="h3" className="text-lg leading-6 font-medium text-slate-50">
                   {title}

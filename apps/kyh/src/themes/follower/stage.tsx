@@ -386,7 +386,7 @@ export const Stage = <State,>({
   }, [creature, size]);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[3] overflow-hidden" aria-hidden="true">
+    <div className="pointer-events-none fixed inset-0 z-3 overflow-hidden" aria-hidden="true">
       <span ref={holder} className="absolute top-0 left-0 opacity-0">
         <svg
           ref={drawing}
@@ -405,10 +405,11 @@ export const Stage = <State,>({
         <span ref={bubble} className="absolute top-0 left-0 opacity-0">
           <span
             ref={words}
-            className="absolute bottom-0 left-0 -translate-x-1/2 rounded-full border-[1.5px] px-2.5 py-1 text-xs font-medium whitespace-nowrap"
+            className="absolute bottom-0 left-0 -translate-x-1/2 rounded-full border px-2.5 py-1 text-xs font-medium whitespace-nowrap"
             style={{
               background: townColor("signBoard"),
               borderColor: INK,
+              borderWidth: 1.5,
               color: townColor("signText"),
             }}
           />
