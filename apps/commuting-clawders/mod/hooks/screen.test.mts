@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { drawsImages, frameUrl, lastWords, parseFrame, placementOf } from "../hooks/screen.ts";
+import { drawsImages, frameUrl, lastWords, parseFrame, placementOf } from "./screen.ts";
 import { flipRows, frameSize, toCells } from "../stream/frame.ts";
 
 const HEADERS = {

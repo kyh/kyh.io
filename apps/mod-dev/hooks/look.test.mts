@@ -10,7 +10,7 @@ import {
   lookedText,
   looksOf,
   matchesOf,
-} from "../hooks/look.ts";
+} from "./look.ts";
 
 describe("looksOf", () => {
   it("reads the reviewer's look lines, markdown and ranges allowed", () => {

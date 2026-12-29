@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
-import type { Browser, Page } from "playwright";
+import type { Browser, Page, Request } from "playwright";
 
 interface CityDebug {
   intro: { built: number; clock: number; phase: string };
@@ -526,6 +526,35 @@ const recordScene = async (browser: Browser, app: SceneApp, framesDir: string) =
   return { frames, poster: Math.min(frames - 1, Math.round((app.posterMs / 1000) * FPS)) };
 };
 
+const QUIET_CHECKS = 50;
+const CHECKS_BEFORE_GIVING_UP = 10_000;
+
+const yieldToPage = async (page: Page) => {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await scheduler.postTask(() => null, { priority: "background" });
+  });
+};
+
+const untilQuiet: (
+  page: Page,
+  inFlight: ReadonlySet<Request>,
+  quiet?: number,
+  checked?: number,
+) => Promise<void> = async (page, inFlight, quiet = 0, checked = 0) => {
+  if (quiet >= QUIET_CHECKS) {
+    return;
+  }
+
+  if (checked >= CHECKS_BEFORE_GIVING_UP) {
+    const waiting = [...inFlight].map((request) => request.url());
+    throw new Error(`The page never went quiet, still loading ${waiting.join(", ")}`);
+  }
+
+  await yieldToPage(page);
+  await untilQuiet(page, inFlight, inFlight.size === 0 ? quiet + 1 : 0, checked + 1);
+};
+
 const recordCapture = async (browser: Browser, app: CaptureApp, framesDir: string) => {
   const context = await browser.newContext({
     colorScheme: app.colorScheme ?? "dark",
@@ -548,8 +577,12 @@ const recordCapture = async (browser: Browser, app: CaptureApp, framesDir: strin
 
   await context.addInitScript(steppedClock, { seed: app.seed, timers: app.timers ?? false });
   const page = await context.newPage();
+  const inFlight = new Set<Request>();
+  page.on("request", (request) => inFlight.add(request));
+  page.on("requestfinished", (request) => inFlight.delete(request));
+  page.on("requestfailed", (request) => inFlight.delete(request));
   await page.goto(new URL(app.path, app.url).toString(), { waitUntil: "load" });
-  await page.waitForTimeout(3000);
+  await untilQuiet(page, inFlight);
   let clock = 0;
 
   const aim = async (click: Click) => click.y ?? (await (app.aim?.(page) ?? 0)) + click.dy;
@@ -575,12 +608,12 @@ const recordCapture = async (browser: Browser, app: CaptureApp, framesDir: strin
     }
 
     await step(1000 / FPS);
-    await page.waitForTimeout(10);
+    await yieldToPage(page);
     await skip(until);
   };
 
   await step(0);
-  await page.waitForTimeout(1000);
+  await untilQuiet(page, inFlight);
   await app.prepare?.(page, step);
 
   await skip(app.skipMs ?? 0);

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { RAMP_LENGTH, RUNNER_D, TRAIN_LENGTH, newGame, step } from "../hooks/game.ts";
+import { RAMP_LENGTH, RUNNER_D, TRAIN_LENGTH, newGame, step } from "./game.ts";
 
 describe("runner", () => {
   it("the autopilot survives a long run and collects coins", () => {

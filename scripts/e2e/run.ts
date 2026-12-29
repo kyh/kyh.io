@@ -138,11 +138,16 @@ const openPage = async (
   return page;
 };
 
+const CONTROLS_HYDRATED = `(() =>
+  [...document.querySelectorAll("button, input")].every((control) =>
+    Object.keys(control).some((key) => key.startsWith("__reactProps$"))))()`;
+
 const visit = async (page: Page, app: AppName, baseUrl: string, route: string) => {
   const { start, title } = APPS[app];
 
   try {
-    await page.goto(`${baseUrl}${route}`, { waitUntil: "networkidle" });
+    await page.goto(`${baseUrl}${route}`);
+    await page.waitForFunction(CONTROLS_HYDRATED, undefined, { timeout: COMPILED_WITHIN_MS });
   } catch (error) {
     const reason = error instanceof Error ? error.message.split("\n")[0] : String(error);
 

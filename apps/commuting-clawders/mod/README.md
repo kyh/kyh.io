@@ -149,8 +149,8 @@ pnpm -F @repo/commuting-clawders-mod typecheck  # pure modules + streamer, the w
 pnpm -F @repo/commuting-clawders-mod validate   # what Claude Code will load
 ```
 
-Tests come in two kinds, split by extension. `test/*.test.mts` cover the pure
-modules under node and run in `pnpm test` and CI. `test/*.test.ts` run the
+Tests come in two kinds, split by extension. The `*.test.mts` files
+beside the pure modules cover them under node and run in `pnpm test` and CI. `test/*.test.ts` run the
 hooks inside Claude Code's own test kit, with the engine beneath mocked
 (`claude-code/testing`); they need the `claude` CLI, so they're local only.
 `claude plugin test` loads every `*.test.ts` and `*.test.tsx` in the folder and

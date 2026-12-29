@@ -7,7 +7,7 @@
   "scripts": {
     "clean": "git clean -xdf .cache .turbo node_modules",
     "session": "claude --plugin-dir .",
-    "test": "node --test \"test/*.test.mts\"",
+    "test": "node --test \"hooks/*.test.mts\"",
     "test:mod": "claude plugin test .",
     "typecheck": "tsrs --noEmit -p tsconfig.node.json && tsrs --noEmit -p tsconfig.plugin.json",
     "validate": "claude plugin validate ."

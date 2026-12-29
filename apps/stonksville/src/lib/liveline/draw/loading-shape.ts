@@ -9,10 +9,10 @@ export const LOADING_SCROLL_SPEED = 0.001;
 
 /**
  * Returns the squiggly Y position for a loading line.
- * @param t         Normalized x position across chart width (0–1)
- * @param centerY   Vertical center of the chart area
- * @param amplitude Wave height in pixels (chartH * LOADING_AMPLITUDE_RATIO)
- * @param scroll    Time-based scroll offset (now_ms * LOADING_SCROLL_SPEED)
+ * @param t         - Normalized x position across chart width (0–1)
+ * @param centerY   - Vertical center of the chart area
+ * @param amplitude - Wave height in pixels (chartH * LOADING_AMPLITUDE_RATIO)
+ * @param scroll    - Time-based scroll offset (now_ms * LOADING_SCROLL_SPEED)
  */
 export const loadingY = (t: number, centerY: number, amplitude: number, scroll: number) =>
   centerY +

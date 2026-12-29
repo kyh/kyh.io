@@ -218,13 +218,11 @@ export const fromOklab = ([lightness, a, b]: Lab) => {
     -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
   ];
 
-  return `#${rgb
-    .map((channel) =>
-      Math.round(Math.min(1, Math.max(0, toGamma(Math.max(0, channel)))) * 255)
-        .toString(16)
-        .padStart(2, "0"),
-    )
-    .join("")}`;
+  const bytes = Uint8Array.from(rgb, (channel) =>
+    Math.round(Math.min(1, Math.max(0, toGamma(Math.max(0, channel)))) * 255),
+  );
+
+  return `#${bytes.toHex()}`;
 };
 
 const FOLIAGE: ReadonlySet<Token> = new Set<Token>(["pine", "pineShade", "tree", "treeShade"]);

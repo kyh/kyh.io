@@ -24,23 +24,25 @@ const open = (columns: number, rows: number) => {
 };
 
 describe("dashboard", () => {
-  it("draws every panel on a wide terminal", () => {
-    const { app } = open(140, 48);
+  const wide = open(140, 48);
+  const narrow = open(80, 24);
+  const moving = open(120, 40);
+  const calling = open(120, 40);
+  const leaving = open(120, 40);
 
+  it("draws every panel on a wide terminal", () => {
     for (const title of ["KYH.IO", "IDENTITY", "GYROSCOPE", "STATUS", "DIRECTORY"]) {
-      assert.ok(app.find(title), `${title} is on screen`);
+      assert.ok(wide.app.find(title), `${title} is on screen`);
     }
   });
 
   it("drops the left column on a narrow terminal", () => {
-    const { app } = open(80, 24);
-
-    assert.ok(app.find("DIRECTORY"));
-    assert.equal(app.find("IDENTITY"), null);
+    assert.ok(narrow.app.find("DIRECTORY"));
+    assert.equal(narrow.app.find("IDENTITY"), null);
   });
 
   it("moves the selection with j and k", () => {
-    const { app } = open(120, 40);
+    const { app } = moving;
 
     assert.ok(app.find("▶ 01"));
     app.press("j");
@@ -50,7 +52,7 @@ describe("dashboard", () => {
   });
 
   it("opens comms with c and leaves with escape", () => {
-    const { app } = open(120, 40);
+    const { app } = calling;
 
     app.press("c");
     assert.ok(app.find("COMMS // UPLINK"));
@@ -59,7 +61,7 @@ describe("dashboard", () => {
   });
 
   it("quits on q", () => {
-    const { app, quits } = open(120, 40);
+    const { app, quits } = leaving;
 
     app.press("q");
     assert.deepEqual(quits, ["quit"]);

@@ -10,7 +10,7 @@ import {
   resultOf,
   startTurn,
   statusOf,
-} from "../hooks/run.ts";
+} from "./run.ts";
 
 describe("run", () => {
   it("counts tokens only while a run is on", () => {

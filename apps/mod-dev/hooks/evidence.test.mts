@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { ledgerOf, ledgerText, looksFailed, stateOf, statusOf, usesOf } from "../hooks/evidence.ts";
-import type { Kind } from "../hooks/commands.ts";
-import type { Ledger, Row, Use } from "../hooks/evidence.ts";
+import { ledgerOf, ledgerText, looksFailed, stateOf, statusOf, usesOf } from "./evidence.ts";
+import type { Kind } from "./commands.ts";
+import type { Ledger, Row, Use } from "./evidence.ts";
 
 const ROOT = "/repo";
 
