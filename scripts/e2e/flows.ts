@@ -331,8 +331,12 @@ export const FLOWS = {
         moveTo(x + 20, y - 20);
       }, docked);
       await other.waitForFunction(() => document.title === "Take a match.");
-      await strike.press("Enter");
+      await strike.hover();
+      await other.mouse.down();
+      const foot = await other.evaluate(() => innerHeight);
+      await other.mouse.move(80, foot - 16, { steps: 20 });
       await other.waitForFunction(() => document.title === "Stand back.");
+      await other.mouse.up();
       await other.waitForFunction(() => document.title === "Happy new year.", undefined, {
         timeout: BURNT_OUT_WITHIN_MS,
       });

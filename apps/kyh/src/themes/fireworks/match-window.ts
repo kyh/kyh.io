@@ -4,7 +4,17 @@ import type { Fix } from "./windows.ts";
 import { MATCH_WINDOW } from "#/lib/match-html.ts";
 import { createRandom } from "#/lib/random.ts";
 import { createAir, loose, smolder, stepAir, throwSparks } from "./air.ts";
-import { createMatch, drop, handFor, headOf, stepMatch, take } from "./match.ts";
+import {
+  createMatch,
+  drop,
+  gripOf,
+  handFor,
+  headOf,
+  HELD,
+  putBack,
+  stepMatch,
+  take,
+} from "./match.ts";
 import { createMooring } from "./mooring.ts";
 import { FUSE } from "./paint-ground.ts";
 import { paintScene } from "./paint-match.ts";
@@ -12,16 +22,17 @@ import { BOX, STICK } from "./paint-props.ts";
 import { paintSky } from "./paint-sky.ts";
 import { flamesOf, paceOf } from "./show.ts";
 import { createSurface } from "./surface.ts";
-import { alongTail, lengthOf, tailIn } from "./tail.ts";
+import { alongTail, lengthOf, nearestOn, tailIn } from "./tail.ts";
 import { across } from "./windows.ts";
 
 const BOX_X = 238;
 const FLOOR = 6;
 const GLOWS = 130;
 const MATCH_X = 2;
-const TOUCH = 17;
+const TOUCH = 22;
+const ALIGHT = 0.3;
 const CATCH = 0.14;
-const MOVED = 4;
+const MOVED = 6;
 const RELAY = 0.9;
 const GRIP = { above: 84, half: 37 } as const;
 const LIFT = { over: 0.7, seconds: 0.4, waits: 0.6, x: -8, y: -52 } as const;
@@ -60,6 +71,7 @@ interface Hosted {
 /** One go at lighting the fuse: `act` is seconds into it going by itself (for a click or a key), null while a hand does it, or nobody. */
 export interface Try {
   act: number | null;
+  /** How much of the fuse is behind the fire that's heading for the page, from its loose end. */
   burnt: number;
   caught: boolean;
   crossed: boolean;
@@ -69,6 +81,8 @@ export interface Try {
   lamp: number;
   match: Match;
   near: boolean;
+  /** Where the stretch towards the loose end begins that hasn't burnt yet; 1 once it all has. */
+  spared: number;
   touching: number;
 }
 
@@ -83,6 +97,7 @@ const freshTry = (rest: Point) => {
     lamp: 0,
     match: createMatch(rest),
     near: false,
+    spared: 1,
     touching: 0,
   };
 
@@ -157,7 +172,7 @@ export const createMatchWindow = (view: Window, { fix, onClose, onCross, show }:
     now.act = null;
     delete page.body.dataset.holding;
 
-    if (now.match.state === "held") {
+    if (!putBack(now.match) && now.match.state === "held") {
       drop(now.match);
     }
   };
@@ -176,8 +191,8 @@ export const createMatchWindow = (view: Window, { fix, onClose, onCross, show }:
     const touch = handFor({ x: end.x + 5, y: end.y + 3 });
     const out = ease(seconds / LIFT.seconds);
     const over = ease((seconds - LIFT.waits) / LIFT.over);
-    const x = rest.x + LIFT.x * out;
-    const y = rest.y + LIFT.y * out;
+    const x = rest.x - HELD.x + LIFT.x * out;
+    const y = rest.y - HELD.y + LIFT.y * out;
 
     return {
       x: x + (touch.x - x) * over,
@@ -310,24 +325,35 @@ export const createMatchWindow = (view: Window, { fix, onClose, onCross, show }:
 
   const touchFuse = (seconds: number) => {
     const { match } = now;
-    const end = alongTail(tailIn(sized().height), 1);
-    const head = headOf(match);
-    const burning = match.state === "held" && match.lit !== null;
-
-    const close =
-      burning && mooring.isMet() && Math.hypot(head.x - end.x, head.y - 6 - end.y) < TOUCH;
-
+    const tail = tailIn(sized().height);
+    const byHead = nearestOn(tail, headOf(match));
+    const byGrip = nearestOn(tail, gripOf(match));
+    const { far, share } = byHead.far < byGrip.far ? byHead : byGrip;
+    const close = match.flame > ALIGHT && mooring.isMet() && far < TOUCH;
     now.touching = close ? now.touching + seconds : 0;
 
     if (now.touching > CATCH) {
       now.caught = true;
-      throwSparks(air, { count: 26, pace: 260, spread: 3, ...end });
+      now.burnt = 1 - share;
+      now.spared = share;
+      throwSparks(air, { count: 26, pace: 260, spread: 3, ...alongTail(tail, share) });
+    }
+  };
+
+  const burnt = (seconds: number) =>
+    (seconds * paceOf(show.width) * 1.25) / lengthOf(tailIn(sized().height));
+
+  const burnLoose = (seconds: number) => {
+    if (now.spared < 1) {
+      now.spared = Math.min(1, now.spared + burnt(seconds));
+      const head = alongTail(tailIn(sized().height), now.spared);
+      smolder(air, head.x, head.y, seconds, 0.7);
     }
   };
 
   const burnFuse = (seconds: number) => {
     const tail = tailIn(sized().height);
-    now.burnt = Math.min(1, now.burnt + (seconds * paceOf(show.width) * 1.25) / lengthOf(tail));
+    now.burnt = Math.min(1, now.burnt + burnt(seconds));
     const head = alongTail(tail, 1 - now.burnt);
     smolder(air, head.x, head.y, seconds, now.burnt < 1 ? 1 : 0.45);
 
@@ -359,6 +385,8 @@ export const createMatchWindow = (view: Window, { fix, onClose, onCross, show }:
     } else {
       burnFuse(seconds);
     }
+
+    burnLoose(seconds);
 
     const ready = mooring.isMet() ? 1 : DIM;
     const lamp = now.caught ? 0 : ready;
@@ -428,6 +456,7 @@ export const createMatchWindow = (view: Window, { fix, onClose, onCross, show }:
         lamp: now.lamp,
         match: now.match,
         show,
+        spared: now.spared,
         tail: tailIn(height),
         time,
         width,

@@ -102,8 +102,10 @@ The rest is by hand:
   `window.opener.takeMatch`; `match-window.ts` runs it from there, and
   `windows.ts` holds the geometry between the two. No match strikes, and no
   fuse catches, until the windows line up (`mooring.isMet`), unless the browser
-  hides where they are. On touch, with no
-  second window, the fuse lights again on the page; a blocked popup says so.
+  hides where they are. A match lights the fuse anywhere along it (`tail.ts`),
+  and is held just under its head, so the fire is where the pointer is. On
+  touch, with no second window, the fuse lights again on the page; a blocked
+  popup says so.
 - The homepage hat is pictured on the server (`themes/hat-pictures.ts` →
   `city/picture.ts`), so the page loads no town code.
 

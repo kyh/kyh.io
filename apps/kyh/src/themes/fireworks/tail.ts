@@ -25,6 +25,21 @@ const HERE = { x: 0, y: 0 } as const;
 export const alongTail = (tail: Tail, share: number) =>
   tail[Math.round(Math.min(1, Math.max(0, share)) * (tail.length - 1))] ?? HERE;
 
+/** The place along it nearest a point, and how far off that is. */
+export const nearestOn = (tail: Tail, { x, y }: { x: number; y: number }) => {
+  let nearest = { far: Infinity, share: 1 };
+
+  for (const [index, at] of tail.entries()) {
+    const far = Math.hypot(at.x - x, at.y - y);
+
+    if (far < nearest.far) {
+      nearest = { far, share: index / (tail.length - 1) };
+    }
+  }
+
+  return nearest;
+};
+
 /** A stretch of it, to be drawn. */
 export const partOf = (tail: Tail, from: number, to: number) => {
   const last = tail.length - 1;

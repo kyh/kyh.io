@@ -34,6 +34,8 @@ export interface Scene {
   /** How much of the fuse has burnt, from its loose end, and whether it's burning yet. */
   burnt: number;
   burning: boolean;
+  /** Where the stretch towards the loose end begins that hasn't burnt yet, lit part way along; 1 if there's none. */
+  spared: number;
   /** How much of the fuse has been run out, 0 to 1. */
   grown: number;
   /** The page's own flames about to come in, or just gone out, at this window's left edge: how far along from it. */
@@ -101,12 +103,17 @@ export const paintScene = (context: CanvasRenderingContext2D, scene: Scene) => {
     lamp,
     match,
     show,
+    spared,
     tail,
     time,
     width,
   } = scene;
 
-  const fire = burning ? [{ fierce: 1, ...alongTail(tail, 1 - burnt) }] : [];
+  const fire = [
+    ...(burning ? [{ fierce: 1, ...alongTail(tail, 1 - burnt) }] : []),
+    ...(spared < 1 ? [{ fierce: 0.8, ...alongTail(tail, spared) }] : []),
+  ];
+
   const flame = match.flame > 0.02 ? [{ fierce: match.flame, ...headOf(match) }] : [];
 
   const lamps = [
@@ -118,7 +125,7 @@ export const paintScene = (context: CanvasRenderingContext2D, scene: Scene) => {
 
   for (let step = 0; step < ASHES; step += 1) {
     const from = 1 - burnt + (step / ASHES) * ASH;
-    const to = Math.min(1, from + ASH / ASHES);
+    const to = Math.min(spared, from + ASH / ASHES);
 
     if (burnt > 0 && to > Math.max(0, from)) {
       paintAsh(context, partOf(tail, Math.max(0, from), to), 1 - step / ASHES);
@@ -127,6 +134,10 @@ export const paintScene = (context: CanvasRenderingContext2D, scene: Scene) => {
 
   if (burnt < 1) {
     paintCord(context, partOf(tail, 0, (1 - burnt) * (1 - (1 - grown) ** 2)), CORD);
+  }
+
+  if (spared < 1) {
+    paintCord(context, partOf(tail, spared, 1), CORD);
   }
 
   paintBox(context, scene);
