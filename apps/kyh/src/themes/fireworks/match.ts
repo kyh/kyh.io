@@ -8,6 +8,7 @@ const FALL = 1500;
 const SPRING = 150;
 const DAMP = 15;
 const TAKE = 0.16;
+const GRIP = 16;
 
 interface Point {
   x: number;
@@ -25,7 +26,7 @@ export interface Match {
   vy: number;
   /** Seconds since it was lit; null while it isn't. */
   lit: number | null;
-  /** Whether it came out of its box without striking. It won't light now: it has to go back. */
+  /** Whether it came out of its box without striking. It strikes yet, if it's still held once it can. */
   dud: boolean;
   /** How much of its flame there is, 0 to 1. */
   flame: number;
@@ -63,6 +64,18 @@ export const headOf = ({ foot, lean }: Match) => ({
   y: foot.y - Math.cos(lean) * STICK,
 });
 
+/** From a hand to the foot of the match in it: it's held just under its head, so that the fire is where the hand is. */
+export const HELD = {
+  x: -Math.sin(HOLD) * (STICK - GRIP),
+  y: Math.cos(HOLD) * (STICK - GRIP),
+} as const;
+
+/** Where a match is held, just under its head. */
+export const gripOf = ({ foot, lean }: Match) => ({
+  x: foot.x + Math.sin(lean) * (STICK - GRIP),
+  y: foot.y - Math.cos(lean) * (STICK - GRIP),
+});
+
 /** Takes a match out of its box, a hand at a point. */
 export const take = (match: Match, hand: Point) => {
   match.state = "held";
@@ -76,17 +89,30 @@ export const drop = (match: Match) => {
   match.since = 0;
 };
 
+/** Puts a match that never left its box back in it. Returns whether it had not. */
+export const putBack = (match: Match) => {
+  if (match.state !== "held" || match.lit !== null || match.dud) {
+    return false;
+  }
+
+  match.state = "boxed";
+  match.lean = 0;
+  match.spin = 0;
+
+  return true;
+};
+
 /** Where a hand must be for the head of the match in it to be at a point. */
 export const handFor = (head: Point) => ({
-  x: head.x - Math.sin(HOLD) * STICK,
-  y: head.y + Math.cos(HOLD) * STICK,
+  x: head.x - Math.sin(HOLD) * GRIP,
+  y: head.y + Math.cos(HOLD) * GRIP,
 });
 
 const follow = (match: Match, hand: Point, seconds: number) => {
   const close = Math.exp(-seconds / TAKE);
   const { x, y } = match.foot;
-  match.offset.x *= close;
-  match.offset.y *= close;
+  match.offset.x = HELD.x + (match.offset.x - HELD.x) * close;
+  match.offset.y = HELD.y + (match.offset.y - HELD.y) * close;
   match.foot.x = hand.x + match.offset.x;
   match.foot.y = hand.y + match.offset.y;
   match.vx += ((match.foot.x - x) / Math.max(seconds, 0.004) - match.vx) * 0.35;
@@ -115,7 +141,7 @@ const fall = (match: Match, seconds: number, floor: number) => {
   }
 };
 
-/** The match a moment on: to its hand if it's held, down to the floor if it's dropped. It strikes as it leaves its box, unless it's `dry`. Returns whether it has just struck. */
+/** The match a moment on: to its hand if it's held, down to the floor if it's dropped. It strikes as it leaves its box, or if it's `dry` then, as soon as it isn't. Returns whether it has just struck. */
 export const stepMatch = (
   match: Match,
   {
@@ -155,7 +181,7 @@ export const stepMatch = (
 
   const out = Math.hypot(match.foot.x - rest.x, match.foot.y - rest.y);
 
-  if (match.state !== "held" || match.lit !== null || match.dud || out <= STRIKE) {
+  if (match.state !== "held" || match.lit !== null || (out <= STRIKE && !match.dud)) {
     return false;
   }
 
@@ -165,6 +191,7 @@ export const stepMatch = (
     return false;
   }
 
+  match.dud = false;
   match.lit = 0;
 
   return true;
