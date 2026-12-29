@@ -25,10 +25,7 @@ export const LeadPhoto = ({ className }: { className: string }) => {
           }}
         />
       </div>
-      <figcaption
-        aria-live="polite"
-        className="mt-3 font-mono text-[12px] tracking-[0.08em] uppercase"
-      >
+      <figcaption aria-live="polite" className="mt-3 font-mono text-xs tracking-[0.08em] uppercase">
         {CAPTIONS[moment]}
       </figcaption>
     </figure>

@@ -37,7 +37,7 @@ const KwadrantApp = () => {
   return (
     <div
       ref={containerRef}
-      className={cn("h-screen w-screen overflow-hidden", isDark ? "bg-gray-800" : "bg-gray-50")}
+      className={cn("h-dvh w-screen overflow-hidden", isDark ? "bg-gray-800" : "bg-gray-50")}
     >
       {size !== null && (
         <>

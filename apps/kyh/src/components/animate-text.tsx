@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef } from "react";
 
+import { cn } from "cn";
+
 import { scrambleFrame, scrambleTicks, TICK_MS } from "#/lib/scramble.ts";
 import { readingOf, scrambleChars } from "#/lib/zhuyin.ts";
 
@@ -48,6 +50,8 @@ const stop = (timer: React.RefObject<ReturnType<typeof setInterval> | null>) => 
 
 type ScrambleTextProps = {
   children: string;
+  /** `lg` is a page's title. */
+  size?: "default" | "lg";
   className?: string;
   as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "span";
   trigger?: "load" | "hover" | "both";
@@ -55,7 +59,8 @@ type ScrambleTextProps = {
 
 export const ScrambleText = ({
   children,
-  className = "text-[2em] leading-none font-normal text-foreground-highlighted",
+  size = "default",
+  className,
   as: Element = "h1",
   trigger = "load",
   ...props
@@ -116,7 +121,11 @@ export const ScrambleText = ({
 
   return (
     <Element
-      className={className}
+      className={cn(
+        size === "lg" && "text-lg",
+        "text-foreground-highlighted leading-none font-medium",
+        className,
+      )}
       onMouseEnter={
         trigger === "load"
           ? undefined

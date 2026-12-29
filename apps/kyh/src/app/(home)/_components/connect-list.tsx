@@ -20,7 +20,8 @@ export const ConnectList = () => (
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
-          className={`list-row social-${link.social}`}
+          className="list-row"
+          data-social={link.social}
         >
           <Icon />
           <span>{link.label}</span>

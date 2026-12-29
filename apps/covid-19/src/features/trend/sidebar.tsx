@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { Loader } from "#/components/loader.tsx";
 import { Progress } from "#/components/progress.tsx";
 import type { Day, StateDay } from "#/utils/daily.ts";
@@ -45,9 +46,11 @@ export const Sidebar = ({
               return (
                 <li key={state}>
                   <button
-                    className={`w-full p-4 text-left text-sm transition duration-150 ease-in-out focus:outline-none ${
-                      selectedState === state ? "bg-gray-800" : ""
-                    } hover:bg-gray-800`}
+                    className={cn(
+                      "w-full p-4 text-left text-sm transition duration-150 ease-in-out focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gray-300",
+                      selectedState === state ? "bg-gray-800" : "",
+                      "hover:bg-gray-800",
+                    )}
                     type="button"
                     key={state}
                     onClick={() => {
@@ -73,7 +76,7 @@ export const Sidebar = ({
           </Loader>
         ) : (
           <select
-            className="form-select whitespace-no-wrap w-full rounded-md border border-gray-400 bg-gray-900 px-4 py-2 text-xs font-medium transition duration-150 ease-in-out hover:bg-gray-800 focus:outline-none"
+            className="form-select whitespace-no-wrap w-full rounded-md border border-gray-400 bg-gray-900 px-4 py-2 text-xs font-medium transition duration-150 ease-in-out hover:bg-gray-800 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gray-300"
             value={selectedState ?? ""}
             onChange={(event) => {
               const { value } = event.target;

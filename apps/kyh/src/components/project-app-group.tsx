@@ -83,11 +83,7 @@ const ProjectAppIcon = ({
       }}
     >
       <div
-        className={cn(
-          "relative size-[60px] rounded-[14px]",
-          showShadow &&
-            "shadow-[0_4px_12px_rgba(0,0,0,0.1),0_0_0_1px_rgba(0,0,0,0.03)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.3),0_0_0_1px_rgba(255,255,255,0.15)]",
-        )}
+        className={cn("relative size-15 rounded-app-icon", showShadow && "shadow-app-icon")}
         data-slot="app-icon"
         data-hat-perch={`app:${name}`}
       >
@@ -122,7 +118,7 @@ const ProjectAppIcon = ({
       <AnimatePresence>
         {shouldExpand && (
           <motion.div
-            className="text-foreground absolute top-[68px] z-10 rounded-md bg-[color-mix(in_srgb,var(--bg-color)_70%,transparent)] px-1.5 py-0.5 text-center text-xs font-medium whitespace-nowrap backdrop-blur-md"
+            className="text-foreground absolute top-17 z-10 rounded-md bg-[color-mix(in_srgb,var(--bg-color)_70%,transparent)] px-1.5 py-0.5 text-center text-xs font-medium whitespace-nowrap backdrop-blur-md"
             data-slot="app-label-expanded"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -311,7 +307,7 @@ const ProjectAppFolder = ({ title, items, onDrop, onHold }: ProjectAppGroupProps
               data-slot="folder-trigger"
             >
               <div
-                className="relative size-[60px] rounded-[14px] bg-white/50 p-2 shadow-[0_4px_12px_rgba(0,0,0,0.1),0_0_0_1px_rgba(0,0,0,0.03)] backdrop-blur-md dark:bg-[#0f172a]/50 dark:shadow-[0_4px_12px_rgba(0,0,0,0.3),0_0_0_1px_rgba(255,255,255,0.15)]"
+                className="relative size-15 rounded-app-icon bg-white/50 p-2 shadow-app-icon backdrop-blur-md dark:bg-(--colors-gray900)/50"
                 ref={folderRef}
                 data-slot="folder-preview"
                 data-hat-perch={`folder:${title}`}
@@ -336,7 +332,7 @@ const ProjectAppFolder = ({ title, items, onDrop, onHold }: ProjectAppGroupProps
                 </div>
               </div>
               <div
-                className="text-foreground group-hover:bg-background-hover max-w-[80px] truncate rounded-md px-1.5 py-0.5 text-center text-xs leading-none font-medium transition-colors duration-150"
+                className="text-foreground group-hover:bg-background-hover max-w-20 truncate rounded-md px-1.5 py-0.5 text-center text-xs leading-none font-medium transition-colors duration-150"
                 data-slot="folder-name"
               >
                 {title}
@@ -399,7 +395,7 @@ const ProjectAppFolder = ({ title, items, onDrop, onHold }: ProjectAppGroupProps
                   keyOf={keyOf}
                   onDrop={onDrop}
                   onHold={onHold}
-                  className="grid w-full grid-cols-3 gap-4 sm:max-w-[400px] sm:grid-cols-4 sm:gap-5"
+                  className="grid w-full grid-cols-3 gap-4 sm:max-w-100 sm:grid-cols-4 sm:gap-5"
                   renderTile={(item, idx) => (
                     <OpenGridItem
                       key={`${item.key}-${offsetsReady === true ? "ready" : "wait"}`}

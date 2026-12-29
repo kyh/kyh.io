@@ -108,8 +108,8 @@ const SharePage = ({
 }) => (
   <Suspense
     fallback={
-      <div className="flex min-h-screen items-center justify-center">
-        <span className="text-sm text-muted-foreground">Redirecting...</span>
+      <div className="flex min-h-dvh items-center justify-center">
+        <span className="text-sm text-muted-foreground">Redirecting…</span>
       </div>
     }
   >

@@ -126,7 +126,7 @@ const DockItem = ({
     <motion.div
       ref={ref}
       style={{ height, width }}
-      className="dock-item relative z-[1] flex aspect-square items-center justify-center rounded-[25%]"
+      className="dock-item relative z-1 flex aspect-square items-center justify-center rounded-[25%]"
       data-hat-perch={`dock:${label}`}
     >
       <AnimatePresence>
@@ -148,7 +148,7 @@ const DockItem = ({
         {children}
       </motion.div>
       {active === true && (
-        <div className="bg-foreground-faded absolute -bottom-2 left-1/2 h-[3px] w-[3px] -translate-x-1/2 animate-[fadeInScaleX_0.6s_cubic-bezier(0.23,1,0.32,1)] rounded-full" />
+        <div className="bg-foreground-faded absolute -bottom-2 left-1/2 size-0.75 -translate-x-1/2 animate-[fadeInScaleX_0.6s_cubic-bezier(0.23,1,0.32,1)] rounded-full" />
       )}
     </motion.div>
   );
@@ -157,7 +157,7 @@ const DockItem = ({
 const GlassFilter = () => (
   <>
     <div
-      className="pointer-events-none absolute inset-0 isolate -z-10 overflow-hidden rounded-[20px] backdrop-blur-[8px]"
+      className="pointer-events-none absolute inset-0 isolate -z-10 overflow-hidden rounded-dock backdrop-blur-sm"
       style={{ filter: 'url("#glass-distortion")' }}
     />
     <svg style={{ display: "none", height: 0, width: 0 }}>
@@ -293,10 +293,10 @@ export const Dock = () => {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed right-0 bottom-[4vh] left-0 z-10 flex h-[70px] items-center justify-center">
+    <div className="pointer-events-none fixed right-0 bottom-[4vh] left-0 z-10 flex h-17.5 items-center justify-center">
       <nav
         ref={navRef}
-        className="pointer-events-auto relative isolate flex h-full items-center gap-2 rounded-[20px] bg-[var(--dock-bg)] p-3 shadow-[0_30px_60px_0_var(--dock-shadow)]"
+        className="pointer-events-auto relative isolate flex h-full items-center gap-2 rounded-dock bg-[var(--dock-bg)] p-3 shadow-[0_30px_60px_0_var(--dock-shadow)]"
       >
         {links.map(({ href, label, icon }) => (
           <Link

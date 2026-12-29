@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { LeadPhoto } from "#/components/lead-photo.tsx";
 import { Standfirst } from "#/components/standfirst.tsx";
 import { siteConfig } from "#/lib/site.ts";
@@ -55,13 +56,13 @@ const PACKAGES = [
   },
 ];
 
-const label = "font-mono text-[12px] tracking-[0.08em] uppercase";
+const label = "font-mono text-xs tracking-[0.08em] uppercase";
 
 const kicker =
-  "inline-block bg-foreground px-2 pt-1 pb-0.5 font-headline text-[22px] leading-none text-background uppercase";
+  "inline-block bg-foreground px-2 pt-1 pb-0.5 font-headline text-xl leading-none text-background uppercase";
 
 const grid = "grid gap-8 lg:grid-cols-12";
-const section = "mt-16 border-t-[5px] border-double border-foreground pt-6";
+const section = "mt-16 border-t-5 border-double border-foreground pt-6";
 
 const gutterRuleLg =
   "relative lg:before:absolute lg:before:inset-y-0 lg:before:-left-4 lg:before:w-px lg:before:bg-foreground";
@@ -70,44 +71,48 @@ const gutterRuleMd =
   "relative md:not-first:before:absolute md:not-first:before:inset-y-0 md:not-first:before:-left-4 md:not-first:before:w-px md:not-first:before:bg-foreground";
 
 const Home = () => (
-  <div className="mx-auto max-w-[1288px] overflow-x-clip px-4 pb-8 sm:px-8">
+  <div className="mx-auto max-w-322 overflow-x-clip px-4 pb-8 sm:px-8">
     <header className="pt-6 sm:pt-8">
-      <p className="text-center font-masthead text-[48px] leading-none sm:text-[64px]">
+      <p className="text-center font-masthead text-6xl leading-none sm:text-7xl">
         {siteConfig.name}
       </p>
       <div
-        className={`mt-4 grid grid-cols-2 border-y border-foreground py-2 sm:grid-cols-3 ${label} text-[11px] sm:text-[12px]`}
+        className={cn(
+          "mt-4 grid grid-cols-2 border-y border-foreground py-2 sm:grid-cols-3",
+          label,
+          "text-2xs sm:text-xs",
+        )}
       >
         <span className="sm:hidden">Nov. 10, 2026</span>
         <span className="hidden sm:inline">Tuesday, November 10, 2026</span>
         <span className="hidden text-center sm:inline">Vol. I · No. 69 · Late city final</span>
         <span className="text-right">Price: one secret</span>
       </div>
-      <div className="mt-[3px] h-1 bg-foreground" />
-      <p className={`mx-auto w-fit border border-t-0 border-foreground px-3 py-1 ${label}`}>
+      <div className="mt-0.75 h-1 bg-foreground" />
+      <p className={cn("mx-auto w-fit border border-t-0 border-foreground px-3 py-1", label)}>
         Paid advertisement
       </p>
     </header>
 
     <main>
       <section className="mt-6">
-        <p className="inline-block -rotate-2 bg-red px-3 pt-1 pb-0.5 font-headline text-[18px] leading-none text-background uppercase shadow-[2px_2px_0] shadow-foreground sm:text-[22px]">
+        <p className="inline-block -rotate-2 bg-red px-3 pt-1 pb-0.5 font-headline text-lg leading-none text-background uppercase shadow-[2px_2px_0] shadow-foreground sm:text-xl">
           Exclusive
         </p>
         <h1 className="mt-4 font-headline text-[13vw] leading-[0.9] text-wrap uppercase sm:text-[min(calc((100vw-64px)/8.25),148px)]">
           {siteConfig.tagline}.
         </h1>
 
-        <div className={`mt-8 ${grid}`}>
+        <div className={cn("mt-8", grid)}>
           <LeadPhoto className="lg:col-span-7" />
 
-          <article className={`lg:col-span-5 ${gutterRuleLg}`}>
-            <Standfirst className="text-[26px] leading-[1.15] font-semibold tracking-[-0.01em] sm:text-[30px]" />
-            <p className={`mt-6 border-y border-foreground py-2 ${label}`}>
+          <article className={cn("lg:col-span-5", gutterRuleLg)}>
+            <Standfirst />
+            <p className={cn("mt-6 border-y border-foreground py-2", label)}>
               By Vivian, honeytrap correspondent
             </p>
-            <div className="mt-6 space-y-4 text-[18px] leading-[1.5] hyphens-auto">
-              <p className="first-letter:float-left first-letter:mt-1.5 first-letter:mr-2 first-letter:font-headline first-letter:text-[80px] first-letter:leading-[0.8]">
+            <div className="mt-6 space-y-4 text-lg leading-[1.5] hyphens-auto">
+              <p className="first-letter:float-left first-letter:mt-1.5 first-letter:mr-2 first-letter:font-headline first-letter:text-8xl first-letter:leading-[0.8]">
                 Your weights are encrypted. Your SOC 2 is spotless. Your staff engineer has been
                 texting someone named Vivian since the offsite.
               </p>
@@ -124,17 +129,15 @@ const Home = () => (
         <ol className="mt-6 grid gap-8 md:grid-cols-3">
           {STEPS.map((step) => (
             <li className={gutterRuleMd} key={step.number}>
-              <span className="font-mono text-[14px] text-red">{step.number}</span>
-              <h3 className="mt-2 font-headline text-[44px] leading-none uppercase">
-                {step.title}
-              </h3>
-              <p className="mt-4 text-[17px] leading-[1.5]">{step.body}</p>
+              <span className="font-mono text-sm text-red">{step.number}</span>
+              <h3 className="mt-2 font-headline text-5xl leading-none uppercase">{step.title}</h3>
+              <p className="mt-4 text-lg leading-[1.5]">{step.body}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      <div className={`${section} ${grid}`}>
+      <div className={cn(section, grid)}>
         <section aria-labelledby="confessions" className="lg:col-span-5">
           <h2 className={kicker} id="confessions">
             Shock confessions
@@ -142,17 +145,20 @@ const Home = () => (
           <ul className="mt-6 space-y-6">
             {TESTIMONIALS.map((testimonial) => (
               <li key={testimonial.source}>
-                <blockquote className="text-[24px] leading-[1.2] italic">
+                <blockquote className="text-2xl leading-[1.2] italic">
                   &ldquo;{testimonial.quote}&rdquo;
                 </blockquote>
-                <p className={`mt-2 text-secondary ${label}`}>{testimonial.source}</p>
+                <p className={cn("mt-2 text-secondary", label)}>{testimonial.source}</p>
               </li>
             ))}
           </ul>
         </section>
 
         <div
-          className={`border-t border-foreground pt-6 lg:col-span-7 lg:border-t-0 lg:pt-0 ${gutterRuleLg}`}
+          className={cn(
+            "border-t border-foreground pt-6 lg:col-span-7 lg:border-t-0 lg:pt-0",
+            gutterRuleLg,
+          )}
         >
           <section aria-labelledby="rates">
             <h2 className={kicker} id="rates">
@@ -165,15 +171,15 @@ const Home = () => (
                   key={pack.name}
                 >
                   {pack.popular === true && (
-                    <span className="absolute -top-5 -right-3 grid size-[68px] rotate-12 place-items-center bg-red text-center font-headline text-[13px] leading-[1.05] text-background uppercase [clip-path:polygon(50%_0,61%_14%,79%_9%,80%_27%,97%_33%,88%_50%,97%_67%,80%_73%,79%_91%,61%_86%,50%_100%,39%_86%,21%_91%,20%_73%,3%_67%,12%_50%,3%_33%,20%_27%,21%_9%,39%_14%)]">
+                    <span className="absolute -top-5 -right-3 grid size-17 rotate-12 place-items-center bg-red text-center font-headline text-xs leading-[1.05] text-background uppercase [clip-path:polygon(50%_0,61%_14%,79%_9%,80%_27%,97%_33%,88%_50%,97%_67%,80%_73%,79%_91%,61%_86%,50%_100%,39%_86%,21%_91%,20%_73%,3%_67%,12%_50%,3%_33%,20%_27%,21%_9%,39%_14%)]">
                       Most
                       <br />
                       popular
                     </span>
                   )}
-                  <h3 className="font-headline text-[30px] leading-none uppercase">{pack.name}</h3>
-                  <p className="mt-4 text-[16px] leading-[1.45]">{pack.body}</p>
-                  <p className="mt-4 border-t border-foreground pt-2 font-headline text-[24px] leading-[1.05] text-red uppercase">
+                  <h3 className="font-headline text-3xl leading-none uppercase">{pack.name}</h3>
+                  <p className="mt-4 text-base leading-[1.45]">{pack.body}</p>
+                  <p className="mt-4 border-t border-foreground pt-2 font-headline text-2xl leading-[1.05] text-red uppercase">
                     {pack.price}
                   </p>
                 </li>
@@ -209,12 +215,12 @@ const Home = () => (
                 <circle cx="6" cy="18" r="3" />
                 <path d="M8.1 8.1 20 20M8.1 15.9 20 4" />
               </svg>
-              <p className="font-headline text-[22px] text-red uppercase">Clip &amp; save</p>
+              <p className="font-headline text-xl text-red uppercase">Clip &amp; save</p>
             </div>
-            <p className="mt-2 text-[34px] leading-[1.05] font-semibold tracking-[-0.01em]">
+            <p className="mt-2 text-4xl leading-[1.05] font-semibold tracking-[-0.01em]">
               10% off your first breach.
             </p>
-            <p className="mt-3 text-[15px] leading-normal text-secondary italic">
+            <p className="mt-3 text-base leading-normal text-secondary italic">
               Present to any agent at a poster session. You won&rsquo;t know which one. One per
               board. Not valid with existing NDAs.
             </p>
@@ -222,7 +228,7 @@ const Home = () => (
         </div>
       </div>
 
-      <section className="mt-16 border-t-[5px] border-double border-foreground pt-8 text-center">
+      <section className="mt-16 border-t-5 border-double border-foreground pt-8 text-center">
         <h2 className="font-headline text-[clamp(40px,7vw,96px)] leading-[0.9] uppercase">
           Don&rsquo;t call us. We&rsquo;ll call your engineers.
         </h2>
@@ -230,7 +236,10 @@ const Home = () => (
     </main>
 
     <footer
-      className={`mt-16 flex flex-wrap justify-between gap-2 border-t border-foreground pt-2 ${label}`}
+      className={cn(
+        "mt-16 flex flex-wrap justify-between gap-2 border-t border-foreground pt-2",
+        label,
+      )}
     >
       <span>© 2026 {siteConfig.name}</span>
       <span>Results not typical. Your board may already know.</span>

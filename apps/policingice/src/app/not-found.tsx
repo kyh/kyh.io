@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const NotFound = () => (
-  <div className="min-h-screen bg-background px-4 py-8 sm:px-6">
+  <div className="min-h-dvh bg-background px-4 py-8 sm:px-6">
     <div className="max-w-xl">
       <p className="text-sm text-muted-foreground">
         Not found.{" "}

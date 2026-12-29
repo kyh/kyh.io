@@ -1,10 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Field } from "@base-ui/react/field";
-import { Form } from "@base-ui/react/form";
 import { useRouter } from "next/navigation";
 
+import { Field, FieldInput, FieldLabel, FieldTextarea } from "#/components/field.tsx";
+import { Form } from "#/components/form.tsx";
 import { toast } from "#/components/toast.tsx";
 import { formString } from "#/lib/form-utils.ts";
 import { isValidVideoUrl } from "#/lib/video-utils.ts";
@@ -75,24 +75,17 @@ const AdminCreate = () => {
           })();
         }}
       >
-        <Field.Root name="urls">
-          <Field.Label className="mb-1 block text-sm text-muted-foreground">
-            Video URLs (one per line)
-          </Field.Label>
-          <Field.Control
-            render={
-              <textarea
-                rows={8}
-                value={urlsText}
-                onChange={(e) => {
-                  setUrlsText(e.target.value);
-                }}
-              />
-            }
-            className="w-full rounded border border-border bg-transparent p-2 text-sm outline-none focus:border-muted-foreground"
+        <Field name="urls">
+          <FieldLabel>Video URLs (one per line)</FieldLabel>
+          <FieldTextarea
+            rows={8}
+            value={urlsText}
+            onValueChange={(value) => {
+              setUrlsText(value);
+            }}
             placeholder="https://x.com/user/status/123&#10;https://youtube.com/watch?v=abc&#10;https://tiktok.com/@user/video/456"
           />
-        </Field.Root>
+        </Field>
 
         {urls.length > 0 && (
           <div className="text-sm">
@@ -129,28 +122,17 @@ const AdminCreate = () => {
         </div>
 
         <div className="flex gap-4">
-          <Field.Root name="location" className="flex-1">
-            <Field.Control
-              type="text"
-              placeholder="Location (optional)"
-              className="w-full border-b border-input bg-transparent py-2 text-sm outline-none focus:border-foreground"
-            />
-          </Field.Root>
-          <Field.Root name="incidentDate">
-            <Field.Control
-              type="date"
-              className="border-b border-input bg-transparent py-2 text-sm outline-none focus:border-foreground"
-            />
-          </Field.Root>
+          <Field name="location" className="flex-1">
+            <FieldInput type="text" placeholder="Location (optional)" />
+          </Field>
+          <Field name="incidentDate">
+            <FieldInput type="date" />
+          </Field>
         </div>
 
-        <Field.Root name="description">
-          <Field.Control
-            type="text"
-            placeholder="Description (optional)"
-            className="w-full border-b border-input bg-transparent py-2 text-sm outline-none focus:border-foreground"
-          />
-        </Field.Root>
+        <Field name="description">
+          <FieldInput type="text" placeholder="Description (optional)" />
+        </Field>
 
         <button
           type="submit"
@@ -158,7 +140,7 @@ const AdminCreate = () => {
           className="cursor-pointer text-sm text-muted-foreground hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isSubmitting
-            ? "Creating..."
+            ? "Creating…"
             : `Create ${incidentCount} incident${incidentCount === 1 ? "" : "s"}`}
         </button>
       </Form>

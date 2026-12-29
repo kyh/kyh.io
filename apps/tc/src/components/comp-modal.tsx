@@ -314,7 +314,7 @@ export const CompModal = ({
   if (companiesLoading && !companiesData.length) {
     results = (
       <div className="flex flex-1 items-center justify-center">
-        <h2 className="text-slate-700">Loading companies...</h2>
+        <h2 className="text-slate-700">Loading companies…</h2>
       </div>
     );
   } else if (companiesData.length) {
@@ -348,7 +348,7 @@ export const CompModal = ({
             >
               <span className="sr-only">Estimate Equity Value</span>
               <svg
-                className="h-3 w-3"
+                className="size-3"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -379,7 +379,7 @@ export const CompModal = ({
             >
               <span className="sr-only">Terminology</span>
               <svg
-                className="h-3 w-3"
+                className="size-3"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -398,12 +398,11 @@ export const CompModal = ({
     >
       {view === "terminology" && <Terminology {...viewProps} />}
       {view === "estimate" && (
-        <div className="flex min-h-[360px] flex-col gap-3">
+        <div className="flex min-h-90 flex-col gap-3">
           <div className="mt-3">
             <p>Estimate reasonable numbers for your equity value by looking at competitors:</p>
             <div className="mt-3">
               <FormField
-                className="rounded"
                 label="Add your company or a competitor"
                 name="competitor"
                 placeholder="Google"

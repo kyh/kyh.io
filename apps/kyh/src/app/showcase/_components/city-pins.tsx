@@ -42,7 +42,7 @@ export const Pin = ({ project, isLit, ref, onHover, onFocus, onTap }: PinProps) 
         href={project.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="city-pin-icon pointer-events-auto text-xs"
+        className="city-pin-icon pointer-events-auto touch-none text-xs"
         style={{ borderRadius: isLit ? 8 : 9 }}
         aria-label={`${project.title}, ${hostOf(project.url)}: ${project.description}`}
         onPointerMove={(event) => {
@@ -88,7 +88,7 @@ export const Pin = ({ project, isLit, ref, onHover, onFocus, onTap }: PinProps) 
               className="block min-w-0"
             >
               <span className="block truncate font-bold">{project.title}</span>
-              <span className="block truncate text-[11px] text-[var(--city-ink-soft)]">
+              <span className="block truncate text-2xs text-[var(--city-ink-soft)]">
                 {hostOf(project.url)}
               </span>
             </motion.span>
@@ -100,7 +100,7 @@ export const Pin = ({ project, isLit, ref, onHover, onFocus, onTap }: PinProps) 
             transition={MORPH}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1, transition: { delay: 0.12, duration: 0.15 } }}
-            className="mt-1.5 block text-[11px] leading-snug"
+            className="mt-1.5 block text-2xs leading-snug"
           >
             {project.description}
           </motion.span>
@@ -126,14 +126,14 @@ export const PinList = ({ projects }: { projects: CityProject[] }) => (
             alt=""
             width={24}
             height={24}
-            className="shrink-0 rounded-[5px]"
+            className="shrink-0 rounded-md"
           />
           <span className="min-w-0">
             <span className="block font-bold">{project.title}</span>
-            <span className="block text-[11px] text-[var(--city-ink-soft)]">
+            <span className="block text-2xs text-[var(--city-ink-soft)]">
               {hostOf(project.url)}
             </span>
-            <span className="mt-1 block text-[11px] leading-snug">{project.description}</span>
+            <span className="mt-1 block text-2xs leading-snug">{project.description}</span>
           </span>
         </a>
       </li>

@@ -9,6 +9,15 @@ export const INCIDENT_CARD_ALT = `${siteName} incident report: where, when and w
 
 const ACCENT = "#a5b4fc";
 
+const COLORS = {
+  background: "#0a0a0a",
+  description: "#a1a1aa",
+  dot: "#ef4444",
+  footer: "#71717a",
+  kicker: "#d4d4d8",
+  text: "#ffffff",
+} as const;
+
 const Bracket = ({ x, y }: { x: "left" | "right"; y: "top" | "bottom" }) => (
   <div
     style={{
@@ -38,8 +47,8 @@ export const IncidentCard = ({ incident }: { incident: IncidentSummary }) => {
   return (
     <div
       style={{
-        backgroundColor: "#0a0a0a",
-        color: "#ffffff",
+        backgroundColor: COLORS.background,
+        color: COLORS.text,
         display: "flex",
         flexDirection: "column",
         height: INCIDENT_CARD_SIZE.height,
@@ -56,14 +65,14 @@ export const IncidentCard = ({ incident }: { incident: IncidentSummary }) => {
       <div style={{ alignItems: "center", display: "flex", fontSize: 26, gap: 14 }}>
         <div
           style={{
-            backgroundColor: "#ef4444",
+            backgroundColor: COLORS.dot,
             borderRadius: 999,
             display: "flex",
             height: 20,
             width: 20,
           }}
         />
-        <div style={{ color: "#d4d4d8", display: "flex", letterSpacing: "0.12em" }}>
+        <div style={{ color: COLORS.kicker, display: "flex", letterSpacing: "0.12em" }}>
           INCIDENT REPORT
         </div>
       </div>
@@ -74,11 +83,11 @@ export const IncidentCard = ({ incident }: { incident: IncidentSummary }) => {
         {date !== null && date !== "" ? (
           <div style={{ color: ACCENT, display: "flex", fontSize: 32 }}>{date}</div>
         ) : null}
-        <div style={{ color: "#a1a1aa", display: "flex", fontSize: 30, lineHeight: 1.4 }}>
+        <div style={{ color: COLORS.description, display: "flex", fontSize: 30, lineHeight: 1.4 }}>
           {incidentDescription(incident)}
         </div>
       </div>
-      <div style={{ color: "#71717a", display: "flex", fontSize: 24 }}>
+      <div style={{ color: COLORS.footer, display: "flex", fontSize: 24 }}>
         {siteName} · www.policingice.com
       </div>
     </div>

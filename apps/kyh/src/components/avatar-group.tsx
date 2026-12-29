@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 
-import { EggCatcher, EggProgress, useEggsAwake } from "#/easter-eggs/provider.tsx";
+import { EggCatcher, EggProgress, useEggsAwake } from "#/easter-eggs/egg-provider.tsx";
 import { gradientOf, ownColor, subscribeToOwnColor } from "#/lib/color.ts";
 import { useRoster } from "./multiplayer/provider.tsx";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip.tsx";
@@ -44,8 +44,8 @@ export const AvatarGroup = () => {
         >
           <Tooltip placement="bottom-end">
             <TooltipTrigger
-              className="flex h-7 w-7"
-              aria-label={onlyMe ? "You're the only one here" : "You"}
+              className="flex size-7"
+              aria-label={onlyMe ? "You’re the only one here" : "You"}
             >
               <EggCatcher>
                 <span
@@ -55,8 +55,8 @@ export const AvatarGroup = () => {
                 />
               </EggCatcher>
             </TooltipTrigger>
-            <TooltipContent className="px-2 py-0.5 text-xs">
-              {onlyMe ? "You're the only one here 🥺" : "You"}
+            <TooltipContent>
+              {onlyMe ? "You’re the only one here 🥺" : "You"}
               <EggProgress />
             </TooltipContent>
           </Tooltip>
@@ -85,10 +85,10 @@ export const AvatarGroup = () => {
               layout
             >
               <Tooltip placement="bottom-end">
-                <TooltipTrigger className="flex h-7 w-7" aria-label={label}>
+                <TooltipTrigger className="flex size-7" aria-label={label}>
                   <span aria-hidden="true" />
                 </TooltipTrigger>
-                <TooltipContent className="px-2 py-0.5 text-xs">{label}</TooltipContent>
+                <TooltipContent>{label}</TooltipContent>
               </Tooltip>
             </motion.li>
           );
@@ -106,12 +106,12 @@ export const AvatarGroup = () => {
           >
             <Tooltip placement="bottom-end">
               <TooltipTrigger
-                className="flex h-7 w-7 items-center justify-center text-[10px] font-medium tabular-nums"
+                className="flex size-7 items-center justify-center"
                 aria-label={hiddenLabel}
               >
-                +{hiddenCount}
+                <span className="text-3xs font-medium tabular-nums">+{hiddenCount}</span>
               </TooltipTrigger>
-              <TooltipContent className="px-2 py-0.5 text-xs">{hiddenLabel}</TooltipContent>
+              <TooltipContent>{hiddenLabel}</TooltipContent>
             </Tooltip>
           </motion.li>
         )}

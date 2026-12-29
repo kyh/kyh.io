@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu } from "@base-ui/react/menu";
 import { AnimatePresence, motion } from "motion/react";
 
 import { AnimateSection } from "#/components/animate-text.tsx";
@@ -14,6 +13,7 @@ import {
   TerminalIcon,
   TextIcon,
 } from "#/components/icons.tsx";
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "#/components/menu.tsx";
 import { Tooltip, TooltipContent, TooltipTrigger } from "#/components/tooltip.tsx";
 
 const iconButtonClassName =
@@ -58,7 +58,7 @@ export const ViewAsMenu = () => {
             }
           />
         </AnimateSection>
-        <TooltipContent className="px-2 py-0.5 text-xs">Speed read</TooltipContent>
+        <TooltipContent>Speed read</TooltipContent>
       </Tooltip>
       <Tooltip>
         <AnimateSection delay={0.15}>
@@ -72,7 +72,7 @@ export const ViewAsMenu = () => {
             <TerminalIcon />
           </TooltipTrigger>
         </AnimateSection>
-        <TooltipContent className="px-2 py-0.5 text-xs">
+        <TooltipContent>
           <AnimatePresence mode="wait">
             {copied ? (
               <motion.div
@@ -83,7 +83,7 @@ export const ViewAsMenu = () => {
                 transition={{ duration: 0.13, ease: "easeOut" }}
               >
                 <span>Copied:</span>
-                <code className="rounded border border-[color-mix(in_srgb,var(--border-color)_50%,transparent)] bg-[color-mix(in_srgb,var(--bg-color)_20%,transparent)] px-1.5 font-mono text-[0.7rem]">
+                <code className="rounded border border-[color-mix(in_srgb,var(--border-color)_50%,transparent)] bg-[color-mix(in_srgb,var(--bg-color)_20%,transparent)] px-1.5 font-mono text-2xs">
                   {COMMAND}
                 </code>
               </motion.div>
@@ -117,39 +117,33 @@ export const ViewAsMenu = () => {
             }
           />
         </AnimateSection>
-        <TooltipContent className="px-2 py-0.5 text-xs">View as Markdown</TooltipContent>
+        <TooltipContent>View as Markdown</TooltipContent>
       </Tooltip>
-      <Menu.Root>
+      <Menu>
         <AnimateSection delay={0.25}>
-          <Menu.Trigger className={iconButtonClassName} aria-label="Open in AI">
+          <MenuTrigger className={iconButtonClassName} aria-label="Open in AI">
             <BotIcon />
-          </Menu.Trigger>
+          </MenuTrigger>
         </AnimateSection>
-        <Menu.Portal>
-          <Menu.Positioner sideOffset={5} align="end">
-            <Menu.Popup className="bg-panel z-50 min-w-[120px] rounded-md border border-[var(--border-color)] p-1 text-xs text-[var(--body-color)]">
-              <Menu.Item
-                className="hover:bg-background-hover flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 outline-none"
-                render={
-                  <a href={chatGPTUrl} target="_blank" rel="noopener noreferrer">
-                    <ChatGPTIcon />
-                    ChatGPT
-                  </a>
-                }
-              />
-              <Menu.Item
-                className="hover:bg-background-hover flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 outline-none"
-                render={
-                  <a href={claudeUrl} target="_blank" rel="noopener noreferrer">
-                    <ClaudeIcon />
-                    Claude
-                  </a>
-                }
-              />
-            </Menu.Popup>
-          </Menu.Positioner>
-        </Menu.Portal>
-      </Menu.Root>
+        <MenuContent>
+          <MenuItem
+            render={
+              <a href={chatGPTUrl} target="_blank" rel="noopener noreferrer">
+                <ChatGPTIcon />
+                ChatGPT
+              </a>
+            }
+          />
+          <MenuItem
+            render={
+              <a href={claudeUrl} target="_blank" rel="noopener noreferrer">
+                <ClaudeIcon />
+                Claude
+              </a>
+            }
+          />
+        </MenuContent>
+      </Menu>
     </div>
   );
 };

@@ -49,12 +49,7 @@ export const CompForm = ({ comp }: Props) => {
         <fieldset className="cash-section">
           <legend className="text-sm text-slate-300">Cash Compensation</legend>
           <div className="isolate mt-2 -space-y-px rounded-md shadow-xs">
-            <FormField
-              className="rounded-b-none"
-              label="Base Salary"
-              name="base"
-              placeholder="$100,000.00"
-            >
+            <FormField position="top" label="Base Salary" name="base" placeholder="$100,000.00">
               {(fieldProps) => (
                 <NumericFormat
                   {...currencyInputFormatProps}
@@ -68,7 +63,7 @@ export const CompForm = ({ comp }: Props) => {
               )}
             </FormField>
             <FormField
-              className="rounded-none"
+              position="middle"
               label="Sign on bonus"
               name="signon"
               placeholder="$10,000.00"
@@ -86,7 +81,7 @@ export const CompForm = ({ comp }: Props) => {
               )}
             </FormField>
             <FormField
-              className="rounded-t-none"
+              position="bottom"
               label="Yearly bonus target"
               name="target"
               placeholder="$10,000.00"
@@ -139,7 +134,7 @@ export const CompForm = ({ comp }: Props) => {
           {comp.shareType === "iso" && (
             <div className="isolate mt-2 -space-y-px rounded-md shadow-xs">
               <FormField
-                className="rounded-b-none"
+                position="top"
                 label="Stock options per year"
                 name="shares"
                 placeholder="1,000"
@@ -157,7 +152,7 @@ export const CompForm = ({ comp }: Props) => {
                 )}
               </FormField>
               <FormField
-                className="rounded-t-none"
+                position="bottom"
                 label="Strike Price per share"
                 name="strike"
                 placeholder="$10"
@@ -208,7 +203,7 @@ export const CompForm = ({ comp }: Props) => {
                 <span className="sr-only">Find out for me</span>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  className="h-4 w-4"
+                  className="size-4"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -237,7 +232,7 @@ export const CompForm = ({ comp }: Props) => {
                 <ListboxButton className="text-emerald-500">
                   {shareCalcTypeLabels[comp.shareCalcType]}
                 </ListboxButton>
-                <ListboxOptions className="ring-opacity-5 absolute right-0 z-10 mt-1 max-h-60 w-[200px] overflow-auto rounded-lg bg-black text-sm shadow-lg ring-1 ring-black focus:outline-hidden">
+                <ListboxOptions className="ring-opacity-5 absolute right-0 z-10 mt-1 max-h-60 w-50 overflow-auto rounded-lg bg-black text-sm shadow-lg ring-1 ring-black focus:outline-hidden">
                   <ListboxOption
                     value="current"
                     className={({ focus }) =>
@@ -265,7 +260,7 @@ export const CompForm = ({ comp }: Props) => {
           {comp.shareCalcType === "current" && (
             <div className="isolate mt-2 -space-y-px rounded-md shadow-xs">
               <FormField
-                className="rounded-b-none"
+                position="top"
                 label={comp.shareType === "rsu" ? "Current Market Value" : "Preffered Stock Price"}
                 name="preferredSharePrice"
                 placeholder="$10.00"
@@ -283,7 +278,7 @@ export const CompForm = ({ comp }: Props) => {
                 )}
               </FormField>
               <FormField
-                className="rounded-t-none"
+                position="bottom"
                 label={
                   comp.shareType === "rsu"
                     ? "Expected Market Growth (per year)"
@@ -311,7 +306,7 @@ export const CompForm = ({ comp }: Props) => {
           {comp.shareCalcType === "revenue" && (
             <div className="isolate mt-2 -space-y-px rounded-md shadow-xs">
               <FormField
-                className="rounded-b-none"
+                position="top"
                 label="Shares Outstanding"
                 name="outstanding"
                 placeholder="10,000,000"
@@ -329,7 +324,7 @@ export const CompForm = ({ comp }: Props) => {
                 )}
               </FormField>
               <FormField
-                className="rounded-none"
+                position="middle"
                 label="Expected Company Revenue"
                 name="revenue"
                 placeholder="$100,000,000"
@@ -347,7 +342,7 @@ export const CompForm = ({ comp }: Props) => {
                 )}
               </FormField>
               <FormField
-                className="rounded-t-none"
+                position="bottom"
                 label="Revenue Multiple"
                 name="revenue-multiple"
                 placeholder="15"

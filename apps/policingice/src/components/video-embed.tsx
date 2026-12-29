@@ -100,12 +100,12 @@ const TwitterEmbed = ({ tweetId, url }: { tweetId: string; url: string }) => {
   const components = useMemo(() => makeTweetComponents(url), [url]);
 
   if (!isHydrated) {
-    return <div className="h-[200px] animate-pulse bg-muted" />;
+    return <div className="h-50 animate-pulse bg-muted" />;
   }
 
   return (
-    <div className="[&_.react-tweet-theme]:!m-0" data-theme={resolvedTheme ?? "light"}>
-      <Suspense fallback={<div className="h-[200px] animate-pulse bg-muted" />}>
+    <div className="tweet-embed" data-theme={resolvedTheme ?? "light"}>
+      <Suspense fallback={<div className="h-50 animate-pulse bg-muted" />}>
         <LazyTweet id={tweetId} components={components} />
       </Suspense>
     </div>
@@ -218,7 +218,7 @@ export const VideoEmbed = ({ url, platform }: VideoEmbedProps) => {
   };
 
   return (
-    <div className="w-full max-w-[550px]">
+    <div className="w-full max-w-137.5">
       <EmbedErrorBoundary fallback={<FallbackLink url={url} platform={platform} />}>
         {renderEmbed()}
       </EmbedErrorBoundary>

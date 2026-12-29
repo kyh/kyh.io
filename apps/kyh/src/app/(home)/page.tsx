@@ -31,12 +31,11 @@ export const generateMetadata = async () =>
   }) satisfies Metadata;
 
 const Page = () => (
-  <div className="relative isolate min-h-screen px-6 pt-30 pb-64">
-    <div className="relative z-10 mx-auto flex w-full flex-col gap-10 sm:w-[560px]">
+  <div className="relative isolate min-h-dvh px-6 pt-30 pb-64">
+    <div className="relative z-10 mx-auto flex w-full flex-col gap-10 sm:w-140">
       <header className="flex items-center justify-between gap-2 py-4">
         <div
           className="text-foreground-highlighted relative flex items-center"
-          aria-label="Home"
           data-hat-perch="logo"
         >
           <Logo />
@@ -52,7 +51,8 @@ const Page = () => (
         <ScrambleText
           as="h1"
           trigger="both"
-          className="text-foreground-highlighted relative mb-3 w-fit text-lg leading-none font-medium"
+          size="lg"
+          className="relative mb-3 w-fit"
           data-hat-perch="title:name"
           data-hat-sits="text"
         >

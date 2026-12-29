@@ -50,7 +50,7 @@ export const SideQuestsGrid = ({ tiles }: { tiles: SortableTile[] }) => {
       onDrop={reordering(shared.handleDrop)}
       onHold={shared.handleHold}
       settling={shared.settling}
-      className="side-quests-grid"
+      className="my-5 grid grid-cols-3 items-start justify-items-center gap-4 min-[481px]:grid-cols-4 min-[481px]:gap-5"
       renderTile={(tile) =>
         tile.kind === "app" ? (
           <ProjectApp

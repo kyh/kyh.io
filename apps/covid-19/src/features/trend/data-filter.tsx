@@ -1,3 +1,5 @@
+import { cn } from "cn";
+
 const selections = ["time", "trendDay", "trendWeek", "trendBiWeek", "trendMonth"] as const;
 
 export type Selection = (typeof selections)[number];
@@ -15,9 +17,10 @@ export const DataFilter = ({ selected, onSelectFilter }: DataFilterProps) => (
   <span className="relative z-0 inline-flex rounded-md shadow-sm">
     <button
       type="button"
-      className={`whitespace-no-wrap relative inline-flex items-center rounded-l-md border border-gray-400 px-3 py-2 text-xs font-medium transition duration-150 ease-in-out hover:bg-gray-800 focus:outline-none ${
-        selected === "time" ? "bg-gray-800" : "bg-gray-900"
-      }`}
+      className={cn(
+        "whitespace-no-wrap relative inline-flex items-center rounded-l-md border border-gray-400 px-3 py-2 text-xs font-medium transition duration-150 ease-in-out hover:bg-gray-800 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gray-300",
+        selected === "time" ? "bg-gray-800" : "bg-gray-900",
+      )}
       onClick={() => {
         onSelectFilter("time");
       }}
@@ -25,9 +28,10 @@ export const DataFilter = ({ selected, onSelectFilter }: DataFilterProps) => (
       Cases over time
     </button>
     <select
-      className={`form-select whitespace-no-wrap -ml-px block rounded-l-none rounded-r-md border border-gray-400 px-3 py-2 text-xs font-medium transition duration-150 ease-in-out hover:bg-gray-800 focus:outline-none ${
-        selected === "time" ? "bg-gray-900" : "bg-gray-800"
-      }`}
+      className={cn(
+        "form-select whitespace-no-wrap -ml-px block rounded-l-none rounded-r-md border border-gray-400 px-3 py-2 text-xs font-medium transition duration-150 ease-in-out hover:bg-gray-800 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gray-300",
+        selected === "time" ? "bg-gray-900" : "bg-gray-800",
+      )}
       value={selected}
       onChange={(event) => {
         const { value } = event.target;

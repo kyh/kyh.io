@@ -317,7 +317,7 @@ export const IncidentModal = (props: IncidentModalProps) => {
               <Field.Control
                 render={<textarea rows={2} />}
                 defaultValue={mode === "edit" ? (props.incident.description ?? "") : ""}
-                placeholder="Brief description of what happened..."
+                placeholder="Brief description of what happened…"
                 className="w-full resize-none border-b border-input bg-transparent py-1 text-sm focus:border-foreground focus:outline-none"
               />
             </Field.Root>

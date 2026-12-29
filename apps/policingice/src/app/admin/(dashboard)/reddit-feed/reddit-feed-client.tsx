@@ -77,7 +77,7 @@ export const RedditFeedClient = ({ posts, existingUrls }: RedditFeedClientProps)
           disabled={isRefreshing}
           className="flex cursor-pointer items-center gap-1 text-sm text-muted-foreground hover:text-foreground disabled:opacity-50"
         >
-          <RefreshCw className={cn("h-4 w-4", isRefreshing && "animate-spin")} />
+          <RefreshCw className={cn("size-4", isRefreshing && "animate-spin")} />
           Refresh
         </button>
       </div>
@@ -86,7 +86,7 @@ export const RedditFeedClient = ({ posts, existingUrls }: RedditFeedClientProps)
         <p className="text-sm text-muted-foreground">No posts found.</p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[600px] text-sm select-text">
+          <table className="w-full min-w-150 text-sm select-text">
             <thead>
               <tr className="border-b border-border text-left text-muted-foreground">
                 <th className="py-2 pr-3 font-normal">Title</th>
@@ -129,7 +129,7 @@ export const RedditFeedClient = ({ posts, existingUrls }: RedditFeedClientProps)
                           disabled={isAdding}
                           className="cursor-pointer text-green-600 hover:text-green-700 disabled:opacity-50"
                         >
-                          {isAdding ? "adding..." : "+add"}
+                          {isAdding ? "adding…" : "+add"}
                         </button>
                       )}
                     </td>

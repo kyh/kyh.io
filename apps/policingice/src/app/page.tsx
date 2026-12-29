@@ -45,7 +45,7 @@ const IncidentFeedLoader = async () => {
 };
 
 const FeedSkeleton = () => (
-  <main className="min-h-screen bg-background px-4 py-8 sm:px-6">
+  <main className="min-h-dvh bg-background px-4 py-8 sm:px-6">
     <div className="max-w-xl">
       <header className="mb-12">
         <h1 className="text-base font-normal">Policing ICE</h1>
@@ -56,7 +56,7 @@ const FeedSkeleton = () => (
       <div className="divide-y divide-border">
         {Array.from({ length: 3 }, (_, i) => (
           <div key={i} className="py-6">
-            <div className="h-[300px] animate-pulse bg-muted" />
+            <div className="h-75 animate-pulse bg-muted" />
           </div>
         ))}
       </div>

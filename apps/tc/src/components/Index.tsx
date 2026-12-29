@@ -47,7 +47,7 @@ const Index = () => {
         </section>
         <section
           className={cn(
-            "sticky top-5 overflow-x-hidden overflow-y-auto py-10 transition-opacity md:col-span-3 md:h-screen md:px-20 md:py-0",
+            "sticky top-5 overflow-x-hidden overflow-y-auto py-10 transition-opacity md:col-span-3 md:h-dvh md:px-20 md:py-0",
             avgTc ? "opacity-100" : "pointer-events-none opacity-30",
           )}
         >

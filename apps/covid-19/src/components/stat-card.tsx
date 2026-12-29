@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import type { ReactNode } from "react";
 import { Card } from "#/components/card.tsx";
 import { Loader } from "#/components/loader.tsx";
@@ -8,17 +9,17 @@ interface PointProps {
   pointShadeClassname: string;
 }
 
-const Point = ({ label, pointClassname, pointShadeClassname }: PointProps) => (
+const Point = ({ pointClassname, pointShadeClassname }: Omit<PointProps, "label">) => (
   <span
-    aria-label={label}
-    className={`${pointShadeClassname} bg-opacity-50 mr-2 flex h-4 w-4 items-center justify-center rounded-full`}
+    aria-hidden="true"
+    className={cn(pointShadeClassname, "mr-2 flex size-4 items-center justify-center rounded-full")}
   >
-    <span className={`${pointClassname} h-2 w-2 rounded-full`} />
+    <span className={cn(pointClassname, "size-2 rounded-full")} />
   </span>
 );
 
 const CardLabel = ({ label, lowercase = false }: { label: string; lowercase?: boolean }) => (
-  <span className={`text-2xs font-medium text-gray-400 ${lowercase ? "" : "uppercase"}`}>
+  <span className={cn("text-2xs font-medium text-gray-400", lowercase ? "" : "uppercase")}>
     {label}
   </span>
 );
@@ -41,11 +42,7 @@ export const StatCard = ({
 }: StatCardProps) => (
   <Card className={className}>
     <div className="flex items-center">
-      <Point
-        label={label}
-        pointClassname={pointClassname}
-        pointShadeClassname={pointShadeClassname}
-      />
+      <Point pointClassname={pointClassname} pointShadeClassname={pointShadeClassname} />
       <CardLabel label={label} />
     </div>
     <div className="flex items-baseline pl-6">
@@ -72,7 +69,7 @@ interface StatRowProps {
 }
 
 export const StatRow = ({ className = "", label, value, lowercase, isLoading }: StatRowProps) => (
-  <div className={`flex items-center justify-between ${className}`}>
+  <div className={cn("flex items-center justify-between", className)}>
     <CardLabel label={label} lowercase={lowercase} />
     {isLoading ? (
       <Loader width="20%" height="21">

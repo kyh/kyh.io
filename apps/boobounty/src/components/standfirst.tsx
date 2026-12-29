@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import { Popover } from "@base-ui/react/popover";
 import Image, { getImageProps } from "next/image";
 import type { ReactNode } from "react";
@@ -82,7 +83,7 @@ const warmAgents = () => {
   }
 };
 
-const label = "font-mono text-[11px] leading-[1.45] tracking-[0.06em] uppercase";
+const label = "font-mono text-2xs leading-[1.45] tracking-[0.06em] uppercase";
 
 const popupClassName =
   "origin-(--transform-origin) border-2 border-foreground bg-background shadow-[5px_5px_0] shadow-foreground outline-none transition-[scale,opacity] duration-150 ease-out data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:data-ending-style:scale-100 motion-reduce:data-starting-style:scale-100";
@@ -101,7 +102,7 @@ const Note = ({
 }) => (
   <Popover.Root>
     <Popover.Trigger
-      className="cursor-help underline decoration-dotted decoration-2 underline-offset-[0.18em] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
+      className="cursor-help underline decoration-dotted decoration-2 underline-offset-[0.18em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
       closeDelay={120}
       delay={80}
       onFocus={onWarm}
@@ -134,7 +135,7 @@ const arrow = (direction: "left" | "right") => (
 );
 
 const stepButton =
-  "grid size-8 place-items-center border border-foreground outline-none hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red";
+  "grid size-8 place-items-center border border-foreground hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red";
 
 const AgentNote = () => {
   const [index, setIndex] = useState(0);
@@ -147,7 +148,7 @@ const AgentNote = () => {
   return (
     <Note label={AGENTS} onWarm={warmAgents}>
       {agent && (
-        <figure className="w-[230px] p-3">
+        <figure className="w-57.5 p-3">
           <Popover.Title className="sr-only">Agents on file</Popover.Title>
           <div className="relative border border-foreground">
             <Image
@@ -159,7 +160,7 @@ const AgentNote = () => {
             />
             <div aria-hidden="true" className={halftone} />
           </div>
-          <figcaption aria-live="polite" className={`mt-2 min-h-[3lh] ${label}`}>
+          <figcaption aria-live="polite" className={cn("mt-2 min-h-[3lh]", label)}>
             <span className="text-red">
               Agent {agent.number}, {agent.age},
             </span>{" "}
@@ -206,49 +207,54 @@ const Flashcards = () => {
   }
 
   return (
-    <div className="w-[300px] p-4">
+    <div className="w-75 p-4">
       <Popover.Title className={label}>
         Agent training · card {index + 1} of {FLASHCARDS.length}
       </Popover.Title>
-      <div className="relative mt-3 h-[198px]">
+      <div className="relative mt-3 h-49.5">
         <div
           aria-hidden="true"
-          className={`absolute inset-0 translate-x-1.5 translate-y-2 rotate-2 ${indexCard}`}
+          className={cn("absolute inset-0 translate-x-1.5 translate-y-2 rotate-2", indexCard)}
         />
         <div
           aria-hidden="true"
-          className={`absolute inset-0 -translate-x-1 translate-y-1 -rotate-1 ${indexCard}`}
+          className={cn("absolute inset-0 -translate-x-1 translate-y-1 -rotate-1", indexCard)}
         />
         <button
           aria-label={`Flip card: ${card.front}`}
           aria-pressed={flipped}
-          className="absolute inset-0 cursor-pointer perspective-[900px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
+          className="absolute inset-0 cursor-pointer perspective-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
           onClick={() => {
             setFlipped((side) => !side);
           }}
           type="button"
         >
           <span
-            className={`relative block size-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] transform-3d motion-reduce:duration-0 ${
-              flipped ? "rotate-y-180" : ""
-            }`}
+            className={cn(
+              "relative block size-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] transform-3d motion-reduce:duration-0",
+              flipped ? "rotate-y-180" : "",
+            )}
             key={card.front}
           >
             <span
-              className={`absolute inset-0 flex flex-col justify-center px-5 pt-6 backface-hidden ${indexCard}`}
+              className={cn(
+                "absolute inset-0 flex flex-col justify-center px-5 pt-6 backface-hidden",
+                indexCard,
+              )}
             >
-              <span className="text-center text-[30px] leading-[1.05] font-semibold tracking-[-0.01em]">
+              <span className="text-center text-3xl leading-[1.05] font-semibold tracking-[-0.01em]">
                 {card.front}
               </span>
-              <span className={`absolute right-3 bottom-2 text-secondary ${label}`}>Flip ↻</span>
+              <span className={cn("absolute right-3 bottom-2 text-secondary", label)}>Flip ↻</span>
             </span>
             <span
-              className={`absolute inset-0 px-5 text-left rotate-y-180 backface-hidden ${indexCard}`}
+              className={cn(
+                "absolute inset-0 px-5 text-left rotate-y-180 backface-hidden",
+                indexCard,
+              )}
             >
-              <span className={`absolute top-[14px] leading-[24px] text-red ${label}`}>
-                Remember
-              </span>
-              <span className="absolute inset-x-5 top-[54px] text-[17px] leading-[24px] italic">
+              <span className={cn(label, "absolute top-3.5 leading-6 text-red")}>Remember</span>
+              <span className="absolute inset-x-5 top-13.5 text-base leading-6 italic">
                 {card.back}
               </span>
             </span>
@@ -260,7 +266,7 @@ const Flashcards = () => {
       </p>
       <div className="mt-5 flex items-center justify-between gap-3">
         <a
-          className={`underline decoration-dotted underline-offset-2 hover:text-red ${label}`}
+          className={cn("underline decoration-dotted underline-offset-2 hover:text-red", label)}
           href="https://www.reddit.com/r/agi/"
           rel="noreferrer"
           target="_blank"
@@ -268,7 +274,10 @@ const Flashcards = () => {
           Study group ↗
         </a>
         <button
-          className={`flex items-center gap-2 border border-foreground px-3 py-1.5 hover:bg-foreground hover:text-background ${label}`}
+          className={cn(
+            "flex items-center gap-2 border border-foreground px-3 py-1.5 hover:bg-foreground hover:text-background",
+            label,
+          )}
           onClick={() => {
             setFlipped(false);
             setIndex((current) => (current + 1) % FLASHCARDS.length);
@@ -300,8 +309,8 @@ const annotate = (part: string) => {
 };
 
 /** The description, with a look at who we send and what they study. */
-export const Standfirst = ({ className }: { className: string }) => (
-  <p className={className}>
+export const Standfirst = () => (
+  <p className="text-2xl leading-[1.15] font-semibold tracking-[-0.01em] sm:text-3xl">
     {siteConfig.description.split(new RegExp(`(${AGENTS}|${SUBREDDIT})`, "u")).map((part) => (
       <span key={part}>{annotate(part)}</span>
     ))}

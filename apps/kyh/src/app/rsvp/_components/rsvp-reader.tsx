@@ -208,7 +208,7 @@ export const RSVPReader = () => {
   }
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-8 p-4">
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-8 p-4">
       <div className="bg-foreground-faded/30 absolute top-0 left-1/2 h-full w-px -translate-x-1/2" />
 
       <div className="relative flex h-32 w-full max-w-2xl items-center justify-center">
@@ -243,7 +243,7 @@ export const RSVPReader = () => {
         </div>
         <div className="bg-border h-1 w-32 overflow-hidden rounded-full">
           <div
-            className="bg-foreground-faded h-full transition-all duration-150"
+            className="bg-foreground-faded h-full transition-[width] duration-150"
             style={{
               width: `${state.status === "countdown" ? 0 : ((currentIndex + 1) / words.length) * 100}%`,
             }}

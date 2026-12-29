@@ -99,3 +99,18 @@ div.react-select__menu {
 .react-select__option.react-select__option--is-focused {
   background-color: #0f172a;
 }
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}

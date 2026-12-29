@@ -96,25 +96,25 @@ const KeyboardShortcutsHelp = () => {
           aria-label="Toggle theme"
           title={isDark ? "Switch to light mode" : "Switch to dark mode"}
         >
-          {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+          {isDark ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
         </button>
       </div>
       <div className="flex items-center gap-3">
         <span className="flex items-center gap-0.5">
           <kbd className="inline-flex items-center justify-center rounded border border-border bg-muted p-1">
-            <ArrowUp className="h-3 w-3" />
+            <ArrowUp className="size-3" />
           </kbd>
           <kbd className="inline-flex items-center justify-center rounded border border-border bg-muted p-1">
-            <ArrowDown className="h-3 w-3" />
+            <ArrowDown className="size-3" />
           </kbd>
           <span className="ml-1">navigate</span>
         </span>
         <span className="flex items-center gap-0.5">
           <kbd className="inline-flex items-center justify-center rounded border border-border bg-muted p-1">
-            <ArrowLeft className="h-3 w-3" />
+            <ArrowLeft className="size-3" />
           </kbd>
           <kbd className="inline-flex items-center justify-center rounded border border-border bg-muted p-1">
-            <ArrowRight className="h-3 w-3" />
+            <ArrowRight className="size-3" />
           </kbd>
           <span className="ml-1">videos</span>
         </span>

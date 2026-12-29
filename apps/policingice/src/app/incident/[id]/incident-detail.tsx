@@ -128,7 +128,7 @@ export const IncidentDetail = ({ incident }: IncidentDetailProps) => {
 
   return (
     <KeyboardShortcutsProvider>
-      <main id="main-content" className="min-h-screen bg-background px-4 py-8 sm:px-6">
+      <main id="main-content" className="min-h-dvh bg-background px-4 py-8 sm:px-6">
         <div className="max-w-xl">
           <nav className="mb-12" aria-label="Breadcrumb">
             <Link
@@ -136,7 +136,7 @@ export const IncidentDetail = ({ incident }: IncidentDetailProps) => {
               className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
               aria-label="Back to all incidents"
             >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <ArrowLeft className="size-4" aria-hidden="true" />
               Back
             </Link>
           </nav>
