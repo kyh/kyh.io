@@ -3,7 +3,6 @@
   "skills": {
     "vercel-labs/agent-browser": ["agent-browser"],
     "vercel/ai": ["ai-sdk"],
-    "emilkowalski/skills": ["ask-emil"],
     "vercel-labs/skills": ["find-skills"],
     "anthropics/skills": ["skill-creator"],
     "mattpocock/skills": [
