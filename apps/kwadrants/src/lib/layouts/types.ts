@@ -11,9 +11,9 @@ export interface LabelDefinition {
   position: (bounds: MatrixBounds) => { x: number; y: number };
   rotation?: number;
   textProps?: {
+    /** Which point of the text sits on `position`. */
     align?: "left" | "center" | "right";
     fontStyle?: "normal" | "bold";
-    offsetX?: number;
     offsetY?: number;
   };
 }

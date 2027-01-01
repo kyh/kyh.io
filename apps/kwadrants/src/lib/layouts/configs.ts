@@ -11,9 +11,10 @@ export const axisLayout: LayoutConfig = {
       defaultText: "High",
       key: "xPositive",
       position: (b) => ({
-        x: b.x + b.width - 80,
+        x: b.x + b.width - PADDING,
         y: b.y + b.height / 2 + PADDING,
       }),
+      textProps: { align: "right" },
     },
     {
       defaultText: "Low",
@@ -46,14 +47,14 @@ export const edgeLayout: LayoutConfig = {
       defaultText: "X Axis",
       key: "horizontal",
       position: (b) => ({ x: b.x + b.width / 2, y: b.y - 25 }),
-      textProps: { align: "center", fontStyle: "bold", offsetX: 30 },
+      textProps: { align: "center", fontStyle: "bold" },
     },
     {
       defaultText: "Y Axis",
       key: "vertical",
       position: (b) => ({ x: b.x - 25, y: b.y + b.height / 2 }),
       rotation: -90,
-      textProps: { fontStyle: "bold", offsetY: -7 },
+      textProps: { align: "center", fontStyle: "bold", offsetY: -7 },
     },
   ],
   showOuterBorder: true,

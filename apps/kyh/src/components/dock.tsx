@@ -293,7 +293,7 @@ export const Dock = () => {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed right-0 bottom-[4vh] left-0 z-10 flex h-17.5 items-center justify-center">
+    <div className="pointer-events-none fixed right-0 bottom-[4vh] left-0 z-10 flex h-18 items-center justify-center">
       <nav
         ref={navRef}
         className="pointer-events-auto relative isolate flex h-full items-center gap-2 rounded-dock bg-[var(--dock-bg)] p-3 shadow-[0_30px_60px_0_var(--dock-shadow)]"
