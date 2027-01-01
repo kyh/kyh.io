@@ -3,18 +3,8 @@
   "skills": {
     "vercel-labs/agent-browser": ["agent-browser"],
     "vercel/ai": ["ai-sdk"],
-    "emilkowalski/skills": [
-      "animate",
-      "animation-vocabulary",
-      "apple-design",
-      "ask-emil",
-      "emil-design-eng",
-      "find-animation-opportunities",
-      "improve-animations",
-      "review-animations"
-    ],
     "vercel-labs/skills": ["find-skills"],
-    "anthropics/skills": ["frontend-design", "skill-creator"],
+    "anthropics/skills": ["skill-creator"],
     "mattpocock/skills": [
       "ask-matt",
       "codebase-design",
@@ -44,12 +34,7 @@
       "writing-for-agents"
     ],
     "supabase/agent-skills": ["supabase-postgres-best-practices"],
-    "vercel-labs/agent-skills": [
-      "vercel-composition-patterns",
-      "vercel-react-best-practices",
-      "vercel-react-native-skills",
-      "web-design-guidelines"
-    ],
+    "vercel-labs/agent-skills": ["vercel-react-native-skills", "web-design-guidelines"],
     "coreyhaines31/marketingskills": ["copywriting"],
     "shadcn/improve": ["improve"],
     "shadcn-ui/ui": ["shadcn"],
@@ -61,7 +46,8 @@
       "workers-best-practices",
       "wrangler"
     ],
-    "janestreet/agent_skills": ["socratic-tutor"]
+    "janestreet/agent_skills": ["socratic-tutor"],
+    "reylosql/database-deslop": ["database-deslop"]
   },
   "unmanaged": ["generate", "image-to-threejs", "synced"]
 }

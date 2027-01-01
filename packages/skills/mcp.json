@@ -7,6 +7,10 @@
       "env": {
         "TOKEN": "${MOTION_TOKEN}"
       }
+    },
+    "uicapsule": {
+      "type": "http",
+      "url": "https://www.uicapsule.com/mcp"
     }
   }
 }
