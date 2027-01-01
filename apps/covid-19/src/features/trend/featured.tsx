@@ -111,7 +111,7 @@ export const Featured = ({
 
   return (
     <section className="featured-content flex flex-1 flex-col px-4 sm:px-0">
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-lg">
           {(selectedState === undefined ? undefined : stateAbbrevToFullname.get(selectedState)) ??
             "United States"}

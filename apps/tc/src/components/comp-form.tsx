@@ -261,7 +261,7 @@ export const CompForm = ({ comp }: Props) => {
             <div className="isolate mt-2 -space-y-px rounded-md shadow-xs">
               <FormField
                 position="top"
-                label={comp.shareType === "rsu" ? "Current Market Value" : "Preffered Stock Price"}
+                label={comp.shareType === "rsu" ? "Current Market Value" : "Preferred Stock Price"}
                 name="preferredSharePrice"
                 placeholder="$10.00"
               >

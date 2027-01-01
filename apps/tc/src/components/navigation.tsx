@@ -14,7 +14,7 @@ export const Navigation = () => {
   return (
     <nav className="relative mx-auto mb-10 flex max-w-7xl justify-between">
       {homeLink}
-      <div className="flex items-center gap-5 pr-2 md:gap-6">
+      <div className="flex items-center gap-5 pr-3 md:gap-6">
         <button
           type="button"
           className="hover:underline"
@@ -38,7 +38,7 @@ export const Navigation = () => {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Github
+          GitHub
         </a>
       </div>
       <About {...aboutProps} />

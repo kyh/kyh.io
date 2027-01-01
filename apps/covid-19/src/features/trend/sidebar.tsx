@@ -76,7 +76,8 @@ export const Sidebar = ({
           </Loader>
         ) : (
           <select
-            className="form-select whitespace-no-wrap w-full rounded-md border border-gray-400 bg-gray-900 px-4 py-2 text-xs font-medium transition duration-150 ease-in-out hover:bg-gray-800 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gray-300"
+            aria-label="Country or state"
+            className="form-select whitespace-no-wrap w-full rounded-md border border-gray-400 bg-gray-900 px-4 py-2 text-base font-medium transition duration-150 ease-in-out hover:bg-gray-800 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gray-300"
             value={selectedState ?? ""}
             onChange={(event) => {
               const { value } = event.target;

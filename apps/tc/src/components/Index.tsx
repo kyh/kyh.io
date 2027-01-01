@@ -32,7 +32,7 @@ const Index = () => {
     <>
       <Navigation />
       <main className="relative mx-auto mb-20 max-w-7xl md:grid md:grid-cols-5">
-        <section className="-ml-5 px-8 md:col-span-2">
+        <section className="-ml-5 px-8 max-md:pr-3 md:col-span-2">
           <div className="title-section">
             <h1 className="text-2xl font-bold tracking-tight">
               A layman’s Total Compensation Calculator
@@ -71,7 +71,7 @@ const Index = () => {
         </section>
       </main>
       <a
-        className="fixed right-5 bottom-5"
+        className="mx-3 mb-5 block w-fit md:fixed md:right-5 md:bottom-5 md:m-0"
         href="https://www.producthunt.com/posts/total-compensation-calculator?utm_source=badge-featured&utm_medium=badge&utm_source=badge-total&#0045;compensation&#0045;calculator"
         target="_blank"
         rel="noopener noreferrer"
