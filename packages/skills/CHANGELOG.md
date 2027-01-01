@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — 2027-01-01
+
+- add the UICapsule MCP server; it serves the UI skills as `uicapsule:<skill>` (Claude Code 2.1.331+, not Codex)
+- drop the ten skills it serves: animate, animation-vocabulary, apple-design, emil-design-eng, find-animation-opportunities, improve-animations, review-animations, frontend-design, vercel-composition-patterns, vercel-react-best-practices
+- drop ask-emil
+- add the database-deslop skill (reylosql)
+
 ## 0.3.1 — 2026-12-20
 
 - add the socratic-tutor skill (janestreet)
