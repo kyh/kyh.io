@@ -71,6 +71,10 @@ ad-hoc with `npx skills add` is removed on the next install unless listed.
 Add a skill: list it under its repo, then reinstall. `check` flags anything
 installed but unlisted, or listed but missing.
 
+### Served by an MCP server
+
+- **`uicapsule`** — [UICapsule](https://www.uicapsule.com/install/mcp) in `mcp.json` serves the UI skills: motion, accessibility, typography, color, layout, interface review, `frontend-design`, React performance and composition. Claude Code 2.1.331+ lists them as `uicapsule:<skill>` ([docs](https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers)), so don't also list one in `external-skills.json`. Codex doesn't load skills over MCP yet, and `mcp.json` only reaches `~/.claude.json`, so Codex goes without them.
+
 ### Not installable from a repo
 
 - **`motion`** — the [Motion AI Kit](https://motion.dev/docs/ai-kit). Proprietary (Motion+), not a GitHub/npm skill. Install it manually from motion.dev; `external-skills.json` can't reproduce it.
