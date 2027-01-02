@@ -24,14 +24,12 @@ export const Navigation = () => (
         <div className="flex h-16 items-center justify-between px-4 sm:px-0">
           <div className="flex items-center">
             <div className="flex-shrink-0">{logo}</div>
-            <div className="ml-10 flex items-baseline space-x-4">
+            <div className="ml-3 flex items-baseline space-x-1 sm:ml-10 sm:space-x-4">
               <Link to="/">Trend</Link>
               <Link to="/distribution">Distribution</Link>
             </div>
           </div>
-          <div className="ml-6 flex items-center text-xs text-gray-400">
-            <div className="relative ml-3">7th March, 2021</div>
-          </div>
+          <div className="ml-3 text-right text-xs text-gray-400">7th March, 2021</div>
         </div>
       </div>
     </div>

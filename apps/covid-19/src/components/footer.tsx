@@ -6,7 +6,7 @@ export const Footer = () => (
       <span>© {currentYear}, Kaiyu Hsu</span>
       <div>
         <a className="hover:text-gray-100" href="https://github.com/kyh/covid-19">
-          Github
+          GitHub
         </a>
       </div>
     </div>

@@ -1,6 +1,7 @@
+import Konva from "konva";
 import { Text } from "react-konva";
 
-import type { LayoutConfig, MatrixBounds } from "#/lib/layouts/index.ts";
+import type { LabelDefinition, LayoutConfig, MatrixBounds } from "#/lib/layouts/index.ts";
 import type { LabelValues, ThemeType } from "#/lib/types.ts";
 
 interface AxisLabelsProps {
@@ -16,32 +17,35 @@ const THEME_TEXT_COLORS = {
   light: "#6b7280",
 };
 
+const TEXT = { fontFamily: "system-ui, sans-serif", fontSize: 14 };
+
+/** How far along the text its `align` point lies. */
+export const ALIGN_SHARE = { center: 0.5, left: 0, right: 1 };
+
+const offsetOf = (text: string, { align = "left", fontStyle }: LabelDefinition["textProps"] = {}) =>
+  ALIGN_SHARE[align] * new Konva.Text({ ...TEXT, fontStyle, text }).width();
+
 export const AxisLabels = ({ layout, labels, bounds, theme, onLabelClick }: AxisLabelsProps) => {
   const fill = THEME_TEXT_COLORS[theme];
-
-  const baseProps = {
-    fill,
-    fontFamily: "system-ui, sans-serif",
-    fontSize: 14,
-  };
 
   return (
     <>
       {layout.labels.map((labelDef) => {
         const pos = labelDef.position(bounds);
+        const text = labels[labelDef.key] ?? labelDef.defaultText;
 
         return (
           <Text
             key={labelDef.key}
-            text={labels[labelDef.key] ?? labelDef.defaultText}
+            text={text}
             x={pos.x}
             y={pos.y}
             rotation={labelDef.rotation}
-            align={labelDef.textProps?.align}
             fontStyle={labelDef.textProps?.fontStyle}
-            offsetX={labelDef.textProps?.offsetX}
+            offsetX={offsetOf(text, labelDef.textProps)}
             offsetY={labelDef.textProps?.offsetY}
-            {...baseProps}
+            fill={fill}
+            {...TEXT}
             onClick={() => {
               onLabelClick(labelDef.key);
             }}

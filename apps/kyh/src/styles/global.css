@@ -818,7 +818,8 @@ html[data-tint] {
 
   --text-2xs: 0.6875rem;
   --text-3xs: 0.625rem;
-  --radius-dock: 1.25rem;
+  /* The items' 25% of 48px, plus the 12px around them, so the corners share a centre. */
+  --radius-dock: 1.5rem;
   --radius-app-icon: 0.875rem;
   --shadow-app-icon: var(--app-icon-shadow);
 }

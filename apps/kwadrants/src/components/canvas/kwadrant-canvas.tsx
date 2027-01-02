@@ -5,11 +5,13 @@ import { Layer, Stage } from "react-konva";
 
 import { useKwadrant } from "#/lib/kwadrant-context.tsx";
 import { getDefaultLabels, getLayout } from "#/lib/layouts/index.ts";
-import { AxisLabels } from "./axis-labels.tsx";
+import { ALIGN_SHARE, AxisLabels } from "./axis-labels.tsx";
 import { CanvasImage } from "./canvas-image.tsx";
 import { QuadrantGrid } from "./quadrant-grid.tsx";
 import { Tag } from "./tag.tsx";
 import { cn } from "cn";
+
+const EDITOR_WIDTH = 70;
 
 interface KwadrantCanvasProps {
   ref: Ref<Konva.Stage>;
@@ -70,7 +72,7 @@ const LabelEditor = ({
         left: isRightEdge === true ? "auto" : position.x,
         right: isRightEdge === true ? 16 : "auto",
         top: position.y,
-        width: 70,
+        width: EDITOR_WIDTH,
       }}
     />
   );
@@ -105,7 +107,7 @@ export const KwadrantCanvas = ({ ref, width, height }: KwadrantCanvasProps) => {
     const pos = labelDef.position(bounds);
 
     return {
-      x: pos.x - (labelDef.textProps?.offsetX ?? 0),
+      x: pos.x - EDITOR_WIDTH * ALIGN_SHARE[labelDef.textProps?.align ?? "left"],
       y: pos.y - 10,
     };
   };
